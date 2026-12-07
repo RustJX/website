@@ -1,3 +1,5 @@
+import { MobileSheet } from "./mobile-sheet";
+export { MobileSheet };
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 
 function Brand({ href }: { href: string }) {
@@ -43,17 +45,25 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
     };
   }, []);
 
+  const links = <>
+    <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Docs</a>
+    <a className="menu-link" data-rustjx-link aria-current={siteRoot ? "location" : undefined} href="/blog">Blog</a>
+    <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
+    <a className="menu-link" href={siteRoot + "/#benchmarks"}>Benchmarks</a>
+  </>;
+
   return <>
     <a className="skip" href="#content">Skip to content</a>
     <header ref={header} className="top">
       <nav className="bar" aria-label="Main navigation">
         <Brand href={siteRoot + "/"} />
-        <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Docs</a>
-        <a className="menu-link" data-rustjx-link aria-current={siteRoot ? "location" : undefined} href="/blog">Blog</a>
-        <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
-        <a className="menu-link" href={siteRoot + "/#benchmarks"}>Benchmarks</a>
+        {links}
       </nav>
       <GitHubLink starBadge size={16} />
+      <MobileSheet title="Main menu">
+        <nav className="mobile-site-links" aria-label="Main navigation">{links}</nav>
+        <GitHubLink starBadge size={16} />
+      </MobileSheet>
     </header>
     <main id="content">{children}</main>
     <footer><div className="container footer">

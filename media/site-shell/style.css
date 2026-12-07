@@ -78,13 +78,40 @@ body:has(.landing-hero) .top { position: fixed; }
   background: var(--paper); color: #ddd; font-size: .82rem; font-weight: 550; white-space: nowrap;
 }
 .github-star:is(:hover, :focus-visible) { color: #fff; border-color: #676767; }
-@media (max-width: 640px) {
-  .star-caption { display: none; }
+.mobile-sheet-trigger, .mobile-sheet { display: none; }
+@media (max-width: 760px) {
+  .top .bar { flex: 1; flex-wrap: nowrap; padding-inline: 14px; }
+  .top .bar > .menu-link, .top > .github-star { display: none; }
+  .top .mobile-sheet-trigger { position: absolute; right: 3px; }
+  .mobile-sheet-trigger, .mobile-sheet-heading button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--ink); cursor: pointer; pointer-events: auto;
+  }
+  .mobile-sheet-trigger:is(:hover, :focus-visible), .mobile-sheet-heading button:is(:hover, :focus-visible) {
+    background: var(--wash);
+  }
+  html:has(.mobile-sheet[open]) { overflow: hidden; }
+  .mobile-sheet[open] {
+    display: block; position: fixed; inset: 0; margin: 0 0 0 auto; padding: 0;
+    width: min(24rem, calc(100% - 32px)); max-width: none; height: 100%; max-height: none;
+    border: 0; border-inline-start: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+    box-shadow: -16px 0 56px rgb(0 0 0 / 25%); pointer-events: auto;
+  }
+  .mobile-sheet::backdrop { background: rgb(0 0 0 / 56%); }
+  .mobile-sheet-body {
+    display: flex; flex-direction: column; height: 100%; overflow-y: auto; overscroll-behavior: contain;
+    padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) 20px;
+  }
+  .mobile-sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .mobile-sheet-heading strong { font-size: 1.125rem; letter-spacing: -.025em; }
+  .mobile-site-links { display: grid; }
+  .mobile-site-links a { display: flex; align-items: center; min-height: 48px; font-size: 1.125rem; }
+  .mobile-site-links + .github-star { align-self: flex-start; margin-top: 20px; min-height: 44px; }
 }
-@media (max-width: 460px) {
-  .bar { border-radius: 20px; }
-  .bar > .brand { flex-basis: 100%; justify-content: flex-start; }
-  .bar > a { min-height: 36px; }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .mobile-sheet[open] { animation: sheet-enter 180ms ease-out; }
+  @keyframes sheet-enter { from { transform: translateX(var(--sheet-entry-x, 100%)); } }
 }
 @media (prefers-reduced-motion: no-preference) {
   .bar::before { transition: opacity 180ms ease-out; }

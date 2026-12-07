@@ -484,7 +484,7 @@ html:has(.doc-shell), .doc-tree { scrollbar-gutter: stable; }
 .doc-next:hover { border-color: var(--muted); }
 .doc-next span:first-child { font-size: .82rem; color: var(--muted); }
 .doc-next strong { display: block; color: var(--ink); font: 600 1.1rem/1.5 var(--sans); }
-.doc-menu-toggle, .doc-mobile-outline { display: none; }
+.doc-mobile-outline { display: none; }
 .doc-tree { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scrollbar-width: thin; padding: 4px; }
 .doc-library { min-width: 0; }
 body:has(.doc-shell) {
@@ -521,13 +521,19 @@ body:has(.doc-shell) {
 }
 @media (max-width: 760px) {
   .doc-grid { display: block; padding-block: 18px 48px; }
-  .doc-library { margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-  .doc-library .doc-rail-title { display: none; }
-  .doc-menu-toggle { display: flex; align-items: center; gap: .5em; border: 0; padding: 4px 0; background: none; color: inherit; font-size: .9rem; font-weight: 550; cursor: pointer; }
-  .doc-menu-toggle::before { content: "▸"; }
-  .doc-menu-toggle[aria-expanded="true"]::before { content: "▾"; }
-  .doc-menu-toggle[aria-expanded="false"] + .doc-tree { display: none; }
-  .doc-tree { max-height: 45dvh; padding: 8px 4px; }
+  .doc-library { margin-bottom: 16px; }
+  .doc-library > .doc-rail-title, .doc-library > .doc-tree { display: none; }
+  .doc-library > .mobile-sheet-trigger { font-size: .9rem; font-weight: 550; color: var(--muted); padding-inline: 0 10px; }
+  .doc-library > .mobile-sheet[open] {
+    --sheet-entry-x: -100%;
+    margin: 0 auto 0 0;
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--rule);
+    box-shadow: 16px 0 56px rgb(0 0 0 / 25%);
+  }
+  .doc-library .mobile-sheet-body { padding-left: max(20px, env(safe-area-inset-left)); }
+  .mobile-sheet .doc-tree { flex: 1; padding: 4px; }
+  .mobile-sheet .doc-tree a, .mobile-sheet .doc-group > summary { display: flex; align-items: center; min-height: 44px; }
   .doc-article h1 { overflow-wrap: anywhere; }
 }
 .doc-shell summary { cursor: pointer; font-size: .9rem; font-weight: 550; }
@@ -619,3 +625,34 @@ body:has(.doc-shell) {
 .reading.large .prose, .reading.large .contents p { font-size: 1.3rem; }
 .reading aside ul { padding: 0; list-style: none; }
 .reading aside li { margin-block: .5em; }
+
+.cookie-banner {
+  position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(24rem, calc(100% - 32px)); max-height: 85dvh; overflow-y: auto; padding: 20px;
+  color: var(--ink); background: #191b1e; border: 1px solid var(--rule); border-radius: 14px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+}
+.cookie-banner h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+.cookie-banner p { margin-block: 10px 16px; color: #c4c4c4; font-size: .9rem; }
+.cookie-banner a { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+.cookie-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cookie-actions button {
+  flex: 1 1 auto; min-height: 44px; padding: 8px 12px; border: 1px solid #494b50; border-radius: 7px;
+  background: #24262a; color: var(--ink); font-size: .9rem; font-weight: 550; cursor: pointer;
+}
+.cookie-actions button:hover { background: #323439; }
+body:has(.analytics-choice) .cookie-banner { display: none; }
+.analytics-choice {
+  display: inline-flex; gap: 2px; padding: 3px; margin-top: 16px;
+  border: 1px solid var(--rule); border-radius: 10px;
+}
+.analytics-choice button {
+  min-width: 64px; min-height: 44px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--muted); font-weight: 550; cursor: pointer;
+}
+.analytics-choice button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cookie-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: .92rem; }
+.cookie-table :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.cookie-table th { font-weight: 550; }
+.cookie-table td { color: var(--muted); }
+.cookie-table code { font: .9em var(--mono); overflow-wrap: anywhere; }

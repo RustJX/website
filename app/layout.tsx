@@ -1,1 +1,7 @@
-export { SiteShell as default } from "@rustjx/site-shell";
+import type { ReactNode } from "react";
+import { SiteShell } from "@rustjx/site-shell";
+import { CookieConsent } from "./cookie-consent";
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <CookieConsent><SiteShell>{children}</SiteShell></CookieConsent>;
+}

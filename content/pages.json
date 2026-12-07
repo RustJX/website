@@ -6,5 +6,5 @@
   { "path": "/brandkit", "title": "Brand Kit", "description": "Download RustJX logos and brand guidelines." },
   { "path": "/privacy", "title": "Privacy Policy", "description": "How the RustJX website handles requests and visitor information." },
   { "path": "/terms", "title": "Terms", "description": "Terms for the RustJX website, software and brand assets." },
-  { "path": "/cookies", "title": "Cookies", "description": "How the RustJX website uses browser memory and cached files." }
+  { "path": "/cookies", "title": "Cookies", "description": "Manage analytics consent and learn how RustJX uses cookies, browser storage and cached files." }
 ]
