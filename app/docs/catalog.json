@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "getting-started",
+    "title": "Getting started",
+    "topics": [
+      {
+        "id": "blog",
+        "slug": "first-page",
+        "title": "Create your first page",
+        "description": "Create a RustJX application, render your first React page and start the Rust server."
+      },
+      {
+        "id": "configuration",
+        "slug": "configuration",
+        "title": "Project configuration",
+        "description": "Configure the listen address, default language and supported locales for a RustJX application."
+      },
+      {
+        "id": "rendering",
+        "slug": "rendering",
+        "title": "Server rendering and hydration",
+        "description": "Follow a request from server-rendered HTML to React hydration in the browser."
+      }
+    ]
+  },
+  {
+    "slug": "routing",
+    "title": "Routing and responses",
+    "topics": [
+      {
+        "id": "routes",
+        "slug": "routes",
+        "title": "Pages and routes",
+        "description": "Map files to URLs, read dynamic route parameters and load page data in Rust."
+      },
+      {
+        "id": "layouts",
+        "slug": "layouts",
+        "title": "Nested layouts",
+        "description": "Share React layouts and preserve component state while navigating between related pages."
+      },
+      {
+        "id": "metadata",
+        "slug": "metadata",
+        "title": "Metadata and sharing",
+        "description": "Set page titles, descriptions, canonical URLs and Open Graph fields in a Rust handler."
+      },
+      {
+        "id": "not-found",
+        "slug": "not-found",
+        "title": "404 responses",
+        "description": "Return an HTTP 404 from a Rust loader and render a custom not-found page."
+      },
+      {
+        "id": "redirects",
+        "slug": "redirects",
+        "title": "Redirects",
+        "description": "Move a route, choose an HTTP redirect status and preserve query parameters."
+      },
+      {
+        "id": "api",
+        "slug": "api",
+        "title": "JSON APIs",
+        "description": "Register a JSON endpoint alongside React pages with an Axum handler."
+      }
+    ]
+  },
+  {
+    "slug": "navigation",
+    "title": "Navigation and caching",
+    "topics": [
+      {
+        "id": "navigation",
+        "slug": "client-navigation",
+        "title": "Client navigation and prefetch",
+        "description": "Prefetch internal links and navigate between RustJX pages without reloading the document."
+      },
+      {
+        "id": "cache",
+        "slug": "cache",
+        "title": "Page cache policy",
+        "description": "Set client cache lifetimes and HTTP cache policy for RustJX pages."
+      },
+      {
+        "id": "revalidation",
+        "slug": "revalidation",
+        "title": "Cache invalidation from Rust",
+        "description": "Invalidate cached paths after a write and notify open browser tabs."
+      }
+    ]
+  },
+  {
+    "slug": "deployment",
+    "title": "Deployment",
+    "topics": [
+      {
+        "id": "deployment",
+        "slug": "single-binary",
+        "title": "Deploy a single binary",
+        "description": "Build a release executable with the React assets embedded and configure its public origin."
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+You change a button from “Retry” to “Retry deployment,” build a release, and copy it to a server. Where does that new label live? In RustJX there are two places to account for. The server bundle can render it into the initial HTML. The browser bundle contains the component that takes over once the page hydrates.
+
+## Build the view before the executable
+
+The frontend build produces a server bundle, a browser bundle and the stylesheet. Cargo embeds that snapshot when it compiles the application. After editing TSX, refresh the frontend build before compiling the release. Otherwise Cargo can produce a fresh executable containing yesterday’s button.
+
+With a CLI-generated application, run `cargo rustjx dev` to refresh the bundles and check the page locally. Stop the development server, then compile the release for the target operating system and architecture.
+
+```sh
+cargo build --locked --release
+```
+
+For an application whose Cargo binary is named `my-app`, the native release build writes `target/release/my-app`. That file carries the Rust handlers, the embedded renderer and the generated frontend assets. Bun and the JavaScript build tools stay on the build machine.
+
+## Start a copy in an empty directory
+
+One revealing release test is to copy the binary to an empty directory on a compatible machine. Start it on loopback and request a page you changed.
+
+```sh
+RUSTJX_ADDR=127.0.0.1:8080 ./my-app
+```
+
+From another terminal, request that page and check for the new label in the response body. Then request the exact browser script URL referenced by that HTML. A successful HTML response proves the server can render the page. A successful script response verifies that this instance can also supply the asset that page asked for. Finally, exercise the button in a browser to check hydration.
+
+## Keep the previous browser in mind
+
+A reader can receive HTML from release A just before release B goes live. Seconds later their browser requests A’s versioned script. During a rolling deployment, that request may land on a different instance. If you serve immutable assets from a shared origin, publish the new assets before switching traffic and retain the previous versions for readers still using them.
+
+The executable gives you a concrete rollback unit for the application code and its embedded assets. Database migrations, uploaded files and runtime secrets have their own lifecycles. Before a rollout, try yesterday’s binary against today’s schema in staging. You will know whether switching back to it is enough to restore service. [Read the single-binary deployment guide](/docs/deployment/single-binary).

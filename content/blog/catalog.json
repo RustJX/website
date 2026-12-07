@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "why-rustjx",
+    "title": "Why RustJX?",
+    "summary": "A good reason to choose RustJX is that your Rust handler already knows how to answer the request. React can turn that answer into a page.",
+    "category": "Architecture",
+    "cover": [
+      "Rust handlers.",
+      "React views."
+    ],
+    "tags": [
+      "rust",
+      "react",
+      "ssr"
+    ]
+  },
+  {
+    "slug": "how-much-ram-does-your-server-need",
+    "title": "How much RAM does your server need?",
+    "summary": "Our RustJX benchmark recorded a 31.2 MiB server peak. Turning that measurement into a hosting decision takes a different experiment.",
+    "category": "Performance",
+    "cover": [
+      "31.2 MiB",
+      "at peak"
+    ],
+    "tags": [
+      "memory",
+      "benchmarks",
+      "linux"
+    ]
+  },
+  {
+    "slug": "shipping-a-rustjx-binary",
+    "title": "What ships in a RustJX executable?",
+    "summary": "Follow a TSX edit from the build machine to a running release, then check the two responses that reveal a mismatched deployment.",
+    "category": "Deployment",
+    "cover": [
+      "Server bundle",
+      "Client assets",
+      "One executable"
+    ],
+    "tags": [
+      "rust",
+      "builds",
+      "deployment"
+    ]
+  },
+  {
+    "slug": "server-rendering-with-rust",
+    "title": "Server rendering with Rust",
+    "summary": "What happens between entering a URL and reading the first line of a post?",
+    "category": "Rendering",
+    "cover": [
+      "HTML first.",
+      "Then hydration."
+    ],
+    "tags": [
+      "ssr",
+      "react",
+      "hydration"
+    ]
+  },
+  {
+    "slug": "keeping-links-alive",
+    "title": "Keeping links alive",
+    "summary": "How can a reader follow an old bookmark after a post moves?",
+    "category": "Routing",
+    "cover": [
+      "Old bookmark",
+      "308 →",
+      "New address"
+    ],
+    "tags": [
+      "routing",
+      "redirects",
+      "http"
+    ]
+  }
+]

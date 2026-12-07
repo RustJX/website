@@ -1,0 +1,10 @@
+[
+  { "path": "/", "title": "A Rust framework for server-rendered React", "description": "Write your UI in React and serve it with Rust. RustJX renders your pages to HTML and packages your app as a single binary." },
+  { "path": "/docs", "title": "Documentation", "description": "Create a RustJX application with Rust routes and React pages. Learn how to add layouts, navigation and caching, then deploy a single binary." },
+  { "path": "/blog", "title": "Blog", "description": "Articles on RustJX architecture, server rendering, memory use, deployment and routing." },
+  { "path": "/changelog", "title": "Changelog", "description": "RustJX framework release notes by version and publication date." },
+  { "path": "/brandkit", "title": "Brand Kit", "description": "Download RustJX logos and brand guidelines." },
+  { "path": "/privacy", "title": "Privacy Policy", "description": "How the RustJX website handles requests and visitor information." },
+  { "path": "/terms", "title": "Terms", "description": "Terms for the RustJX website, software and brand assets." },
+  { "path": "/cookies", "title": "Cookies", "description": "How the RustJX website uses browser memory and cached files." }
+]

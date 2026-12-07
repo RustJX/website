@@ -1,0 +1,19 @@
+A process can sit comfortably in memory all morning and run out during a rollout. The new instance is warming up, the old one is draining requests, and for a short time both need space. A chart averaged over five minutes can make that overlap almost disappear. Your container’s memory limit still has to accommodate it.
+
+## Read the number with its workload
+
+In the December 7 RustJX benchmark, the median peak was **31.2 MiB** across ten server runs. Each run started a rebuilt executable in a fresh Linux cgroup, checked three URLs, warmed them, then sent 60 requests at five per second. The peak covered startup through the last request and included memory charged to the cgroup, including filesystem cache.
+
+The same report measured **251.2 MiB** for an incremental rebuild after one TSX edit. These figures answer two different operational questions. If CI builds the executable and sends it to your host, the compiler uses CI’s memory budget. If you rebuild on the serving machine, the compiler and running application can compete for RAM. Neither measurement includes your database or reverse proxy. [See the benchmark results and methodology](/#benchmarks).
+
+## Count what can be alive together
+
+Suppose a service peaks at 180 MiB under your target traffic. During a rolling update, two instances on the same host could use roughly 360 MiB together before counting the OS, proxy, monitoring agent, or any database on that machine. That is a planning estimate. If the replicas run on separate hosts, the overlap falls into different budgets.
+
+Request overlap matters inside a process, too. A slow upstream can leave several responses under construction at once. Repeat the test with a slower dependency and a realistically large response. Watch whether memory settles after the burst, and record tail latency alongside the peak. A service that stays under its limit by reclaiming memory aggressively can still miss its response-time target.
+
+## Measure at the boundary you actually limit
+
+On Linux with cgroup v2, read the service cgroup’s `memory.current`, `memory.peak`, and `memory.events`. The first gives a snapshot in bytes. The peak catches short excursions a sampling dashboard might miss. The event counters help explain what happened when a boundary was reached. Compare counter values before and after each run. [Linux kernel memory controller reference](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory).
+
+Run a cold start, a steady traffic period, a burst, and a deployment under that same limit. Record the peak and response latency for each. The most useful capacity figure is the smallest budget that handles those scenarios with measured room for variation. Keep the workload beside the number so the next person knows when to measure again.

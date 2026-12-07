@@ -1,0 +1,3 @@
+A reader opens a bookmark saved before the blog moved. Rust matches the old path and sends a permanent redirect. The Location header points to the current post, so the browser can take the reader there.
+
+Try /old-blog/keeping-links-alive?ref=newsletter. The redirect carries the query string to /blog/keeping-links-alive?ref=newsletter, preserving the link back to its source.

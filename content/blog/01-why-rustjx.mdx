@@ -1,0 +1,19 @@
+Imagine opening a deployment dashboard from an alert on your phone. The release either exists, has moved, or never deployed. Your Rust service can already distinguish those cases. The interesting question is who owns the first HTTP response when a person opens that URL in a browser.
+
+## Give the handler the first word
+
+In RustJX, a page can have a Rust loader beside its React component. For a route such as `/releases/42`, the loader can look up release 42, decide whether the visitor can see it, and choose a response. A missing release can produce a 404 on that very request. For a release that exists, the handler passes the fields the page needs to the renderer.
+
+That last decision is worth making deliberately. The component may need a version, timestamp and deployment status. Credentials used for the lookup belong in the handler. The props travel to the browser so that React can hydrate the page.
+
+## Read the page before touching it
+
+The embedded JavaScript engine renders the React tree on the server. Open the response body and you can read the deployment status in the HTML. Once the client bundle loads, React attaches the interactions. A details toggle can then expand a list of changes without another trip to the service.
+
+You can try the distinction on a single screen. Request the URL with `curl` and look for the actual status text. Then open the same URL in a browser and operate the toggle. Those two checks exercise different parts of the application, and each tells you something useful when a release goes wrong.
+
+## When the trade is worthwhile
+
+RustJX makes sense when a team wants its Rust code to own routing and data access, and already uses React to build interfaces. It brings the handler and the view into one release. That also couples their release schedules. A change to a status label goes through the frontend build and a new executable, even when the data contract stays the same.
+
+For a first evaluation, choose a screen with one meaningful failure case and one interaction. A release detail page with a missing release and an expandable change list will teach you more about the fit than a page that always returns “Hello.” [Read the RustJX getting-started guide](/docs/getting-started/first-page).

@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "kernel": "6.8.0-64-generic",
+    "arch": "aarch64",
+    "cpus": 6,
+    "memoryGiB": 8,
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "node": "v22.22.3",
+    "bun": "1.3.10",
+    "rustjx": "0.1.0",
+    "react": "19.3.1",
+    "referenceVersion": "16.4.6",
+    "image": "sha256:0ee88e94cf930b138cf179a093294444f827987d51268a11379ae156686eac99"
+  },
+  "summary": {
+    "reference": {
+      "cleanSeconds": {
+        "median": 1.8598089134902693,
+        "min": 1.804250369023066,
+        "max": 2.0367004350409843
+      },
+      "cleanBytes": {
+        "median": 866772992.0,
+        "min": 643162112,
+        "max": 884805632
+      },
+      "rebuildSeconds": {
+        "median": 1.2175207810068969,
+        "min": 1.183541067992337,
+        "max": 1.391103218018543
+      },
+      "rebuildBytes": {
+        "median": 613916672.0,
+        "min": 595030016,
+        "max": 624259072
+      },
+      "runtimeBytes": {
+        "median": 81326080.0,
+        "min": 75911168,
+        "max": 84140032
+      }
+    },
+    "rustjx": {
+      "cleanSeconds": {
+        "median": 25.448353032494197,
+        "min": 25.137655808008276,
+        "max": 27.979864126013126
+      },
+      "cleanBytes": {
+        "median": 1829509120.0,
+        "min": 1794936832,
+        "max": 2015039488
+      },
+      "rebuildSeconds": {
+        "median": 0.8509073560417164,
+        "min": 0.8343636759673245,
+        "max": 0.9420304470113479
+      },
+      "rebuildBytes": {
+        "median": 263426048.0,
+        "min": 263176192,
+        "max": 263761920
+      },
+      "runtimeBytes": {
+        "median": 32741376.0,
+        "min": 32464896,
+        "max": 32792576
+      }
+    }
+  },
+  "rounds": [
+    {
+      "reference": {
+        "clean": {
+          "seconds": 2.0367004350409843,
+          "bytes": 643162112
+        },
+        "rebuild": {
+          "seconds": 1.2363069530110806,
+          "bytes": 616026112
+        },
+        "runtimeBytes": 82022400
+      },
+      "rustjx": {
+        "clean": {
+          "seconds": 26.646670622983947,
+          "bytes": 2015039488
+        },
+        "rebuild": {
+          "seconds": 0.8687981439870782,
+          "bytes": 263761920
+        },
+        "runtimeBytes": 32714752
+      }
+    },
+    {
+      "rustjx": {
+        "clean": {
+          "seconds": 26.43229035800323,
+          "bytes": 1824178176
+        },
+        "rebuild": {
+          "seconds": 0.8962429210077971,
+          "bytes": 263225344
+        },
+        "runtimeBytes": 32624640
+      },
+      "reference": {
+        "clean": {
+          "seconds": 1.923347189964261,
+          "bytes": 884805632
+        },
+        "rebuild": {
+          "seconds": 1.250952322036028,
+          "bytes": 624259072
+        },
+        "runtimeBytes": 81412096
+      }
+    },
+    {
+      "reference": {
+        "clean": {
+          "seconds": 2.022173385019414,
+          "bytes": 881541120
+        },
+        "rebuild": {
+          "seconds": 1.2936410490074195,
+          "bytes": 605224960
+        },
+        "runtimeBytes": 80924672
+      },
+      "rustjx": {
+        "clean": {
+          "seconds": 25.811070005001966,
+          "bytes": 1844015104
+        },
+        "rebuild": {
+          "seconds": 0.9420304470113479,
+          "bytes": 263364608
+        },
+        "runtimeBytes": 32743424
+      }
+    },
+    {
+      "rustjx": {
+        "clean": {
+          "seconds": 27.979864126013126,
+          "bytes": 1837015040
+        },
+        "rebuild": {
+          "seconds": 0.8457188910106197,
+          "bytes": 263487488
+        },
+        "runtimeBytes": 32739328
+      },
+      "reference": {
+        "clean": {
+          "seconds": 1.8677257499657571,
+          "bytes": 856567808
+        },
+        "rebuild": {
+          "seconds": 1.3432880429900251,
+          "bytes": 623267840
+        },
+        "runtimeBytes": 83103744
+      }
+    },
+    {
+      "reference": {
+        "clean": {
+          "seconds": 1.9071941889706068,
+          "bytes": 867180544
+        },
+        "rebuild": {
+          "seconds": 1.391103218018543,
+          "bytes": 605290496
+        },
+        "runtimeBytes": 75911168
+      },
+      "rustjx": {
+        "clean": {
+          "seconds": 25.58310609299224,
+          "bytes": 1864138752
+        },
+        "rebuild": {
+          "seconds": 0.8470573500380851,
+          "bytes": 263254016
+        },
+        "runtimeBytes": 32743424
+      }
+    },
+    {
+      "rustjx": {
+        "clean": {
+          "seconds": 25.264096378989052,
+          "bytes": 1823936512
+        },
+        "rebuild": {
+          "seconds": 0.8440846999874339,
+          "bytes": 263274496
+        },
+        "runtimeBytes": 32464896
+      },
+      "reference": {
+        "clean": {
+          "seconds": 1.8405340560129844,
+          "bytes": 883216384
+        },
+        "rebuild": {
+          "seconds": 1.1987346090027131,
+          "bytes": 595030016
+        },
+        "runtimeBytes": 81240064
+      }
+    },
+    {
+      "reference": {
+        "clean": {
+          "seconds": 1.810151007026434,
+          "bytes": 866897920
+        },
+        "rebuild": {
+          "seconds": 1.1974495809990913,
+          "bytes": 613076992
+        },
+        "runtimeBytes": 84140032
+      },
+      "rustjx": {
+        "clean": {
+          "seconds": 25.254220585979056,
+          "bytes": 1794936832
+        },
+        "rebuild": {
+          "seconds": 0.8343636759673245,
+          "bytes": 263176192
+        },
+        "runtimeBytes": 32727040
+      }
+    },
+    {
+      "rustjx": {
+        "clean": {
+          "seconds": 25.313599971996155,
+          "bytes": 1833832448
+        },
+        "rebuild": {
+          "seconds": 0.8547573620453477,
+          "bytes": 263725056
+        },
+        "runtimeBytes": 32780288
+      },
+      "reference": {
+        "clean": {
+          "seconds": 1.8518920770147815,
+          "bytes": 837189632
+        },
+        "rebuild": {
+          "seconds": 1.1918391739600338,
+          "bytes": 615014400
+        },
+        "runtimeBytes": 79888384
+      }
+    },
+    {
+      "reference": {
+        "clean": {
+          "seconds": 1.838542568963021,
+          "bytes": 843923456
+        },
+        "rebuild": {
+          "seconds": 1.183541067992337,
+          "bytes": 614756352
+        },
+        "runtimeBytes": 81469440
+      },
+      "rustjx": {
+        "clean": {
+          "seconds": 25.137655808008276,
+          "bytes": 1818705920
+        },
+        "rebuild": {
+          "seconds": 0.8437479810090736,
+          "bytes": 263507968
+        },
+        "runtimeBytes": 32792576
+      }
+    },
+    {
+      "rustjx": {
+        "clean": {
+          "seconds": 25.24749600799987,
+          "bytes": 1825185792
+        },
+        "rebuild": {
+          "seconds": 0.8735590180149302,
+          "bytes": 263565312
+        },
+        "runtimeBytes": 32776192
+      },
+      "reference": {
+        "clean": {
+          "seconds": 1.804250369023066,
+          "bytes": 866648064
+        },
+        "rebuild": {
+          "seconds": 1.188881834037602,
+          "bytes": 608854016
+        },
+        "runtimeBytes": 79097856
+      }
+    }
+  ]
+}
