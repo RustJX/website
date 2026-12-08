@@ -1,5 +1,19 @@
 const releases = [
   {
+    version: "0.2.0",
+    date: "2026-12-08",
+    displayDate: "December 8, 2026",
+    title: "V8 is the default renderer",
+    changes: [
+      <>Apps now start one V8 worker that compiles the server bundle once. Each HTML request gets
+        a fresh JavaScript context. Set <code>App::with_v8_workers</code> to run more renders in parallel.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/5" target="_blank" rel="noopener noreferrer">PR #5</a></>,
+      <>For low-traffic apps that prioritize idle memory, set <code>default-features = false</code> and{" "}
+        <code>features = ["boa"]</code> on the RustJX dependency. This builds the app without V8.</>,
+      <>The <code>cargo-rustjx</code> 0.2.0 CLI creates projects using the 0.2 engine.</>,
+    ],
+  },
+  {
     version: "0.1.1",
     date: "2026-12-08",
     displayDate: "December 8, 2026",
