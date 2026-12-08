@@ -1,4 +1,4 @@
-@import url("/assets/site-shell.css");
+@import url("/assets/site-shell.css?v=2");
 .changelog {
   max-width: 1000px;
   padding-block: clamp(56px, 8vw, 116px);
