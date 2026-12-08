@@ -97,7 +97,7 @@ test("the header and footer link to framework releases by version and publicatio
     expect(response.status).toBe(200);
     const doc = parser.parseFromString(await response.text(), "text/html");
     expect(doc.querySelector("main h1")?.textContent).toBe("Changelog");
-    const dates = [...doc.querySelectorAll("main time")].map(time => time.getAttribute("datetime")!);
+    const dates = [...doc.querySelectorAll(".release-timeline time")].map(time => time.getAttribute("datetime")!);
     expect(dates).toContain("2026-12-07");
     expect(dates).toEqual([...dates].sort().reverse());
     const release = doc.getElementById("v0.1.0")?.closest("section");
@@ -105,6 +105,12 @@ test("the header and footer link to framework releases by version and publicatio
     expect(release?.querySelector("time")?.getAttribute("datetime")).toBe("2026-12-07");
     expect(release?.querySelector("ul")?.textContent).toContain("Boa");
     expect(release?.querySelector("a")?.getAttribute("href")).toBe("https://crates.io/crates/rustjx/0.1.0");
+    const updates = doc.querySelector('section[aria-labelledby="website-updates"]');
+    for (const id of ["example", "benchmarks"]) {
+      expect(updates?.querySelector(`a[href="/#${id}"]`)).toBeTruthy();
+      expect(home.getElementById(id)).toBeTruthy();
+    }
+    expect(home.getElementById("example")?.nextElementSibling?.id).toBe("benchmarks");
   } finally {
     await window.happyDOM.close();
   }
@@ -151,7 +157,7 @@ test("article search matches titles and summaries and can clear an empty result"
 });
 
 
-test("every sitemap URL has server-rendered metadata, JSON-LD and a shareable image", async () => {
+test("every sitemap URL has server-rendered metadata, a shareable image and safe external links", async () => {
   const robots = await (await fetch(urlFor("/robots.txt"))).text();
   expect(robots).toContain("Sitemap: " + publicOrigin + "/sitemap.xml");
   const llms = await (await fetch(urlFor("/llms.txt"))).text();
@@ -169,6 +175,13 @@ test("every sitemap URL has server-rendered metadata, JSON-LD and a shareable im
       const response = await fetch(urlFor(url.pathname), { redirect: "error" });
       expect(response.status).toBe(200);
       const doc = parser.parseFromString(await response.text(), "text/html");
+      for (const link of doc.querySelectorAll("a[href]")) {
+        const destination = new URL(link.getAttribute("href")!, url);
+        if (["http:", "https:"].includes(destination.protocol) && destination.origin !== url.origin) {
+          expect(link.getAttribute("target"), destination.href).toBe("_blank");
+          expect(link.relList.contains("noopener"), destination.href).toBe(true);
+        }
+      }
       const content = (selector: string) => doc.head.querySelector(selector)?.getAttribute("content");
       expect(doc.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(url.href);
       expect(content('meta[property="og:url"]')).toBe(url.href);

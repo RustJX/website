@@ -92,6 +92,13 @@ fn main() -> std::io::Result<()> {
             ),
         )
         .api(
+            "/assets/ssr-renderers.json",
+            asset(
+                "application/json",
+                include_bytes!("../app/benchmarks/ssr-renderers.json"),
+            ),
+        )
+        .api(
             "/assets/card-grain.png",
             asset("image/png", include_bytes!("../artwork/card-grain.png")),
         )

@@ -27,28 +27,26 @@ const features = [
 
 const snippets = [
   {
-    label: "Static route", file: "app/docs/page.tsx", request: "/docs",
+    label: "Rust handler", file: "app/blog/[slug]/page.rs",
     lines: [
-      <><span className="tsx-keyword">export default function</span> <span className="tsx-function">Docs</span>() {'{'}</>,
-      <>  <span className="tsx-keyword">return</span> (</>,
-      <>    <span className="tsx-tag">{'<main>'}</span></>,
-      <>      <span className="tsx-tag">{'<h1>'}</span>Documentation<span className="tsx-tag">{'</h1>'}</span></>,
-      <>      <span className="tsx-tag">{'<a '}</span><span className="tsx-type">href</span>=<span className="tsx-string">"/docs/routing"</span><span className="tsx-tag">{'>'}</span>Routing<span className="tsx-tag">{'</a>'}</span></>,
-      <>    <span className="tsx-tag">{'</main>'}</span></>,
-      '  );',
+      <><span className="tsx-keyword">pub(super) async fn</span> <span className="tsx-function">load</span>(</>,
+      '    page: Page, Path(slug): Path<String>,',
+      ') -> Response {',
+      <>    <span className="tsx-keyword">let Some</span>(post) = posts::find(&amp;slug) <span className="tsx-keyword">else</span> {'{'}</>,
+      '        return page.not_found().await;',
+      '    };',
+      '    let meta = Metadata::title(post.title);',
+      <>    page.render(json!({'{'} <span className="tsx-string">"post"</span>: post {'}'}), meta).await</>,
       '}',
     ],
   },
   {
-    label: "Dynamic route", file: "app/docs/[topic]/page.tsx", request: "/docs/routing",
+    label: "React page", file: "app/blog/[slug]/page.tsx",
     lines: [
-      <><span className="tsx-keyword">type</span> <span className="tsx-type">Props</span> = {'{'}</>,
-      <>  params: {'{'} topic: <span className="tsx-type">string</span> {'}'};</>,
-      '};',
+      <><span className="tsx-keyword">type</span> <span className="tsx-type">Props</span> = {'{'} post: {'{'} title: string {'}'} {'}'};</>,
       '',
-      <><span className="tsx-keyword">export default function</span> <span className="tsx-function">Topic</span>({'{ params }'}: <span className="tsx-type">Props</span>) {'{'}</>,
-      <>  <span className="tsx-comment">{'// /docs/routing → params.topic is "routing"'}</span></>,
-      <>  <span className="tsx-keyword">return</span> <span className="tsx-tag">{'<h1>'}</span>{'{params.topic}'}<span className="tsx-tag">{'</h1>'}</span>;</>,
+      <><span className="tsx-keyword">export default function</span> <span className="tsx-function">Article</span>({'{ post }'}: Props) {'{'}</>,
+      <>    <span className="tsx-keyword">return</span> <span className="tsx-tag">{'<h1>'}</span>{'{post.title}'}<span className="tsx-tag">{'</h1>'}</span>;</>,
       '}',
     ],
   },
@@ -98,10 +96,18 @@ function StartCommand() {
 function Example() {
   const [selected, select] = useState(0);
   const snippet = snippets[selected];
-  return <section id="example" className="example container">
-    <div><h2>How routing works</h2><p>RustJX maps each <code>page.tsx</code> to a URL based on its folder. Wrap a folder name in brackets to capture that part of the URL and read it from the page’s <code>params</code> prop.</p><a className="textlink" href="/docs/routing/routes">Read the routing guide <span aria-hidden="true">→</span></a></div>
+  return <section id="example" className="example container" aria-labelledby="example-title">
+    <div>
+      <h2 id="example-title">From a Rust handler to HTML</h2>
+      <p>A reader opens <code>/blog/hello-rust</code>. Rust looks up the post by its slug
+        and passes it to the React page. The first HTML response already contains the title.</p>
+      <a className="textlink" data-rustjx-link href="/docs/routing/routes#read-a-route-parameter">
+        Read the routing guide <span aria-hidden="true">→</span>
+      </a>
+    </div>
     <div className="editor">
-      <div className="filebar" role="group" aria-label="Route type">
+      <div className="editor-request"><span>GET</span><code>/blog/hello-rust</code></div>
+      <div className="filebar" role="group" aria-label="Request source files">
         {snippets.map(({ label }, i) => <button key={label} type="button" aria-pressed={i === selected}
           onClick={() => select(i)}>{label}</button>)}
       </div>
@@ -109,7 +115,10 @@ function Example() {
       <pre tabIndex={0} aria-label={snippet.file}><code>{snippet.lines.map((line, i) =>
         <span className="editor-line" key={i}><span className="line-number" aria-hidden="true">{i + 1}</span>{line}{i + 1 < snippet.lines.length ? "\n" : ""}</span>
       )}</code></pre>
-      <div className="editor-request"><span>GET</span><code>{snippet.request}</code></div>
+      <div className="editor-response">
+        <span>Rendered HTML</span>
+        <code><span className="tsx-tag">{'<h1>'}</span>Hello Rust<span className="tsx-tag">{'</h1>'}</span></code>
+      </div>
     </div>
   </section>;
 }
@@ -125,7 +134,7 @@ export default function Home({ ssrLoad }: { ssrLoad?: SsrLoadSummary | null }) {
         <StartCommand />
         <div className="landing-actions">
           <a data-rustjx-link className="button primary" href="/docs/getting-started/first-page">Build your first page <span aria-hidden="true">→</span></a>
-          <a className="landing-example" href="#example">View example</a>
+          <a className="landing-example" href="#example">See a RustJX request</a>
         </div>
       </div>
     </section>
@@ -152,9 +161,9 @@ export default function Home({ ssrLoad }: { ssrLoad?: SsrLoadSummary | null }) {
       </ol>
     </section>
     <FrameworkFeatures showWave={showWave} />
+    <Example />
     <Benchmarks />
     {ssrLoad && <SsrLoad {...ssrLoad} />}
-    <Example />
     <section className="latest-posts container" aria-labelledby="latest-title" id="latest-posts">
       <header><h2 id="latest-title">Latest articles</h2><a className="textlink" data-rustjx-link href="/blog">All posts <span aria-hidden="true">→</span></a></header>
       <ul className="post-grid">{articles.slice(0, 3).map(post =>

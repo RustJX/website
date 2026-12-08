@@ -1,5 +1,21 @@
 const releases = [
   {
+    version: "0.1.1",
+    date: "2026-12-08",
+    displayDate: "December 8, 2026",
+    title: "Optional V8 rendering",
+    changes: [
+      <>Enable the <code>v8</code> feature and select <code>App::with_v8_workers</code> for HTML rendering.
+        Each worker compiles the bundle once and runs it in a fresh context for every request.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/4" target="_blank" rel="noopener noreferrer">PR #4</a></>,
+      <>When all page slots are busy, requests wait in arrival order for the next available slot.
+        An expired wait returns HTTP 503. Set a queue capacity and wait timeout with{" "}
+        <code>App::page_queue</code>.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/3" target="_blank" rel="noopener noreferrer">PR #3</a></>,
+      "Add named meta tags, Open Graph properties and JSON-LD to the page head.",
+    ],
+  },
+  {
     version: "0.1.0",
     date: "2026-12-07",
     displayDate: "December 7, 2026",
@@ -16,7 +32,7 @@ const releases = [
 export default function Changelog() {
   return <article className="container changelog">
     <h1>Changelog</h1>
-    <p className="changelog-intro">Release notes for the RustJX framework.</p>
+    <p className="changelog-intro">Framework releases and updates to the RustJX website.</p>
     <ol className="release-timeline">
       {releases.map(release => <li key={release.version}>
         <section className="change-day" aria-labelledby={`v${release.version}`}>
@@ -26,11 +42,27 @@ export default function Changelog() {
           </header>
           <div className="release-notes">
             <h3>{release.title}</h3>
-            <ul>{release.changes.map(change => <li key={change}>{change}</li>)}</ul>
-            <a href={`https://crates.io/crates/rustjx/${release.version}`}>View on crates.io ↗</a>
+            <ul>{release.changes.map((change, i) => <li key={i}>{change}</li>)}</ul>
+            <a href={`https://crates.io/crates/rustjx/${release.version}`} target="_blank" rel="noopener noreferrer">View on crates.io ↗</a>
           </div>
         </section>
       </li>)}
     </ol>
+    <section className="change-day website-updates" aria-labelledby="website-updates">
+      <header>
+        <h2 id="website-updates">Website updates</h2>
+        <time dateTime="2026-12-08">December 8, 2026</time>
+      </header>
+      <div className="release-notes">
+        <h3>Request walkthrough and benchmarks</h3>
+        <ul>
+          <li><a href="/#example">Follow a blog request</a> from its Rust handler to the React page
+            and the HTML sent to the browser.</li>
+          <li>The <a href="/#benchmarks">performance comparison</a> now names both framework versions
+            and shows clean builds alongside rebuild times and peak memory. Expand “How we measured”
+            for the test conditions and individual runs.</li>
+        </ul>
+      </div>
+    </section>
   </article>;
 }

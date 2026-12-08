@@ -14,6 +14,6 @@ Request overlap matters inside a process, too. A slow upstream can leave several
 
 ## Measure at the boundary you actually limit
 
-On Linux with cgroup v2, read the service cgroup’s `memory.current`, `memory.peak`, and `memory.events`. The first gives a snapshot in bytes. The peak catches short excursions a sampling dashboard might miss. The event counters help explain what happened when a boundary was reached. Compare counter values before and after each run. [Linux kernel memory controller reference](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory).
+On Linux with cgroup v2, read the service cgroup’s `memory.current`, `memory.peak`, and `memory.events`. The first gives a snapshot in bytes. The peak catches short excursions a sampling dashboard might miss. The event counters help explain what happened when a boundary was reached. Compare counter values before and after each run. <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html#memory" target="_blank" rel="noopener noreferrer">Linux kernel memory controller reference</a>.
 
 Run a cold start, a steady traffic period, a burst, and a deployment under that same limit. Record the peak and response latency for each. The most useful capacity figure is the smallest budget that handles those scenarios with measured room for variation. Keep the workload beside the number so the next person knows when to measure again.

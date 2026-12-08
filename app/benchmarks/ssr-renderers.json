@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-08",
+  "cpuQuota": 1.5,
+  "memoryLimitMiB": 512,
+  "burstRequests": 100,
+  "backgroundRequests": 8,
+  "warmupRequests": 20,
+  "implementations": [
+    {
+      "name": "RustJX \u00b7 Boa baseline",
+      "serialCpuMsPerRequest": 103.93149000000001,
+      "warmMiB": 14.09765625,
+      "rounds": [
+        {
+          "round": 1,
+          "p95Ms": 10176.828257972375,
+          "peakMiB": 28.296875,
+          "successfulRequestsPerSecond": 9.34305114256508,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "dc19e1049ed72246a79c5442cc041afd8217667ad9fd0a369c6bac269abdb998"
+        },
+        {
+          "round": 2,
+          "p95Ms": 10135.970670031384,
+          "peakMiB": 29.234375,
+          "successfulRequestsPerSecond": 9.365237079686574,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "89a08de643c5797ac6e116df6bce24b83df05637299588929c0c3ed5d40801a7"
+        },
+        {
+          "round": 3,
+          "p95Ms": 10138.532429002225,
+          "peakMiB": 29.10546875,
+          "successfulRequestsPerSecond": 9.386927240092598,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "1a30efb4d44eb301d37d1f3bae1217a36b59644af10b41c1ed8255b8957ff8ff"
+        },
+        {
+          "round": 4,
+          "p95Ms": 9921.12047993578,
+          "peakMiB": 28.78515625,
+          "successfulRequestsPerSecond": 9.561448314362973,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "c936fa6aae979ca180c923ab623813ec8254638ca3f81cc4946c782f711fce9e"
+        },
+        {
+          "round": 5,
+          "p95Ms": 10173.26152487658,
+          "peakMiB": 29.03125,
+          "successfulRequestsPerSecond": 9.351834219645244,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "a66fb07b0dc6933f1465c8965a88573b222c9c2a262113a8aef83bbd1a7780d8"
+        }
+      ]
+    },
+    {
+      "name": "RustJX \u00b7 V8 prototype, 1 worker",
+      "serialCpuMsPerRequest": 2.4373,
+      "warmMiB": 15.30859375,
+      "rounds": [
+        {
+          "round": 1,
+          "p95Ms": 231.64506792090833,
+          "peakMiB": 30.625,
+          "successfulRequestsPerSecond": 409.1290670730023,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "dc19e1049ed72246a79c5442cc041afd8217667ad9fd0a369c6bac269abdb998"
+        },
+        {
+          "round": 2,
+          "p95Ms": 232.45990206487477,
+          "peakMiB": 33.85546875,
+          "successfulRequestsPerSecond": 404.72523504368485,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "89a08de643c5797ac6e116df6bce24b83df05637299588929c0c3ed5d40801a7"
+        },
+        {
+          "round": 3,
+          "p95Ms": 232.64102591201663,
+          "peakMiB": 37.5625,
+          "successfulRequestsPerSecond": 410.91828628751296,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "1a30efb4d44eb301d37d1f3bae1217a36b59644af10b41c1ed8255b8957ff8ff"
+        },
+        {
+          "round": 4,
+          "p95Ms": 234.73405884578824,
+          "peakMiB": 29.4765625,
+          "successfulRequestsPerSecond": 407.0510339689138,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "c936fa6aae979ca180c923ab623813ec8254638ca3f81cc4946c782f711fce9e"
+        },
+        {
+          "round": 5,
+          "p95Ms": 232.68721415661275,
+          "peakMiB": 33.77734375,
+          "successfulRequestsPerSecond": 408.8750435880061,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "a66fb07b0dc6933f1465c8965a88573b222c9c2a262113a8aef83bbd1a7780d8"
+        }
+      ]
+    },
+    {
+      "name": "RustJX \u00b7 V8 prototype, 2 workers",
+      "serialCpuMsPerRequest": 2.391,
+      "warmMiB": 17.0859375,
+      "rounds": [
+        {
+          "round": 1,
+          "p95Ms": 131.4495129045099,
+          "peakMiB": 42.07421875,
+          "successfulRequestsPerSecond": 716.6176705845062,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "dc19e1049ed72246a79c5442cc041afd8217667ad9fd0a369c6bac269abdb998"
+        },
+        {
+          "round": 2,
+          "p95Ms": 130.45612000860274,
+          "peakMiB": 41.5,
+          "successfulRequestsPerSecond": 725.384364679165,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "89a08de643c5797ac6e116df6bce24b83df05637299588929c0c3ed5d40801a7"
+        },
+        {
+          "round": 3,
+          "p95Ms": 134.34531586244702,
+          "peakMiB": 40.1875,
+          "successfulRequestsPerSecond": 707.9407349963927,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "1a30efb4d44eb301d37d1f3bae1217a36b59644af10b41c1ed8255b8957ff8ff"
+        },
+        {
+          "round": 4,
+          "p95Ms": 141.52797497808933,
+          "peakMiB": 44.20703125,
+          "successfulRequestsPerSecond": 675.2427035704974,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "c936fa6aae979ca180c923ab623813ec8254638ca3f81cc4946c782f711fce9e"
+        },
+        {
+          "round": 5,
+          "p95Ms": 122.01228085905313,
+          "peakMiB": 42.7890625,
+          "successfulRequestsPerSecond": 771.8968418422459,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "a66fb07b0dc6933f1465c8965a88573b222c9c2a262113a8aef83bbd1a7780d8"
+        }
+      ]
+    },
+    {
+      "name": "Next.js",
+      "serialCpuMsPerRequest": 7.3509899999999995,
+      "warmMiB": 57.12890625,
+      "rounds": [
+        {
+          "round": 1,
+          "p95Ms": 573.7077591475099,
+          "peakMiB": 83.49609375,
+          "successfulRequestsPerSecond": 173.44824143771658,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "dc19e1049ed72246a79c5442cc041afd8217667ad9fd0a369c6bac269abdb998"
+        },
+        {
+          "round": 2,
+          "p95Ms": 569.9450890533626,
+          "peakMiB": 84.50390625,
+          "successfulRequestsPerSecond": 175.0328904995468,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "89a08de643c5797ac6e116df6bce24b83df05637299588929c0c3ed5d40801a7"
+        },
+        {
+          "round": 3,
+          "p95Ms": 599.0657811053097,
+          "peakMiB": 84.67578125,
+          "successfulRequestsPerSecond": 166.49818244218702,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "1a30efb4d44eb301d37d1f3bae1217a36b59644af10b41c1ed8255b8957ff8ff"
+        },
+        {
+          "round": 4,
+          "p95Ms": 628.9703920483589,
+          "peakMiB": 86.1875,
+          "successfulRequestsPerSecond": 158.64425515833895,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "c936fa6aae979ca180c923ab623813ec8254638ca3f81cc4946c782f711fce9e"
+        },
+        {
+          "round": 5,
+          "p95Ms": 600.4366970155388,
+          "peakMiB": 89.19140625,
+          "successfulRequestsPerSecond": 166.14968001240922,
+          "burstStatusCounts": {
+            "200": 100
+          },
+          "backgroundStatusCounts": {
+            "200": 8
+          },
+          "mainContentDigest": "a66fb07b0dc6933f1465c8965a88573b222c9c2a262113a8aef83bbd1a7780d8"
+        }
+      ]
+    }
+  ]
+}

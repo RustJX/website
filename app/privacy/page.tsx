@@ -9,6 +9,6 @@ export default function Privacy() {
     <h2>In your browser</h2>
     <p>Interactive examples keep their state in the open page. For details about cookies and cached files, see the <a href="/cookies">cookie policy</a>.</p>
     <h2>Privacy questions</h2>
-    <p>You can reach the maintainers through the <a href="https://github.com/RustJX/rustjx">RustJX project on GitHub</a>. If you need a private reply, ask for a private contact channel before sharing personal information. GitHub handles visits to its service under its own privacy policy.</p>
+    <p>You can reach the maintainers through the <a href="https://github.com/RustJX/rustjx" target="_blank" rel="noopener noreferrer">RustJX project on GitHub</a>. If you need a private reply, ask for a private contact channel before sharing personal information. GitHub handles visits to its service under its own privacy policy.</p>
   </article>;
 }

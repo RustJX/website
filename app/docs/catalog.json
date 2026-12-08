@@ -10,6 +10,12 @@
         "description": "Create a RustJX application, render your first React page and start the Rust server."
       },
       {
+        "id": "ai-prompt",
+        "slug": "ai-prompt",
+        "title": "Start with an AI agent",
+        "description": "Copy a prompt into your coding agent and describe the first page you want to build."
+      },
+      {
         "id": "configuration",
         "slug": "configuration",
         "title": "Project configuration",

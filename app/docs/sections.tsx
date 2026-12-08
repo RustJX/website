@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { StarterPrompt } from "./starter-prompt";
 
 function Code({ children }: { children: string }) {
   return <pre tabIndex={0}><code>{children}</code></pre>;
@@ -7,10 +8,21 @@ function Code({ children }: { children: string }) {
 export type DocSection = { id: string; title: string; body: ReactNode };
 
 export const sections: Record<string, DocSection[]> = {
+  "ai-prompt": [
+    {
+      id: "starter-prompt", title: "Give your agent this prompt",
+      body: <>
+        <p>Open a folder in a coding agent that can create files and run commands. Copy the prompt below, paste it into the agent’s chat and send it as written. When it asks what to build, describe your idea in your own language. For example, “I’d like a page for my pottery classes with a weekly schedule.”</p>
+        <StarterPrompt />
+        <p>Open the preview link the agent gives you. To make a change, describe what you want in the same chat, such as “Move the schedule to the top of the page.”</p>
+      </>,
+    },
+  ],
   "blog": [
     {
       id: "set-up-the-project", title: "Set up the project",
       body: <>
+        <p>Want your coding agent to set things up for you? <a data-rustjx-link href="/docs/getting-started/ai-prompt">Copy the starter prompt</a> and tell your agent what you’d like to build.</p>
         <p>Install Rust and Bun, then create a RustJX application. The starter includes a Rust server and a React home page.</p>
         <Code>{`cargo install cargo-rustjx --locked && cargo rustjx new my-app
 cd my-app
@@ -144,7 +156,7 @@ supported_locales = ["tr", "pt-BR"]`}</Code>
     {
       id: "define-a-shared-layout", title: "Define a shared layout",
       body: <>
-        <p>Default-export a React component that accepts <code>children</code> from each <code>layout.tsx</code>. The root layout wraps the whole site. The blog layout wraps both the index and individual articles, making it a good place for navigation and reading preferences.</p>
+        <p>Default-export a React component that accepts <code>children</code> from each <code>layout.tsx</code>. The root layout wraps the whole site. The blog layout wraps both the index and individual articles, so both can use the same navigation.</p>
         <Code>{`import type { ReactNode } from "react";
 
 export default function BlogLayout({ children }: { children: ReactNode }) {

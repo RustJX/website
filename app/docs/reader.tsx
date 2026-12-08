@@ -3,6 +3,9 @@ import { sections } from "./sections";
 import { pages } from "./topics";
 
 const introduction = [
+  { id: "start-with-an-agent", title: "Start with an AI agent", body: <>
+    <p>Copy the <a data-rustjx-link href="/docs/getting-started/ai-prompt">RustJX starter prompt</a> into your coding agent and describe the page you want in your own words. Your agent will set up the project, build your first page and give you a link to open it.</p>
+  </> },
   { id: "runtime", title: "How RustJX works", body: <>
     <p>A request starts in a Rust handler. The handler loads data and passes it to a React page. RustJX runs that page in an embedded JavaScript engine and sends HTML to the browser.</p>
     <p>React hydrates the same component tree, so the first response already contains the page content and the browser can take over interactions.</p>

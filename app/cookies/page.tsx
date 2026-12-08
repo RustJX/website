@@ -25,7 +25,7 @@ export default function Cookies() {
         </tr>
       </tbody>
     </table>
-    <p>A return visit can renew them, and your browser may expire them sooner. <a href="https://support.google.com/analytics/answer/11397207">Google’s guide to Analytics cookies</a>.</p>
+    <p>A return visit can renew them, and your browser may expire them sooner. <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer">Google’s guide to Analytics cookies</a>.</p>
     <h2>Temporary page state</h2>
     <p>When you select a file in the home page example, the selection stays in memory. Reloading the page opens the default file again. The site does not write this preference to local storage or session storage.</p>
     <p>The documentation menu saves its scroll position and expanded categories in session storage. This lets you return to the same place after reloading or revisiting the docs in that tab.</p>

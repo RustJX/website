@@ -1,6 +1,7 @@
 import report from "./benchmark-results.json";
 
 const metrics = [
+  ["cleanSeconds", "Clean production build", "s"],
   ["rebuildSeconds", "Rebuild after one TSX edit", "s"],
   ["rebuildBytes", "Peak memory during rebuild", "MiB"],
   ["runtimeBytes", "Peak server memory", "MiB"],
@@ -24,13 +25,13 @@ export function Benchmarks() {
   const { environment, summary } = report;
   return <section className="benchmarks container" id="benchmarks" aria-labelledby="benchmark-title">
     <h2 id="benchmark-title">Performance benchmarks</h2>
-    <p>Production builds and server memory for a small React blog with two articles and a favorite button.
-      Both implementations render the same pages on each request.</p>
+    <p>We built the same two-post React blog in RustJX and Next.js. Both render HTML on each request.
+      RustJX took longer to build from scratch, rebuilt faster after one edit, and used less memory while serving the blog.</p>
     <div className="benchmark-scroll" tabIndex={0} role="region" aria-label="Benchmark comparison">
       <table>
         <caption>Medians from {report.rounds.length} runs per implementation · {report.date}</caption>
-        <thead><tr><th scope="col">Measurement</th><th scope="col">RustJX</th>
-          <th scope="col">Similar technologies</th><th scope="col">RustJX difference</th></tr></thead>
+        <thead><tr><th scope="col">Measurement</th><th scope="col">RustJX {environment.rustjx}</th>
+          <th scope="col">Next.js {environment.referenceVersion}</th><th scope="col">RustJX difference</th></tr></thead>
         <tbody>{metrics.map(([key, title, unit]) => {
           const value = summary.rustjx[key].median;
           const baseline = summary.reference[key].median;
@@ -40,17 +41,25 @@ export function Benchmarks() {
         })}</tbody>
       </table>
     </div>
-    <details><summary>How we measured</summary>
-      <p>RustJX {environment.rustjx} and one React SSR framework (v{environment.referenceVersion}) used
-        React {environment.react} on Linux {environment.arch}, with {environment.cpus} vCPUs and
-        {" "}{environment.memoryGiB} GiB per container. Run order alternated between rounds.</p>
-      <p>Clean builds started with dependencies installed and empty build caches. Both builds included
-        TypeScript checks. RustJX also compiled its release executable. Rebuilds retained the preceding
-        build and changed one button label.</p>
-      <p>Peak memory covers all processes and charged file cache in a fresh Linux cgroup. Server memory
-        spans startup, warm-up and 60 requests at five per second. A separate client checked the HTML
-        for each response.</p>
-      <a className="textlink" href="/assets/benchmark-results.json">View individual runs and ranges ↗</a>
+    <details className="benchmark-method"><summary>How we measured</summary>
+      <div className="method-body">
+        <ul className="method-specs" aria-label="Test conditions">
+          <li>{report.rounds.length} runs each</li>
+          <li>{environment.arch === "aarch64" ? "ARM64" : environment.arch} Linux</li>
+          <li>{environment.cpus} vCPUs</li><li>{environment.memoryGiB} GiB per container</li>
+        </ul>
+        <p>Both apps used React {environment.react}. We alternated their run order each round.</p>
+        <p><strong>Builds.</strong> Clean builds started with dependencies installed and empty build caches.
+          Both ran TypeScript checks. RustJX also compiled its release executable.
+          For the rebuild, we kept the caches and changed one button label.</p>
+        <p><strong>Server memory.</strong> We measured peak memory from startup through warm-up and 60 requests at five per second.
+          Each run used a fresh Linux cgroup that counted all processes and charged file cache.
+          A separate client checked every HTML response.</p>
+        <a className="textlink" href="/assets/benchmark-results.json">View all runs and ranges (JSON)</a>
+      </div>
     </details>
+    <p><a className="button primary" data-rustjx-link href="/benchmarks">
+      Compare Boa, V8 and Next.js <span aria-hidden="true">→</span>
+    </a></p>
   </section>;
 }
