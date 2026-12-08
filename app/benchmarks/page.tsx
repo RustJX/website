@@ -49,8 +49,7 @@ export default function RendererBenchmarks() {
     </section>
     <section aria-labelledby="runtime-heading">
       <h2 id="runtime-heading">Where the time went</h2>
-      <p>Profiling the Boa baseline put one 9.93-second response in perspective. It spent 9.83 seconds
-        waiting for a render slot. Once admitted, a request took 104 ms on average, including 58 ms
+      <p>Once a render slot was available, the Boa baseline took 104 ms per request on average, including 58 ms
         to parse the server bundle, 24 ms to compile it and 19 ms to render the React tree.</p>
       <p>RustJX normally gives each request fresh JavaScript module state. The V8 prototype took a
         snapshot of React and the application after initialization. Each worker restored a fresh
