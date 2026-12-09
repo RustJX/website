@@ -1,0 +1,152 @@
+[
+  {
+    "handler": "Go",
+    "id": "00000000",
+    "status": 200,
+    "body": "{\"requestId\":\"00000000\",\"total\":602}",
+    "hex": "7b22726571756573744964223a223030303030303030222c22746f74616c223a3630327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "go"
+  },
+  {
+    "handler": "TypeScript",
+    "id": "00000000",
+    "status": 200,
+    "body": "{\"requestId\":\"00000000\",\"total\":602}",
+    "hex": "7b22726571756573744964223a223030303030303030222c22746f74616c223a3630327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "node"
+  },
+  {
+    "handler": "RustJX",
+    "id": "00000000",
+    "status": 200,
+    "body": "{\"requestId\":\"00000000\",\"total\":602}",
+    "hex": "7b22726571756573744964223a223030303030303030222c22746f74616c223a3630327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "rustjx"
+  },
+  {
+    "handler": "Go",
+    "id": "00000001",
+    "status": 200,
+    "body": "{\"requestId\":\"00000001\",\"total\":634}",
+    "hex": "7b22726571756573744964223a223030303030303031222c22746f74616c223a3633347d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "go"
+  },
+  {
+    "handler": "TypeScript",
+    "id": "00000001",
+    "status": 200,
+    "body": "{\"requestId\":\"00000001\",\"total\":634}",
+    "hex": "7b22726571756573744964223a223030303030303031222c22746f74616c223a3633347d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "node"
+  },
+  {
+    "handler": "RustJX",
+    "id": "00000001",
+    "status": 200,
+    "body": "{\"requestId\":\"00000001\",\"total\":634}",
+    "hex": "7b22726571756573744964223a223030303030303031222c22746f74616c223a3633347d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "rustjx"
+  },
+  {
+    "handler": "Go",
+    "id": "00006173",
+    "status": 200,
+    "body": "{\"requestId\":\"00006173\",\"total\":682}",
+    "hex": "7b22726571756573744964223a223030303036313733222c22746f74616c223a3638327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "go"
+  },
+  {
+    "handler": "TypeScript",
+    "id": "00006173",
+    "status": 200,
+    "body": "{\"requestId\":\"00006173\",\"total\":682}",
+    "hex": "7b22726571756573744964223a223030303036313733222c22746f74616c223a3638327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "node"
+  },
+  {
+    "handler": "RustJX",
+    "id": "00006173",
+    "status": 200,
+    "body": "{\"requestId\":\"00006173\",\"total\":682}",
+    "hex": "7b22726571756573744964223a223030303036313733222c22746f74616c223a3638327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "rustjx"
+  },
+  {
+    "handler": "Go",
+    "id": "12345678",
+    "status": 200,
+    "body": "{\"requestId\":\"12345678\",\"total\":607}",
+    "hex": "7b22726571756573744964223a223132333435363738222c22746f74616c223a3630377d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "go"
+  },
+  {
+    "handler": "TypeScript",
+    "id": "12345678",
+    "status": 200,
+    "body": "{\"requestId\":\"12345678\",\"total\":607}",
+    "hex": "7b22726571756573744964223a223132333435363738222c22746f74616c223a3630377d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "node"
+  },
+  {
+    "handler": "RustJX",
+    "id": "12345678",
+    "status": 200,
+    "body": "{\"requestId\":\"12345678\",\"total\":607}",
+    "hex": "7b22726571756573744964223a223132333435363738222c22746f74616c223a3630377d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "rustjx"
+  },
+  {
+    "handler": "Go",
+    "id": "99999999",
+    "status": 200,
+    "body": "{\"requestId\":\"99999999\",\"total\":672}",
+    "hex": "7b22726571756573744964223a223939393939393939222c22746f74616c223a3637327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "go"
+  },
+  {
+    "handler": "TypeScript",
+    "id": "99999999",
+    "status": 200,
+    "body": "{\"requestId\":\"99999999\",\"total\":672}",
+    "hex": "7b22726571756573744964223a223939393939393939222c22746f74616c223a3637327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "node"
+  },
+  {
+    "handler": "RustJX",
+    "id": "99999999",
+    "status": 200,
+    "body": "{\"requestId\":\"99999999\",\"total\":672}",
+    "hex": "7b22726571756573744964223a223939393939393939222c22746f74616c223a3637327d",
+    "contentType": "application/json",
+    "cacheControl": "private, no-store",
+    "runtime": "rustjx"
+  }
+]

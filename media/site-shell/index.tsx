@@ -63,6 +63,8 @@ function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
     <div className="benchmark-menu-links" onClick={event => {
       if ((event.target as Element).closest("a")) menu.current!.open = false;
     }}>
+      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/nextjs-16-5-go"}>RustJX, Go and TypeScript JSON handlers</a>
+      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/rustjx-0-2-3"}>RustJX 0.2.3 and Next.js under load</a>
       <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>Build and memory benchmarks</a>
       <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/dynamic-ssr"}>10-minute SSR benchmark</a>
       <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks"}>Boa and V8 comparison</a>

@@ -1,0 +1,343 @@
+{
+  "frameworks": {
+    "next": "16.5.1",
+    "rustjx": "0.2.3"
+  },
+  "rows": [
+    {
+      "handler": "Go",
+      "connections": 1,
+      "p99ms": 0.4095019999986107,
+      "p95ms": 0.2241259999864269,
+      "requestsPerSecond": 5920.540390617885,
+      "successful": 177618,
+      "errors": 0,
+      "elapsedSeconds": 30.000302047000012,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 99.01499999999999,
+      "peakMiB": 115.2,
+      "medianPercent": 4.834716796874999,
+      "peakPercent": 5.625
+    },
+    {
+      "handler": "Go",
+      "connections": 16,
+      "p99ms": 2.391432000003988,
+      "p95ms": 1.9350130000093486,
+      "requestsPerSecond": 11930.795526635256,
+      "successful": 357966,
+      "errors": 0,
+      "elapsedSeconds": 30.00353155000002,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 97.2,
+      "peakMiB": 117.2,
+      "medianPercent": 4.74609375,
+      "peakPercent": 5.72265625
+    },
+    {
+      "handler": "Go",
+      "connections": 64,
+      "p99ms": 9.323601000010967,
+      "p95ms": 7.759972999978345,
+      "requestsPerSecond": 11645.472499684733,
+      "successful": 349547,
+      "errors": 0,
+      "elapsedSeconds": 30.01569923499995,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 115.2,
+      "peakMiB": 129.5,
+      "medianPercent": 5.625,
+      "peakPercent": 6.3232421875
+    },
+    {
+      "handler": "TypeScript",
+      "connections": 1,
+      "p99ms": 0.6180049999966286,
+      "p95ms": 0.31858600000850856,
+      "requestsPerSecond": 5102.099250376734,
+      "successful": 153066,
+      "errors": 0,
+      "elapsedSeconds": 30.00059240099999,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 116.5,
+      "peakMiB": 120.1,
+      "medianPercent": 5.6884765625,
+      "peakPercent": 5.8642578125
+    },
+    {
+      "handler": "TypeScript",
+      "connections": 16,
+      "p99ms": 6.01320300000225,
+      "p95ms": 4.837742999981856,
+      "requestsPerSecond": 5563.97158059231,
+      "successful": 166975,
+      "errors": 0,
+      "elapsedSeconds": 30.01003825800001,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 120.0,
+      "peakMiB": 122.3,
+      "medianPercent": 5.859375,
+      "peakPercent": 5.9716796875
+    },
+    {
+      "handler": "TypeScript",
+      "connections": 64,
+      "p99ms": 21.379568000033032,
+      "p95ms": 17.92444799999066,
+      "requestsPerSecond": 5337.5459662204385,
+      "successful": 160302,
+      "errors": 0,
+      "elapsedSeconds": 30.03290295100001,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 128.2,
+      "peakMiB": 128.8,
+      "medianPercent": 6.259765624999999,
+      "peakPercent": 6.289062500000001
+    },
+    {
+      "handler": "RustJX",
+      "connections": 1,
+      "p99ms": 0.11883400000078836,
+      "p95ms": 0.06187500001396984,
+      "requestsPerSecond": 19149.541888800173,
+      "successful": 574488,
+      "errors": 0,
+      "elapsedSeconds": 30.000091038000015,
+      "container": "ijh-rust",
+      "sampleCount": 96,
+      "medianMiB": 5.773,
+      "peakMiB": 6.02,
+      "medianPercent": 0.281884765625,
+      "peakPercent": 0.2939453125
+    },
+    {
+      "handler": "RustJX",
+      "connections": 16,
+      "p99ms": 0.6653799999912735,
+      "p95ms": 0.5165869999909773,
+      "requestsPerSecond": 52811.95818192489,
+      "successful": 1584380,
+      "errors": 0,
+      "elapsedSeconds": 30.000402456999986,
+      "container": "ijh-rust",
+      "sampleCount": 96,
+      "medianMiB": 5.861000000000001,
+      "peakMiB": 6.113,
+      "medianPercent": 0.286181640625,
+      "peakPercent": 0.29848632812500003
+    },
+    {
+      "handler": "RustJX",
+      "connections": 64,
+      "p99ms": 2.365014999988489,
+      "p95ms": 1.4944259999901988,
+      "requestsPerSecond": 52524.98202787422,
+      "successful": 1575802,
+      "errors": 0,
+      "elapsedSeconds": 30.001000270000006,
+      "container": "ijh-rust",
+      "sampleCount": 96,
+      "medianMiB": 6.062,
+      "peakMiB": 6.484,
+      "medianPercent": 0.29599609375,
+      "peakPercent": 0.3166015625
+    }
+  ],
+  "order": [
+    {
+      "index": 1,
+      "round": 1,
+      "connections": 1,
+      "position": 1,
+      "handler": "Go"
+    },
+    {
+      "index": 2,
+      "round": 1,
+      "connections": 1,
+      "position": 2,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 3,
+      "round": 1,
+      "connections": 1,
+      "position": 3,
+      "handler": "RustJX"
+    },
+    {
+      "index": 4,
+      "round": 1,
+      "connections": 16,
+      "position": 1,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 5,
+      "round": 1,
+      "connections": 16,
+      "position": 2,
+      "handler": "RustJX"
+    },
+    {
+      "index": 6,
+      "round": 1,
+      "connections": 16,
+      "position": 3,
+      "handler": "Go"
+    },
+    {
+      "index": 7,
+      "round": 1,
+      "connections": 64,
+      "position": 1,
+      "handler": "RustJX"
+    },
+    {
+      "index": 8,
+      "round": 1,
+      "connections": 64,
+      "position": 2,
+      "handler": "Go"
+    },
+    {
+      "index": 9,
+      "round": 1,
+      "connections": 64,
+      "position": 3,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 10,
+      "round": 2,
+      "connections": 64,
+      "position": 1,
+      "handler": "Go"
+    },
+    {
+      "index": 11,
+      "round": 2,
+      "connections": 64,
+      "position": 2,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 12,
+      "round": 2,
+      "connections": 64,
+      "position": 3,
+      "handler": "RustJX"
+    },
+    {
+      "index": 13,
+      "round": 2,
+      "connections": 16,
+      "position": 1,
+      "handler": "RustJX"
+    },
+    {
+      "index": 14,
+      "round": 2,
+      "connections": 16,
+      "position": 2,
+      "handler": "Go"
+    },
+    {
+      "index": 15,
+      "round": 2,
+      "connections": 16,
+      "position": 3,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 16,
+      "round": 2,
+      "connections": 1,
+      "position": 1,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 17,
+      "round": 2,
+      "connections": 1,
+      "position": 2,
+      "handler": "RustJX"
+    },
+    {
+      "index": 18,
+      "round": 2,
+      "connections": 1,
+      "position": 3,
+      "handler": "Go"
+    },
+    {
+      "index": 19,
+      "round": 3,
+      "connections": 1,
+      "position": 1,
+      "handler": "RustJX"
+    },
+    {
+      "index": 20,
+      "round": 3,
+      "connections": 1,
+      "position": 2,
+      "handler": "Go"
+    },
+    {
+      "index": 21,
+      "round": 3,
+      "connections": 1,
+      "position": 3,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 22,
+      "round": 3,
+      "connections": 16,
+      "position": 1,
+      "handler": "Go"
+    },
+    {
+      "index": 23,
+      "round": 3,
+      "connections": 16,
+      "position": 2,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 24,
+      "round": 3,
+      "connections": 16,
+      "position": 3,
+      "handler": "RustJX"
+    },
+    {
+      "index": 25,
+      "round": 3,
+      "connections": 64,
+      "position": 1,
+      "handler": "TypeScript"
+    },
+    {
+      "index": 26,
+      "round": 3,
+      "connections": 64,
+      "position": 2,
+      "handler": "RustJX"
+    },
+    {
+      "index": 27,
+      "round": 3,
+      "connections": 64,
+      "position": 3,
+      "handler": "Go"
+    }
+  ]
+}

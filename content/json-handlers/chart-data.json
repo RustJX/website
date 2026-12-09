@@ -1,0 +1,76 @@
+{
+  "charts": [
+    {
+      "label": "p99 latency (ms) · lower is better",
+      "file": "p99.svg",
+      "source": "results.json",
+      "connections": [
+        1,
+        16,
+        64
+      ],
+      "series": [
+        {
+          "name": "Go",
+          "values": [
+            0.4095019999986107,
+            2.391432000003988,
+            9.323601000010967
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "values": [
+            0.6180049999966286,
+            6.01320300000225,
+            21.379568000033032
+          ]
+        },
+        {
+          "name": "RustJX",
+          "values": [
+            0.11883400000078836,
+            0.6653799999912735,
+            2.365014999988489
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Throughput (requests/s) · higher is better",
+      "file": "throughput.svg",
+      "source": "results.json",
+      "connections": [
+        1,
+        16,
+        64
+      ],
+      "series": [
+        {
+          "name": "Go",
+          "values": [
+            5920.540390617885,
+            11930.795526635256,
+            11645.472499684733
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "values": [
+            5102.099250376734,
+            5563.97158059231,
+            5337.5459662204385
+          ]
+        },
+        {
+          "name": "RustJX",
+          "values": [
+            19149.541888800173,
+            52811.95818192489,
+            52524.98202787422
+          ]
+        }
+      ]
+    }
+  ]
+}

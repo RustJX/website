@@ -1,0 +1,4769 @@
+{
+  "source": "Docker stats container working set in MiB; host monotonic timestamps relative to sampler start",
+  "excludedFirstSeconds": 2,
+  "windows": [
+    {
+      "index": 1,
+      "handler": "Go",
+      "connections": 1,
+      "round": 1,
+      "container": "ijh-next",
+      "window": {
+        "START": 14.766787958040368,
+        "END": 24.76687045802828
+      },
+      "samples": [
+        {
+          "at": 17.02247087500291,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 17.022480667044874,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 17.522224292042665,
+          "container": "ijh-next",
+          "mib": 114.5
+        },
+        {
+          "at": 17.522245125030167,
+          "container": "ijh-next",
+          "mib": 114.5
+        },
+        {
+          "at": 18.022539375000633,
+          "container": "ijh-next",
+          "mib": 114.5
+        },
+        {
+          "at": 18.02255904203048,
+          "container": "ijh-next",
+          "mib": 114.5
+        },
+        {
+          "at": 18.52187820803374,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 18.521887292037718,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 19.022513333009556,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 19.022518583049532,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 19.521565500006545,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 19.521584625006653,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 20.022531958005857,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 20.022567375039216,
+          "container": "ijh-next",
+          "mib": 114.7
+        },
+        {
+          "at": 20.52250591700431,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 20.522518625017256,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 21.02254350000294,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 21.022563625010662,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 21.521580083004665,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 21.52158875000896,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 22.022473749995697,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 22.022484292043373,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 22.522508167021442,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 22.52252708299784,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 23.02202637499431,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 23.02204479201464,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 23.52251875004731,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 23.52253695804393,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 24.021801583003253,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 24.021808749996126,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 24.522462000022642,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 24.52246925001964,
+          "container": "ijh-next",
+          "mib": 115.0
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "handler": "TypeScript",
+      "connections": 1,
+      "round": 1,
+      "container": "ijh-next",
+      "window": {
+        "START": 25.787879958050326,
+        "END": 35.787786875036545
+      },
+      "samples": [
+        {
+          "at": 28.02243350003846,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 28.02246250002645,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 28.521659958001692,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 28.52167729201028,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 29.022531374997925,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 29.022548375010956,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 29.522544542036485,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 29.522561457997654,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 30.021829208009876,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 30.021836917032488,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 30.522460458043497,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 30.522477167018224,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 31.022050000028685,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 31.022080167022068,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 31.52723116701236,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 31.527243167045526,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 32.022464792011306,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 32.02248262503417,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 32.52256591699552,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 32.52258470800007,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 33.0218904580106,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 33.02190716704354,
+          "container": "ijh-next",
+          "mib": 114.3
+        },
+        {
+          "at": 33.521997792006005,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 33.52200662501855,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 34.02248345804401,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 34.02249979204498,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 34.52154149999842,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 34.52155845804373,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 35.02255287504522,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 35.022570833039936,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 35.52250250003999,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 35.52251929201884,
+          "container": "ijh-next",
+          "mib": 114.6
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "handler": "RustJX",
+      "connections": 1,
+      "round": 1,
+      "container": "ijh-rust",
+      "window": {
+        "START": 36.80309825000586,
+        "END": 46.803542333014775
+      },
+      "samples": [
+        {
+          "at": 39.02255520800827,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 39.02257562504383,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 39.5225460830261,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 39.52255450002849,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 40.02170958300121,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 40.02171808300773,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 40.52260616701096,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 40.5226106250193,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 41.021500167029444,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 41.02150175004499,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 41.52242358302465,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 41.522426292009186,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 42.02248362504179,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 42.0224902080372,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 42.52245074999519,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 42.52245425002184,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 43.022150708013214,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 43.022154958045576,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 43.522427208023146,
+          "container": "ijh-rust",
+          "mib": 3.793
+        },
+        {
+          "at": 43.522430083015934,
+          "container": "ijh-rust",
+          "mib": 3.793
+        },
+        {
+          "at": 44.021547833050136,
+          "container": "ijh-rust",
+          "mib": 3.793
+        },
+        {
+          "at": 44.021552042046096,
+          "container": "ijh-rust",
+          "mib": 3.793
+        },
+        {
+          "at": 44.52154883299954,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 44.521557292027865,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 45.02256583300186,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 45.02257404202828,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 45.522532333037816,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 45.522540875012055,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 46.0225714170374,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 46.022580500051845,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 46.521478833048604,
+          "container": "ijh-rust",
+          "mib": 3.547
+        },
+        {
+          "at": 46.52148591703735,
+          "container": "ijh-rust",
+          "mib": 3.547
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "handler": "TypeScript",
+      "connections": 16,
+      "round": 1,
+      "container": "ijh-next",
+      "window": {
+        "START": 47.871803750051185,
+        "END": 57.874306708050426
+      },
+      "samples": [
+        {
+          "at": 50.02181045804173,
+          "container": "ijh-next",
+          "mib": 118.0
+        },
+        {
+          "at": 50.021827167016454,
+          "container": "ijh-next",
+          "mib": 118.0
+        },
+        {
+          "at": 50.52285554201808,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 50.52287420805078,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 51.02252800000133,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 51.02254500001436,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 51.52251670800615,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 51.52256120799575,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 52.02243883302435,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 52.022448542003985,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 52.52250704204198,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 52.522525917040184,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 53.02259970799787,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 53.02262641704874,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 53.522515874996316,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 53.522533042007126,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 54.021812042046804,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 54.02182995801559,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 54.5225330000394,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 54.52255079202587,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 55.021941625047475,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 55.02194887504447,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 55.52151300001424,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 55.5215307920007,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 56.022600917029195,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 56.022608750034124,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 56.52243708301103,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 56.522444542031735,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 57.02252470800886,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 57.02254262502538,
+          "container": "ijh-next",
+          "mib": 117.5
+        },
+        {
+          "at": 57.52247945801355,
+          "container": "ijh-next",
+          "mib": 117.7
+        },
+        {
+          "at": 57.52248933300143,
+          "container": "ijh-next",
+          "mib": 117.7
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "handler": "RustJX",
+      "connections": 16,
+      "round": 1,
+      "container": "ijh-rust",
+      "window": {
+        "START": 58.89135766704567,
+        "END": 68.89145454199752
+      },
+      "samples": [
+        {
+          "at": 61.022539041994605,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 61.02254741702927,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 61.52251066704048,
+          "container": "ijh-rust",
+          "mib": 3.906
+        },
+        {
+          "at": 61.522519167046994,
+          "container": "ijh-rust",
+          "mib": 3.906
+        },
+        {
+          "at": 62.02153475000523,
+          "container": "ijh-rust",
+          "mib": 3.906
+        },
+        {
+          "at": 62.021538291999605,
+          "container": "ijh-rust",
+          "mib": 3.906
+        },
+        {
+          "at": 62.522511708026286,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 62.522519875026774,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 63.022551292029675,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 63.02256033301819,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 63.5225121670519,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 63.52252091700211,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 64.02253658301197,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 64.02254545805044,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 64.52254587505013,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 64.52255408302881,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 65.02252620802028,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 65.0225344580249,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 65.5225307920482,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 65.52253954199841,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 66.02220025000861,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 66.02220983302686,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 66.52253220800776,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 66.52254058304243,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 67.02253745804774,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 67.0225455420441,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 67.5222570830374,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 67.52226554200752,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 68.02253583300626,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 68.02254429203458,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 68.5224306670134,
+          "container": "ijh-rust",
+          "mib": 3.91
+        },
+        {
+          "at": 68.52243387501221,
+          "container": "ijh-rust",
+          "mib": 3.91
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "handler": "Go",
+      "connections": 16,
+      "round": 1,
+      "container": "ijh-next",
+      "window": {
+        "START": 70.0539123750059,
+        "END": 80.05487291701138
+      },
+      "samples": [
+        {
+          "at": 72.52251404203707,
+          "container": "ijh-next",
+          "mib": 96.86
+        },
+        {
+          "at": 72.52252895804122,
+          "container": "ijh-next",
+          "mib": 96.86
+        },
+        {
+          "at": 73.02253545803251,
+          "container": "ijh-next",
+          "mib": 96.86
+        },
+        {
+          "at": 73.02255287504522,
+          "container": "ijh-next",
+          "mib": 96.86
+        },
+        {
+          "at": 73.52253025001846,
+          "container": "ijh-next",
+          "mib": 96.8
+        },
+        {
+          "at": 73.52254754200112,
+          "container": "ijh-next",
+          "mib": 96.8
+        },
+        {
+          "at": 74.02244150004117,
+          "container": "ijh-next",
+          "mib": 96.8
+        },
+        {
+          "at": 74.02244658302516,
+          "container": "ijh-next",
+          "mib": 96.8
+        },
+        {
+          "at": 74.52226075000362,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 74.52227820799453,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 75.0225307920482,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 75.0225472500315,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 75.5225163330324,
+          "container": "ijh-next",
+          "mib": 96.97
+        },
+        {
+          "at": 75.52253633301007,
+          "container": "ijh-next",
+          "mib": 96.97
+        },
+        {
+          "at": 76.02247441699728,
+          "container": "ijh-next",
+          "mib": 96.97
+        },
+        {
+          "at": 76.02248470799532,
+          "container": "ijh-next",
+          "mib": 96.97
+        },
+        {
+          "at": 76.5224343330483,
+          "container": "ijh-next",
+          "mib": 97.2
+        },
+        {
+          "at": 76.52245333301835,
+          "container": "ijh-next",
+          "mib": 97.2
+        },
+        {
+          "at": 77.02255175000755,
+          "container": "ijh-next",
+          "mib": 97.2
+        },
+        {
+          "at": 77.0225695000263,
+          "container": "ijh-next",
+          "mib": 97.2
+        },
+        {
+          "at": 77.52251600002637,
+          "container": "ijh-next",
+          "mib": 97.18
+        },
+        {
+          "at": 77.52253337501315,
+          "container": "ijh-next",
+          "mib": 97.18
+        },
+        {
+          "at": 78.02256095805205,
+          "container": "ijh-next",
+          "mib": 97.18
+        },
+        {
+          "at": 78.02258745802101,
+          "container": "ijh-next",
+          "mib": 97.18
+        },
+        {
+          "at": 78.52234662504634,
+          "container": "ijh-next",
+          "mib": 97.23
+        },
+        {
+          "at": 78.52236387500307,
+          "container": "ijh-next",
+          "mib": 97.23
+        },
+        {
+          "at": 79.02260670805117,
+          "container": "ijh-next",
+          "mib": 97.23
+        },
+        {
+          "at": 79.02262416703161,
+          "container": "ijh-next",
+          "mib": 97.23
+        },
+        {
+          "at": 79.52250125003047,
+          "container": "ijh-next",
+          "mib": 97.11
+        },
+        {
+          "at": 79.52251866704319,
+          "container": "ijh-next",
+          "mib": 97.11
+        },
+        {
+          "at": 80.02260308299446,
+          "container": "ijh-next",
+          "mib": 97.11
+        },
+        {
+          "at": 80.0226202920312,
+          "container": "ijh-next",
+          "mib": 97.11
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "handler": "RustJX",
+      "connections": 64,
+      "round": 1,
+      "container": "ijh-rust",
+      "window": {
+        "START": 81.09605675004423,
+        "END": 91.09625987504842
+      },
+      "samples": [
+        {
+          "at": 83.52253237500554,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 83.52254041703418,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 84.0224379170104,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 84.02244079200318,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 84.52240154199535,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 84.52240433299448,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 85.02286062500207,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 85.02286333299708,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 85.52242891700007,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 85.52243212499889,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 86.02244950004388,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 86.02245287504047,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 86.52247475000331,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 86.52248016704107,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 87.02165350003634,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 87.021656292025,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 87.52200875000563,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 87.52201308304211,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 88.02241554204375,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 88.0224183750106,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 88.52244820800843,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 88.52245099999709,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 89.02256200002739,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 89.02257104200544,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 89.52241483301623,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 89.52241762500489,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 90.02256483299425,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 90.02257312502479,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 90.52201575000072,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 90.52202429203317,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 91.02158054203028,
+          "container": "ijh-rust",
+          "mib": 5.672
+        },
+        {
+          "at": 91.02158916700864,
+          "container": "ijh-rust",
+          "mib": 5.672
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "handler": "Go",
+      "connections": 64,
+      "round": 1,
+      "container": "ijh-next",
+      "window": {
+        "START": 92.28642395802308,
+        "END": 102.29120987502392
+      },
+      "samples": [
+        {
+          "at": 94.52256037504412,
+          "container": "ijh-next",
+          "mib": 98.16
+        },
+        {
+          "at": 94.52257791702868,
+          "container": "ijh-next",
+          "mib": 98.16
+        },
+        {
+          "at": 95.02252425003098,
+          "container": "ijh-next",
+          "mib": 98.16
+        },
+        {
+          "at": 95.02254233299755,
+          "container": "ijh-next",
+          "mib": 98.16
+        },
+        {
+          "at": 95.52250600000843,
+          "container": "ijh-next",
+          "mib": 98.21
+        },
+        {
+          "at": 95.5225232920493,
+          "container": "ijh-next",
+          "mib": 98.21
+        },
+        {
+          "at": 96.0218159170472,
+          "container": "ijh-next",
+          "mib": 98.21
+        },
+        {
+          "at": 96.02183004200924,
+          "container": "ijh-next",
+          "mib": 98.21
+        },
+        {
+          "at": 96.52183720801258,
+          "container": "ijh-next",
+          "mib": 98.66
+        },
+        {
+          "at": 96.5218712920323,
+          "container": "ijh-next",
+          "mib": 98.66
+        },
+        {
+          "at": 97.02251595800044,
+          "container": "ijh-next",
+          "mib": 98.66
+        },
+        {
+          "at": 97.02253137499793,
+          "container": "ijh-next",
+          "mib": 98.66
+        },
+        {
+          "at": 97.52254150004592,
+          "container": "ijh-next",
+          "mib": 98.91
+        },
+        {
+          "at": 97.52255829202477,
+          "container": "ijh-next",
+          "mib": 98.91
+        },
+        {
+          "at": 98.02254470804473,
+          "container": "ijh-next",
+          "mib": 98.91
+        },
+        {
+          "at": 98.02256154204952,
+          "container": "ijh-next",
+          "mib": 98.91
+        },
+        {
+          "at": 98.52252175001195,
+          "container": "ijh-next",
+          "mib": 99.12
+        },
+        {
+          "at": 98.52253920800285,
+          "container": "ijh-next",
+          "mib": 99.12
+        },
+        {
+          "at": 99.02206529199611,
+          "container": "ijh-next",
+          "mib": 99.12
+        },
+        {
+          "at": 99.0220821670373,
+          "container": "ijh-next",
+          "mib": 99.12
+        },
+        {
+          "at": 99.52248783304822,
+          "container": "ijh-next",
+          "mib": 98.56
+        },
+        {
+          "at": 99.52250508300494,
+          "container": "ijh-next",
+          "mib": 98.56
+        },
+        {
+          "at": 100.02183725003852,
+          "container": "ijh-next",
+          "mib": 98.56
+        },
+        {
+          "at": 100.02185979200294,
+          "container": "ijh-next",
+          "mib": 98.56
+        },
+        {
+          "at": 100.52250079199439,
+          "container": "ijh-next",
+          "mib": 98.9
+        },
+        {
+          "at": 100.52251725003589,
+          "container": "ijh-next",
+          "mib": 98.9
+        },
+        {
+          "at": 101.02257887501037,
+          "container": "ijh-next",
+          "mib": 98.9
+        },
+        {
+          "at": 101.02259575005155,
+          "container": "ijh-next",
+          "mib": 98.9
+        },
+        {
+          "at": 101.52258120803162,
+          "container": "ijh-next",
+          "mib": 98.92
+        },
+        {
+          "at": 101.52259737503482,
+          "container": "ijh-next",
+          "mib": 98.92
+        },
+        {
+          "at": 102.0225908330176,
+          "container": "ijh-next",
+          "mib": 98.92
+        },
+        {
+          "at": 102.02261020801961,
+          "container": "ijh-next",
+          "mib": 98.92
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "handler": "TypeScript",
+      "connections": 64,
+      "round": 1,
+      "container": "ijh-next",
+      "window": {
+        "START": 103.34039504203247,
+        "END": 113.35107800003607
+      },
+      "samples": [
+        {
+          "at": 105.52250529202865,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 105.52252283302369,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 106.02258562500356,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 106.02260379202198,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 106.52249933301937,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 106.5225160419941,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 107.02254862501286,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 107.02256554202177,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 107.52253658301197,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 107.52255579200573,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 108.02252400002908,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 108.02254091703799,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 108.52152008301346,
+          "container": "ijh-next",
+          "mib": 128.0
+        },
+        {
+          "at": 108.52153600001475,
+          "container": "ijh-next",
+          "mib": 128.0
+        },
+        {
+          "at": 109.02256791701075,
+          "container": "ijh-next",
+          "mib": 128.0
+        },
+        {
+          "at": 109.02260541700525,
+          "container": "ijh-next",
+          "mib": 128.0
+        },
+        {
+          "at": 109.52209616702748,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 109.52212633303134,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 110.02186762500787,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 110.02188304200536,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 110.52250050002476,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 110.52251866704319,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 111.0223107500351,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 111.02232683304464,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 111.52253962500254,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 111.52256745804334,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 112.02252783300355,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 112.02255237504141,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 112.52250295801787,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 112.52252070803661,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 113.0225366250379,
+          "container": "ijh-next",
+          "mib": 128.2
+        },
+        {
+          "at": 113.02255437499844,
+          "container": "ijh-next",
+          "mib": 128.2
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "handler": "Go",
+      "connections": 64,
+      "round": 2,
+      "container": "ijh-next",
+      "window": {
+        "START": 114.36998375004623,
+        "END": 124.37363008304965
+      },
+      "samples": [
+        {
+          "at": 116.52245849999599,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 116.52247070800513,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 117.02149729203666,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 117.02150595805142,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 117.52242604200728,
+          "container": "ijh-next",
+          "mib": 129.2
+        },
+        {
+          "at": 117.52243395801634,
+          "container": "ijh-next",
+          "mib": 129.2
+        },
+        {
+          "at": 118.02243129204726,
+          "container": "ijh-next",
+          "mib": 129.2
+        },
+        {
+          "at": 118.0224387079943,
+          "container": "ijh-next",
+          "mib": 129.2
+        },
+        {
+          "at": 118.52252537501045,
+          "container": "ijh-next",
+          "mib": 129.1
+        },
+        {
+          "at": 118.52254212502157,
+          "container": "ijh-next",
+          "mib": 129.1
+        },
+        {
+          "at": 119.02245145803317,
+          "container": "ijh-next",
+          "mib": 129.1
+        },
+        {
+          "at": 119.02245891699567,
+          "container": "ijh-next",
+          "mib": 129.1
+        },
+        {
+          "at": 119.52254875004292,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 119.52256545802811,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 120.02246358303819,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 120.02248112502275,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 120.5225012919982,
+          "container": "ijh-next",
+          "mib": 129.5
+        },
+        {
+          "at": 120.52251929201884,
+          "container": "ijh-next",
+          "mib": 129.5
+        },
+        {
+          "at": 121.02260495803785,
+          "container": "ijh-next",
+          "mib": 129.5
+        },
+        {
+          "at": 121.02262237505056,
+          "container": "ijh-next",
+          "mib": 129.5
+        },
+        {
+          "at": 121.52248216699809,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 121.52250041702064,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 122.02253595803631,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 122.02255195804173,
+          "container": "ijh-next",
+          "mib": 129.4
+        },
+        {
+          "at": 122.52252466703067,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 122.52254200004973,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 123.02245862502605,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 123.0224868330406,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 123.52255733299535,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 123.52257495804224,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 124.02186308300588,
+          "container": "ijh-next",
+          "mib": 129.3
+        },
+        {
+          "at": 124.02188016701257,
+          "container": "ijh-next",
+          "mib": 129.3
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "handler": "TypeScript",
+      "connections": 64,
+      "round": 2,
+      "container": "ijh-next",
+      "window": {
+        "START": 125.41913595801452,
+        "END": 135.42993625003146
+      },
+      "samples": [
+        {
+          "at": 127.52239479200216,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 127.52240075002192,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 128.02251670800615,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 128.02253437502077,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 128.52249945804942,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 128.52251641702605,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 129.02235100005055,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 129.02236845804146,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 129.52251804200932,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 129.52253595803631,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 130.0225888750283,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 130.02260645804927,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 130.5225344170467,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 130.52255145803792,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 131.0225859170314,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 131.0226027080207,
+          "container": "ijh-next",
+          "mib": 128.3
+        },
+        {
+          "at": 131.52241479203803,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 131.522432208003,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 132.02241795801092,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 132.0224345420138,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 132.52251570799854,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 132.52253320801537,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 133.02251370804152,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 133.02252991701243,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 133.52178266702686,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 133.52179725002497,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 134.02234370802762,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 134.02236095804255,
+          "container": "ijh-next",
+          "mib": 128.8
+        },
+        {
+          "at": 134.52250045799883,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 134.52251829201123,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 135.02252012502868,
+          "container": "ijh-next",
+          "mib": 128.6
+        },
+        {
+          "at": 135.022536375036,
+          "container": "ijh-next",
+          "mib": 128.6
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "handler": "RustJX",
+      "connections": 64,
+      "round": 2,
+      "container": "ijh-rust",
+      "window": {
+        "START": 136.44755237502977,
+        "END": 146.4477258330444
+      },
+      "samples": [
+        {
+          "at": 138.52253045799443,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 138.5225392919965,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 139.02261287503643,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 139.02263216703432,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 139.52198995801155,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 139.52199258300243,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 140.02254041703418,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 140.02254983299645,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 140.52252579201013,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 140.5225346670486,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 141.02304270799505,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 141.02305120800156,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 141.52252345799934,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 141.52253170800395,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 142.02188666700386,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 142.0218952500145,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 142.52250750001986,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 142.52251587499632,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 143.0225516250357,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 143.02256025001407,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 143.52251066704048,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 143.5225189170451,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 144.0222075000056,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 144.0222162080463,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 144.5225261670421,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 144.52253429201664,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 145.0225695000263,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 145.02257758303313,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 145.52251249999972,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 145.52252029202646,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 146.0225344170467,
+          "container": "ijh-rust",
+          "mib": 6.062
+        },
+        {
+          "at": 146.02254229201935,
+          "container": "ijh-rust",
+          "mib": 6.062
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "handler": "RustJX",
+      "connections": 16,
+      "round": 2,
+      "container": "ijh-rust",
+      "window": {
+        "START": 147.61074412503513,
+        "END": 157.61081112502143
+      },
+      "samples": [
+        {
+          "at": 150.02254395803902,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 150.02255291701294,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 150.52250337501755,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 150.52251162502216,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 151.02212945802603,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 151.02213720802683,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 151.52250891702715,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 151.52251720800996,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 152.02256237500114,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 152.02257062500576,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 152.52225337503478,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 152.52226183301536,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 153.02191275003133,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 153.0219160420238,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 153.52183666703058,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 153.5218412920367,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 154.02246216702042,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 154.02246733300854,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 154.52251375000924,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 154.52252150001004,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 155.02253645804012,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 155.0225447920384,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 155.5225354169961,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 155.52254400000675,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 156.02188354200916,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 156.02189204201568,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 156.522509750037,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 156.52252991701243,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 157.02205675002187,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 157.0220650419942,
+          "container": "ijh-rust",
+          "mib": 6.102
+        },
+        {
+          "at": 157.5215518330224,
+          "container": "ijh-rust",
+          "mib": 5.855
+        },
+        {
+          "at": 157.5215593330213,
+          "container": "ijh-rust",
+          "mib": 5.855
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "handler": "Go",
+      "connections": 16,
+      "round": 2,
+      "container": "ijh-next",
+      "window": {
+        "START": 158.770628917031,
+        "END": 168.77175779204117
+      },
+      "samples": [
+        {
+          "at": 161.02251862501726,
+          "container": "ijh-next",
+          "mib": 95.6
+        },
+        {
+          "at": 161.0225352080306,
+          "container": "ijh-next",
+          "mib": 95.6
+        },
+        {
+          "at": 161.52250304201152,
+          "container": "ijh-next",
+          "mib": 96.95
+        },
+        {
+          "at": 161.5225165419979,
+          "container": "ijh-next",
+          "mib": 96.95
+        },
+        {
+          "at": 162.02190925000468,
+          "container": "ijh-next",
+          "mib": 96.95
+        },
+        {
+          "at": 162.02192608301993,
+          "container": "ijh-next",
+          "mib": 96.95
+        },
+        {
+          "at": 162.52249175001634,
+          "container": "ijh-next",
+          "mib": 97.01
+        },
+        {
+          "at": 162.52250850002747,
+          "container": "ijh-next",
+          "mib": 97.01
+        },
+        {
+          "at": 163.0225410000421,
+          "container": "ijh-next",
+          "mib": 97.01
+        },
+        {
+          "at": 163.02255774999503,
+          "container": "ijh-next",
+          "mib": 97.01
+        },
+        {
+          "at": 163.5225382920471,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 163.52255504200002,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 164.0225262500462,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 164.0225424170494,
+          "container": "ijh-next",
+          "mib": 96.71
+        },
+        {
+          "at": 164.5224889999954,
+          "container": "ijh-next",
+          "mib": 96.5
+        },
+        {
+          "at": 164.5225061250385,
+          "container": "ijh-next",
+          "mib": 96.5
+        },
+        {
+          "at": 165.02248154202243,
+          "container": "ijh-next",
+          "mib": 96.5
+        },
+        {
+          "at": 165.02249891700922,
+          "container": "ijh-next",
+          "mib": 96.5
+        },
+        {
+          "at": 165.52250845800154,
+          "container": "ijh-next",
+          "mib": 96.87
+        },
+        {
+          "at": 165.52252875000704,
+          "container": "ijh-next",
+          "mib": 96.87
+        },
+        {
+          "at": 166.02251066704048,
+          "container": "ijh-next",
+          "mib": 96.87
+        },
+        {
+          "at": 166.02252825000323,
+          "container": "ijh-next",
+          "mib": 96.87
+        },
+        {
+          "at": 166.52252320799744,
+          "container": "ijh-next",
+          "mib": 98.0
+        },
+        {
+          "at": 166.52253945800476,
+          "container": "ijh-next",
+          "mib": 98.0
+        },
+        {
+          "at": 167.02256270800717,
+          "container": "ijh-next",
+          "mib": 98.0
+        },
+        {
+          "at": 167.02258083299967,
+          "container": "ijh-next",
+          "mib": 98.0
+        },
+        {
+          "at": 167.52251204202184,
+          "container": "ijh-next",
+          "mib": 99.01
+        },
+        {
+          "at": 167.52252933301497,
+          "container": "ijh-next",
+          "mib": 99.01
+        },
+        {
+          "at": 168.02254020801047,
+          "container": "ijh-next",
+          "mib": 99.01
+        },
+        {
+          "at": 168.0225582080311,
+          "container": "ijh-next",
+          "mib": 99.01
+        },
+        {
+          "at": 168.52255774999503,
+          "container": "ijh-next",
+          "mib": 98.71
+        },
+        {
+          "at": 168.52257516700774,
+          "container": "ijh-next",
+          "mib": 98.71
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "handler": "TypeScript",
+      "connections": 16,
+      "round": 2,
+      "container": "ijh-next",
+      "window": {
+        "START": 169.81202725000912,
+        "END": 179.8167719580233
+      },
+      "samples": [
+        {
+          "at": 172.02254029200412,
+          "container": "ijh-next",
+          "mib": 119.4
+        },
+        {
+          "at": 172.02255866699852,
+          "container": "ijh-next",
+          "mib": 119.4
+        },
+        {
+          "at": 172.52178033301607,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 172.5217995000421,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 173.02253454201855,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 173.02255233301548,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 173.5225022920058,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 173.52252008300275,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 174.0219124580035,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 174.02193037502002,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 174.52239620801993,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 174.52241316699656,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 175.02255133300787,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 175.0225682920427,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 175.52242941700388,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 175.52243779203855,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 176.02252075000433,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 176.0225388330291,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 176.52251262502978,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 176.5225305830245,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 177.02252787502948,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 177.0225636670366,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 177.52214275003644,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 177.5221597920172,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 178.02241970802424,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 178.02242945804028,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 178.52194779203273,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 178.52196408301825,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 179.02251383301336,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 179.02252975001466,
+          "container": "ijh-next",
+          "mib": 119.7
+        },
+        {
+          "at": 179.52156762505183,
+          "container": "ijh-next",
+          "mib": 120.0
+        },
+        {
+          "at": 179.52157500002068,
+          "container": "ijh-next",
+          "mib": 120.0
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "handler": "TypeScript",
+      "connections": 1,
+      "round": 2,
+      "container": "ijh-next",
+      "window": {
+        "START": 180.83826729201246,
+        "END": 190.8386935830349
+      },
+      "samples": [
+        {
+          "at": 183.02249566704268,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 183.02251275000162,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 183.52252879203297,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 183.52254670800176,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 184.02255033300025,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 184.0225663750316,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 184.52251620800234,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 184.5225332500413,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 185.02170016703894,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 185.02170741703594,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 185.52253766701324,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 185.52255529200193,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 186.02245483302977,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 186.02246216702042,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 186.52256262500305,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 186.52259320800658,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 187.02219775004778,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 187.02221445803298,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 187.52258433302632,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 187.522601417033,
+          "container": "ijh-next",
+          "mib": 120.1
+        },
+        {
+          "at": 188.02250895800535,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 188.02253433299484,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 188.52257108304184,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 188.5225886250264,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 189.02257008303422,
+          "container": "ijh-next",
+          "mib": 119.6
+        },
+        {
+          "at": 189.02258687501308,
+          "container": "ijh-next",
+          "mib": 119.6
+        },
+        {
+          "at": 189.5225600420381,
+          "container": "ijh-next",
+          "mib": 119.6
+        },
+        {
+          "at": 189.52257808303693,
+          "container": "ijh-next",
+          "mib": 119.6
+        },
+        {
+          "at": 190.02192066702992,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 190.02193820802495,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 190.52243587502744,
+          "container": "ijh-next",
+          "mib": 119.9
+        },
+        {
+          "at": 190.5224425829947,
+          "container": "ijh-next",
+          "mib": 119.9
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "handler": "RustJX",
+      "connections": 1,
+      "round": 2,
+      "container": "ijh-rust",
+      "window": {
+        "START": 191.85326520801755,
+        "END": 201.85332470800495
+      },
+      "samples": [
+        {
+          "at": 194.02253925002879,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 194.02254854200874,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 194.5223947080085,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 194.52240304200677,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 195.02270358300302,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 195.02271183300763,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 195.5225772500271,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 195.52258595800959,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 196.02251587499632,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 196.02252462500473,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 196.5216747079976,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 196.52168333303416,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 197.02252545801457,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 197.02253437502077,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 197.52728416700847,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 197.52728766703513,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 198.0225122080301,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 198.0225209170021,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 198.52242837502854,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 198.52243112504948,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 199.02164725004695,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 199.02164987503784,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 199.52247041702503,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 199.52247362502385,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 200.0224515000009,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 200.02245508303167,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 200.5224578329944,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 200.52246208302677,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 201.02194233302725,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 201.0219465830014,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 201.52243037504377,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 201.52243295800872,
+          "container": "ijh-rust",
+          "mib": 5.773
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "handler": "Go",
+      "connections": 1,
+      "round": 2,
+      "container": "ijh-next",
+      "window": {
+        "START": 202.90864783304278,
+        "END": 212.9085856670281
+      },
+      "samples": [
+        {
+          "at": 205.02229420799995,
+          "container": "ijh-next",
+          "mib": 92.56
+        },
+        {
+          "at": 205.02231208304875,
+          "container": "ijh-next",
+          "mib": 92.56
+        },
+        {
+          "at": 205.52253825002117,
+          "container": "ijh-next",
+          "mib": 92.56
+        },
+        {
+          "at": 205.5225555000361,
+          "container": "ijh-next",
+          "mib": 92.56
+        },
+        {
+          "at": 206.0224543750519,
+          "container": "ijh-next",
+          "mib": 92.61
+        },
+        {
+          "at": 206.02246441703755,
+          "container": "ijh-next",
+          "mib": 92.61
+        },
+        {
+          "at": 206.52252062503248,
+          "container": "ijh-next",
+          "mib": 92.61
+        },
+        {
+          "at": 206.52253700001165,
+          "container": "ijh-next",
+          "mib": 92.61
+        },
+        {
+          "at": 207.0225395419984,
+          "container": "ijh-next",
+          "mib": 92.97
+        },
+        {
+          "at": 207.02255687501747,
+          "container": "ijh-next",
+          "mib": 92.97
+        },
+        {
+          "at": 207.52514120802516,
+          "container": "ijh-next",
+          "mib": 92.97
+        },
+        {
+          "at": 207.52515125001082,
+          "container": "ijh-next",
+          "mib": 92.97
+        },
+        {
+          "at": 208.02253041701624,
+          "container": "ijh-next",
+          "mib": 92.92
+        },
+        {
+          "at": 208.02254875004292,
+          "container": "ijh-next",
+          "mib": 92.92
+        },
+        {
+          "at": 208.52246400003787,
+          "container": "ijh-next",
+          "mib": 92.92
+        },
+        {
+          "at": 208.52247120800894,
+          "container": "ijh-next",
+          "mib": 92.92
+        },
+        {
+          "at": 209.02251937502297,
+          "container": "ijh-next",
+          "mib": 93.12
+        },
+        {
+          "at": 209.02253683301387,
+          "container": "ijh-next",
+          "mib": 93.12
+        },
+        {
+          "at": 209.52253412501886,
+          "container": "ijh-next",
+          "mib": 93.12
+        },
+        {
+          "at": 209.52255120803602,
+          "container": "ijh-next",
+          "mib": 93.12
+        },
+        {
+          "at": 210.0225424580276,
+          "container": "ijh-next",
+          "mib": 92.98
+        },
+        {
+          "at": 210.02255995804444,
+          "container": "ijh-next",
+          "mib": 92.98
+        },
+        {
+          "at": 210.52253529202426,
+          "container": "ijh-next",
+          "mib": 92.98
+        },
+        {
+          "at": 210.522553042043,
+          "container": "ijh-next",
+          "mib": 92.98
+        },
+        {
+          "at": 211.0218865830102,
+          "container": "ijh-next",
+          "mib": 93.6
+        },
+        {
+          "at": 211.02190320804948,
+          "container": "ijh-next",
+          "mib": 93.6
+        },
+        {
+          "at": 211.5272245000233,
+          "container": "ijh-next",
+          "mib": 93.6
+        },
+        {
+          "at": 211.52782629203284,
+          "container": "ijh-next",
+          "mib": 93.6
+        },
+        {
+          "at": 212.02223833301105,
+          "container": "ijh-next",
+          "mib": 93.33
+        },
+        {
+          "at": 212.02225595799973,
+          "container": "ijh-next",
+          "mib": 93.33
+        },
+        {
+          "at": 212.52251070801867,
+          "container": "ijh-next",
+          "mib": 93.33
+        },
+        {
+          "at": 212.52252808300545,
+          "container": "ijh-next",
+          "mib": 93.33
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "handler": "RustJX",
+      "connections": 1,
+      "round": 3,
+      "container": "ijh-rust",
+      "window": {
+        "START": 213.92563629202778,
+        "END": 223.9255957500427
+      },
+      "samples": [
+        {
+          "at": 216.0217872080393,
+          "container": "ijh-rust",
+          "mib": 6.02
+        },
+        {
+          "at": 216.02179450000403,
+          "container": "ijh-rust",
+          "mib": 6.02
+        },
+        {
+          "at": 216.52254516701214,
+          "container": "ijh-rust",
+          "mib": 6.02
+        },
+        {
+          "at": 216.5225542500266,
+          "container": "ijh-rust",
+          "mib": 6.02
+        },
+        {
+          "at": 217.02255275001517,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 217.02256120799575,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 217.52250125003047,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 217.52250554203056,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 218.02251616702415,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 218.0225247500348,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 218.52255466702627,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 218.52256291703088,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 219.02252220804803,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 219.02253050002037,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 219.5225501670502,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 219.52255870803492,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 220.02192133304197,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 220.0219281250029,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 220.52258237503702,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 220.52259129204322,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 221.0214797500521,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 221.02148500003386,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 221.52247841702774,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 221.52248354203766,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 222.0225165419979,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 222.02252562501235,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 222.52254020801047,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 222.52254875004292,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 223.02254791703308,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 223.02255679201335,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 223.52255220804363,
+          "container": "ijh-rust",
+          "mib": 5.773
+        },
+        {
+          "at": 223.52256050001597,
+          "container": "ijh-rust",
+          "mib": 5.773
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "handler": "Go",
+      "connections": 1,
+      "round": 3,
+      "container": "ijh-next",
+      "window": {
+        "START": 224.98849345801864,
+        "END": 234.98913641704712
+      },
+      "samples": [
+        {
+          "at": 227.02241054200567,
+          "container": "ijh-next",
+          "mib": 96.0
+        },
+        {
+          "at": 227.02241779200267,
+          "container": "ijh-next",
+          "mib": 96.0
+        },
+        {
+          "at": 227.5225746250362,
+          "container": "ijh-next",
+          "mib": 96.0
+        },
+        {
+          "at": 227.52259179204702,
+          "container": "ijh-next",
+          "mib": 96.0
+        },
+        {
+          "at": 228.0224319580011,
+          "container": "ijh-next",
+          "mib": 96.74
+        },
+        {
+          "at": 228.0224413330434,
+          "container": "ijh-next",
+          "mib": 96.74
+        },
+        {
+          "at": 228.5224817499984,
+          "container": "ijh-next",
+          "mib": 96.74
+        },
+        {
+          "at": 228.52249233302427,
+          "container": "ijh-next",
+          "mib": 96.74
+        },
+        {
+          "at": 229.0225525830174,
+          "container": "ijh-next",
+          "mib": 97.55
+        },
+        {
+          "at": 229.02257016702788,
+          "container": "ijh-next",
+          "mib": 97.55
+        },
+        {
+          "at": 229.52249225002015,
+          "container": "ijh-next",
+          "mib": 97.55
+        },
+        {
+          "at": 229.52250429202104,
+          "container": "ijh-next",
+          "mib": 97.55
+        },
+        {
+          "at": 230.02252370800124,
+          "container": "ijh-next",
+          "mib": 98.71
+        },
+        {
+          "at": 230.0225417080219,
+          "container": "ijh-next",
+          "mib": 98.71
+        },
+        {
+          "at": 230.52258595800959,
+          "container": "ijh-next",
+          "mib": 98.71
+        },
+        {
+          "at": 230.52260379202198,
+          "container": "ijh-next",
+          "mib": 98.71
+        },
+        {
+          "at": 231.02221925003687,
+          "container": "ijh-next",
+          "mib": 99.32
+        },
+        {
+          "at": 231.022267167049,
+          "container": "ijh-next",
+          "mib": 99.32
+        },
+        {
+          "at": 231.5225332500413,
+          "container": "ijh-next",
+          "mib": 99.32
+        },
+        {
+          "at": 231.52255158300977,
+          "container": "ijh-next",
+          "mib": 99.32
+        },
+        {
+          "at": 232.02257137501147,
+          "container": "ijh-next",
+          "mib": 100.0
+        },
+        {
+          "at": 232.02258316701045,
+          "container": "ijh-next",
+          "mib": 100.0
+        },
+        {
+          "at": 232.52190170803806,
+          "container": "ijh-next",
+          "mib": 100.0
+        },
+        {
+          "at": 232.52191129204584,
+          "container": "ijh-next",
+          "mib": 100.0
+        },
+        {
+          "at": 233.0224637920037,
+          "container": "ijh-next",
+          "mib": 100.5
+        },
+        {
+          "at": 233.0224754580413,
+          "container": "ijh-next",
+          "mib": 100.5
+        },
+        {
+          "at": 233.5225956250215,
+          "container": "ijh-next",
+          "mib": 100.5
+        },
+        {
+          "at": 233.52261312503833,
+          "container": "ijh-next",
+          "mib": 100.5
+        },
+        {
+          "at": 234.0225888750283,
+          "container": "ijh-next",
+          "mib": 100.2
+        },
+        {
+          "at": 234.02260820800439,
+          "container": "ijh-next",
+          "mib": 100.2
+        },
+        {
+          "at": 234.52257495804224,
+          "container": "ijh-next",
+          "mib": 100.2
+        },
+        {
+          "at": 234.5225925000268,
+          "container": "ijh-next",
+          "mib": 100.2
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "handler": "TypeScript",
+      "connections": 1,
+      "round": 3,
+      "container": "ijh-next",
+      "window": {
+        "START": 236.00645758304745,
+        "END": 246.0065549170249
+      },
+      "samples": [
+        {
+          "at": 238.0218841250171,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 238.02242745802505,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 238.5224462080514,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 238.5224536670139,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 239.02247004205128,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 239.02248183300253,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 239.52254637499573,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 239.52256400004262,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 240.02252166700782,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 240.0225395000307,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 240.5218800830189,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 240.52188762504375,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 241.02251004200662,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 241.02252812503139,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 241.52185275004013,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 241.52186995802913,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 242.02196062501753,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 242.02197729202453,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 242.52258958300808,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 242.52260745799867,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 243.02251883305144,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 243.02253666700562,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 243.52254908304894,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 243.52256720804144,
+          "container": "ijh-next",
+          "mib": 116.5
+        },
+        {
+          "at": 244.02168841700768,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 244.02169629203854,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 244.52254695800366,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 244.5225641670404,
+          "container": "ijh-next",
+          "mib": 116.3
+        },
+        {
+          "at": 245.02243762504077,
+          "container": "ijh-next",
+          "mib": 116.8
+        },
+        {
+          "at": 245.02244483301183,
+          "container": "ijh-next",
+          "mib": 116.8
+        },
+        {
+          "at": 245.52251249999972,
+          "container": "ijh-next",
+          "mib": 116.8
+        },
+        {
+          "at": 245.52252954203868,
+          "container": "ijh-next",
+          "mib": 116.8
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "handler": "Go",
+      "connections": 16,
+      "round": 3,
+      "container": "ijh-next",
+      "window": {
+        "START": 247.0236457500141,
+        "END": 257.0247287499951
+      },
+      "samples": [
+        {
+          "at": 249.52255129202968,
+          "container": "ijh-next",
+          "mib": 116.6
+        },
+        {
+          "at": 249.5225682920427,
+          "container": "ijh-next",
+          "mib": 116.6
+        },
+        {
+          "at": 250.0217929580249,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 250.02181287499843,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 250.5225639580167,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 250.52258079202147,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 251.0225085830316,
+          "container": "ijh-next",
+          "mib": 117.1
+        },
+        {
+          "at": 251.02252645802218,
+          "container": "ijh-next",
+          "mib": 117.1
+        },
+        {
+          "at": 251.52230316703208,
+          "container": "ijh-next",
+          "mib": 117.1
+        },
+        {
+          "at": 251.52232029201696,
+          "container": "ijh-next",
+          "mib": 117.1
+        },
+        {
+          "at": 252.02249908301746,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 252.02251595800044,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 252.5225349580287,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 252.5225523750414,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 253.02251441701083,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 253.02253191702766,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 253.52255175000755,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 253.52259195799707,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 254.02245216700248,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 254.02246445801575,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 254.5224609170109,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 254.52247070800513,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 255.02245262503857,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 255.0224645830458,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 255.52252491703257,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 255.52254212502157,
+          "container": "ijh-next",
+          "mib": 117.0
+        },
+        {
+          "at": 256.0224553330336,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 256.02246687503066,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 256.52223687502556,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 256.52225375000853,
+          "container": "ijh-next",
+          "mib": 116.9
+        },
+        {
+          "at": 257.02172562503256,
+          "container": "ijh-next",
+          "mib": 117.2
+        },
+        {
+          "at": 257.02174250001553,
+          "container": "ijh-next",
+          "mib": 117.2
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "handler": "TypeScript",
+      "connections": 16,
+      "round": 3,
+      "container": "ijh-next",
+      "window": {
+        "START": 258.06345466704806,
+        "END": 268.06635816703783
+      },
+      "samples": [
+        {
+          "at": 260.52244725002674,
+          "container": "ijh-next",
+          "mib": 121.3
+        },
+        {
+          "at": 260.52245575003326,
+          "container": "ijh-next",
+          "mib": 121.3
+        },
+        {
+          "at": 261.0220669170376,
+          "container": "ijh-next",
+          "mib": 121.3
+        },
+        {
+          "at": 261.0220744580147,
+          "container": "ijh-next",
+          "mib": 121.3
+        },
+        {
+          "at": 261.5225297920406,
+          "container": "ijh-next",
+          "mib": 121.3
+        },
+        {
+          "at": 261.52254133304814,
+          "container": "ijh-next",
+          "mib": 121.3
+        },
+        {
+          "at": 262.0225002920488,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 262.0225144580472,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 262.52253695804393,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 262.5225540000247,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 263.02252216701163,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 263.02253895800095,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 263.5220556250424,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 263.52207241702126,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 264.02249733300414,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 264.0225141670089,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 264.5224813329987,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 264.52249341702554,
+          "container": "ijh-next",
+          "mib": 121.8
+        },
+        {
+          "at": 265.022558125027,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 265.0225755420397,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 265.5225474170293,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 265.52256475004833,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 266.0225178330438,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 266.0225367920357,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 266.5225276250276,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 266.5225560000399,
+          "container": "ijh-next",
+          "mib": 121.6
+        },
+        {
+          "at": 267.02256795804715,
+          "container": "ijh-next",
+          "mib": 122.3
+        },
+        {
+          "at": 267.0225851670257,
+          "container": "ijh-next",
+          "mib": 122.3
+        },
+        {
+          "at": 267.52247437502956,
+          "container": "ijh-next",
+          "mib": 122.3
+        },
+        {
+          "at": 267.52248641703045,
+          "container": "ijh-next",
+          "mib": 122.3
+        },
+        {
+          "at": 268.0219623330049,
+          "container": "ijh-next",
+          "mib": 122.3
+        },
+        {
+          "at": 268.0219699169975,
+          "container": "ijh-next",
+          "mib": 122.3
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "handler": "RustJX",
+      "connections": 16,
+      "round": 3,
+      "container": "ijh-rust",
+      "window": {
+        "START": 269.08410416700644,
+        "END": 279.0845558330184
+      },
+      "samples": [
+        {
+          "at": 271.5224744580337,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 271.52247608301695,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 272.0224829580402,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 272.0224870420061,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 272.52265595801873,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 272.5226664580405,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 273.02246758301044,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 273.0224694170174,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 273.5224213330075,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 273.52242287504487,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 274.0224093750003,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 274.0224108750117,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 274.52240499999607,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 274.5224065420334,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 275.02241783303907,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 275.02242070803186,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 275.5225460830261,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 275.5225506250281,
+          "container": "ijh-rust",
+          "mib": 6.113
+        },
+        {
+          "at": 276.0223253330332,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 276.02233095804695,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 276.52255945804063,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 276.52256816701265,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 277.02241366700036,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 277.0224152500159,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 277.52253608300816,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 277.5225392919965,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 278.0224466670188,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 278.02244945801795,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 278.522606833023,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 278.52261583303334,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 279.02251325000543,
+          "container": "ijh-rust",
+          "mib": 5.867
+        },
+        {
+          "at": 279.0225199999986,
+          "container": "ijh-rust",
+          "mib": 5.867
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "handler": "TypeScript",
+      "connections": 64,
+      "round": 3,
+      "container": "ijh-next",
+      "window": {
+        "START": 280.2605760830338,
+        "END": 290.2715331670479
+      },
+      "samples": [
+        {
+          "at": 282.5225615830277,
+          "container": "ijh-next",
+          "mib": 112.5
+        },
+        {
+          "at": 282.5225806670496,
+          "container": "ijh-next",
+          "mib": 112.5
+        },
+        {
+          "at": 283.0225213750382,
+          "container": "ijh-next",
+          "mib": 114.4
+        },
+        {
+          "at": 283.0225392500288,
+          "container": "ijh-next",
+          "mib": 114.4
+        },
+        {
+          "at": 283.5214846250019,
+          "container": "ijh-next",
+          "mib": 114.4
+        },
+        {
+          "at": 283.52149320801254,
+          "container": "ijh-next",
+          "mib": 114.4
+        },
+        {
+          "at": 284.0218942500069,
+          "container": "ijh-next",
+          "mib": 114.1
+        },
+        {
+          "at": 284.02190454199445,
+          "container": "ijh-next",
+          "mib": 114.1
+        },
+        {
+          "at": 284.52253070799634,
+          "container": "ijh-next",
+          "mib": 114.1
+        },
+        {
+          "at": 284.5225494170445,
+          "container": "ijh-next",
+          "mib": 114.1
+        },
+        {
+          "at": 285.02255241700914,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 285.02256475004833,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 285.5225192080252,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 285.5225502080284,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 286.02256570803,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 286.0225835420424,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 286.5224125420209,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 286.5224288330064,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 287.0225240419968,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 287.0225419580238,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 287.5225549170282,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 287.52257208304945,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 288.0225397500326,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 288.0225587080349,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 288.5225400830386,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 288.52255833300296,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 289.02254108304624,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 289.02255829202477,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 289.5225603750441,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 289.5225773330312,
+          "container": "ijh-next",
+          "mib": 114.6
+        },
+        {
+          "at": 290.0219029170112,
+          "container": "ijh-next",
+          "mib": 114.8
+        },
+        {
+          "at": 290.02191520802444,
+          "container": "ijh-next",
+          "mib": 114.8
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "handler": "RustJX",
+      "connections": 64,
+      "round": 3,
+      "container": "ijh-rust",
+      "window": {
+        "START": 291.28762512502726,
+        "END": 301.2879468750325
+      },
+      "samples": [
+        {
+          "at": 293.52251695800805,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 293.52251983300084,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 294.02279575000284,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 294.02281216700794,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 294.52259141701506,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 294.5226001670235,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 295.0226084580063,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 295.0226169580128,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 295.5223108330392,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 295.52231450000545,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 296.02244166703895,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 296.02244437503396,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 296.52260570804356,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 296.5226140000159,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 297.02268454199657,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 297.0226930830395,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 297.5222080000094,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 297.5222326250514,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 298.0225145420409,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 298.02252004202455,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 298.52246929204557,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 298.5224735420197,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 299.0224476670264,
+          "container": "ijh-rust",
+          "mib": 6.234
+        },
+        {
+          "at": 299.02245095802937,
+          "container": "ijh-rust",
+          "mib": 6.234
+        },
+        {
+          "at": 299.5224759170087,
+          "container": "ijh-rust",
+          "mib": 6.234
+        },
+        {
+          "at": 299.52247991703916,
+          "container": "ijh-rust",
+          "mib": 6.234
+        },
+        {
+          "at": 300.0220525000477,
+          "container": "ijh-rust",
+          "mib": 6.484
+        },
+        {
+          "at": 300.0220619580359,
+          "container": "ijh-rust",
+          "mib": 6.484
+        },
+        {
+          "at": 300.52262425003573,
+          "container": "ijh-rust",
+          "mib": 6.484
+        },
+        {
+          "at": 300.52263258304447,
+          "container": "ijh-rust",
+          "mib": 6.484
+        },
+        {
+          "at": 301.02259841701016,
+          "container": "ijh-rust",
+          "mib": 6.238
+        },
+        {
+          "at": 301.0226019170368,
+          "container": "ijh-rust",
+          "mib": 6.238
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "handler": "Go",
+      "connections": 64,
+      "round": 3,
+      "container": "ijh-next",
+      "window": {
+        "START": 302.4646683750325,
+        "END": 312.4717254580464
+      },
+      "samples": [
+        {
+          "at": 304.5225448330166,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 304.5225550830364,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 305.0218402920291,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 305.0218582500238,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 305.522541250044,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 305.5225585420267,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 306.0227474170388,
+          "container": "ijh-next",
+          "mib": 115.1
+        },
+        {
+          "at": 306.02276608301327,
+          "container": "ijh-next",
+          "mib": 115.1
+        },
+        {
+          "at": 306.5224808329949,
+          "container": "ijh-next",
+          "mib": 115.1
+        },
+        {
+          "at": 306.52249250002205,
+          "container": "ijh-next",
+          "mib": 115.1
+        },
+        {
+          "at": 307.0225334170391,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 307.0225515830098,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 307.52254666702356,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 307.5225639580167,
+          "container": "ijh-next",
+          "mib": 114.9
+        },
+        {
+          "at": 308.0214974580449,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 308.0215080000344,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 308.5225579580292,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 308.52257250004914,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 309.02221700001974,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 309.02222691703355,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 309.52257445803843,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 309.52259475004394,
+          "container": "ijh-next",
+          "mib": 115.3
+        },
+        {
+          "at": 310.02169462502934,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 310.02171154203825,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 310.5225153330248,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 310.52253270801157,
+          "container": "ijh-next",
+          "mib": 115.0
+        },
+        {
+          "at": 311.0224256250076,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 311.0224332920043,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 311.5225034580217,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 311.5225201669964,
+          "container": "ijh-next",
+          "mib": 115.2
+        },
+        {
+          "at": 312.0224280420225,
+          "container": "ijh-next",
+          "mib": 115.4
+        },
+        {
+          "at": 312.02243612502934,
+          "container": "ijh-next",
+          "mib": 115.4
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "handler": "Go",
+      "connections": 1,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 99.01499999999999,
+      "peakMiB": 115.2,
+      "medianPercent": 4.834716796874999,
+      "peakPercent": 5.625
+    },
+    {
+      "handler": "TypeScript",
+      "connections": 1,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 116.5,
+      "peakMiB": 120.1,
+      "medianPercent": 5.6884765625,
+      "peakPercent": 5.8642578125
+    },
+    {
+      "handler": "RustJX",
+      "connections": 1,
+      "container": "ijh-rust",
+      "sampleCount": 96,
+      "medianMiB": 5.773,
+      "peakMiB": 6.02,
+      "medianPercent": 0.281884765625,
+      "peakPercent": 0.2939453125
+    },
+    {
+      "handler": "TypeScript",
+      "connections": 16,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 120.0,
+      "peakMiB": 122.3,
+      "medianPercent": 5.859375,
+      "peakPercent": 5.9716796875
+    },
+    {
+      "handler": "RustJX",
+      "connections": 16,
+      "container": "ijh-rust",
+      "sampleCount": 96,
+      "medianMiB": 5.861000000000001,
+      "peakMiB": 6.113,
+      "medianPercent": 0.286181640625,
+      "peakPercent": 0.29848632812500003
+    },
+    {
+      "handler": "Go",
+      "connections": 16,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 97.2,
+      "peakMiB": 117.2,
+      "medianPercent": 4.74609375,
+      "peakPercent": 5.72265625
+    },
+    {
+      "handler": "RustJX",
+      "connections": 64,
+      "container": "ijh-rust",
+      "sampleCount": 96,
+      "medianMiB": 6.062,
+      "peakMiB": 6.484,
+      "medianPercent": 0.29599609375,
+      "peakPercent": 0.3166015625
+    },
+    {
+      "handler": "Go",
+      "connections": 64,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 115.2,
+      "peakMiB": 129.5,
+      "medianPercent": 5.625,
+      "peakPercent": 6.3232421875
+    },
+    {
+      "handler": "TypeScript",
+      "connections": 64,
+      "container": "ijh-next",
+      "sampleCount": 96,
+      "medianMiB": 128.2,
+      "peakMiB": 128.8,
+      "medianPercent": 6.259765624999999,
+      "peakPercent": 6.289062500000001
+    }
+  ]
+}

@@ -86,6 +86,10 @@ fn main() -> std::io::Result<()> {
             ),
         )
         .api(
+            "/assets/rustjx-0-2-3-measurements.zip",
+            asset("application/zip", include_bytes!("../content/rustjx-0-2-3-measurements.zip")),
+        )
+        .api(
             "/assets/dynamic-ssr.json",
             asset("application/json", include_bytes!("../content/dynamic-ssr.json")),
         )
@@ -126,11 +130,40 @@ fn main() -> std::io::Result<()> {
                 include_bytes!("../vendor/rustjx/LICENSE"),
             ),
         )
-        .page("/benchmarks/dynamic-ssr", |page: Page| async move {
-            seo::entry("/benchmarks/dynamic-ssr").render(page.session_independent(), (), false).await
-        })
         .page("/", home)
         .page("/docs/{chapter}/{topic}", doc_topic);
+
+    let benchmark_sources: &[(&str, &str, &[u8])] = &[
+        ("results.json", "application/json", include_bytes!("../content/nextjs-16-5-go/results.json")),
+        ("memory.json", "application/json", include_bytes!("../content/nextjs-16-5-go/memory.json")),
+        ("bench.cjs", "text/plain; charset=utf-8", include_bytes!("../content/nextjs-16-5-go/bench.cjs")),
+        ("fixture/route.go", "text/plain; charset=utf-8", include_bytes!("../content/nextjs-16-5-go/fixture/route.go")),
+        ("fixture/route.ts", "text/plain; charset=utf-8", include_bytes!("../content/nextjs-16-5-go/fixture/route.ts")),
+    ];
+    for &(name, mime, bytes) in benchmark_sources {
+        app = app.api(&format!("/assets/nextjs-16-5-go/{name}"), asset(mime, bytes));
+    }
+
+    macro_rules! handler_artifact {
+        ($name:literal, $mime:literal) => {
+            app = app.api(
+                concat!("/assets/json-handlers/", $name),
+                asset($mime, include_bytes!(concat!("../content/json-handlers/", $name))),
+            )
+        };
+    }
+    handler_artifact!("results.json", "application/json");
+    handler_artifact!("historical.json", "application/json");
+    handler_artifact!("chart-data.json", "application/json");
+    handler_artifact!("preflight.json", "application/json");
+    handler_artifact!("rounds.json", "application/json");
+    handler_artifact!("memory.json", "application/json");
+    handler_artifact!("environment.txt", "text/plain; charset=utf-8");
+    handler_artifact!("REPRODUCE.md", "text/plain; charset=utf-8");
+    handler_artifact!("bench.cjs", "text/plain; charset=utf-8");
+    handler_artifact!("fixture/route.go", "text/plain; charset=utf-8");
+    handler_artifact!("fixture/route.ts", "text/plain; charset=utf-8");
+    handler_artifact!("fixture/route.rs", "text/plain; charset=utf-8");
 
     if !SSR_REPORT.is_empty() {
         app = app.api(
@@ -152,7 +185,8 @@ fn main() -> std::io::Result<()> {
     }
 
     for info in seo::PAGES.iter().filter(|item| {
-        item.path != "/" && item.path != "/blog" && item.path.matches('/').count() == 1
+        item.path != "/" && item.path != "/blog" &&
+            (item.path.matches('/').count() == 1 || item.path.starts_with("/benchmarks/"))
     }) {
         app = app.page(&info.path, move |page: Page| info.render(page.session_independent(), (), false));
     }

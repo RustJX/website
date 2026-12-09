@@ -75,9 +75,11 @@ export function Benchmarks() {
       </div>
     </dialog>
     <div className="benchmark-actions">
-      <a className="button primary" data-rustjx-link href="/benchmarks/dynamic-ssr">
-        Read the 10-minute SSR benchmark <span aria-hidden="true">→</span>
+      <a className="textlink" data-rustjx-link href="/benchmarks/nextjs-16-5-go">RustJX, Go and TypeScript JSON handlers</a>
+      <a className="button primary" data-rustjx-link href="/benchmarks/rustjx-0-2-3">
+        RustJX 0.2.3 and Next.js under load <span aria-hidden="true">→</span>
       </a>
+      <a className="textlink" data-rustjx-link href="/benchmarks/dynamic-ssr">10-minute SSR benchmark</a>
       <a className="textlink" data-rustjx-link href="/benchmarks">Compare Boa and V8</a>
     </div>
   </section>;

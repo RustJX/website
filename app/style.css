@@ -592,6 +592,37 @@ body:has(.doc-shell) {
 .renderer-study h1 { max-width: 18ch; margin-block: 16px 24px; font-size: clamp(2.8rem, 6vw, 5rem); }
 .renderer-study header p { font-size: 1.12rem; }
 .renderer-study section { margin-top: clamp(48px, 6vw, 80px); }
+.handler-charts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem clamp(2rem, 5vw, 4rem); margin-block: 2rem;
+}
+.handler-chart { margin: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.handler-chart figcaption { font-size: 1.15rem; font-weight: 550; }
+.handler-axis, .handler-series {
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.5rem; gap: .5rem; align-items: center;
+  padding-inline: .6rem;
+  font-variant-numeric: tabular-nums; font-size: .85rem;
+}
+.handler-axis { margin-top: 1rem; color: var(--muted); font-size: .75rem; }
+.handler-axis span { grid-column: 2; grid-row: 1; }
+.handler-axis span:last-child { justify-self: end; }
+.handler-group { margin-top: .9rem; }
+.handler-group strong { font-size: .9rem; font-weight: 550; }
+.handler-series { margin-top: .25rem; padding-block: .2rem; }
+.handler-series > span:last-child { text-align: right; font-family: var(--mono); }
+.handler-track { height: .55rem; background: var(--wash); }
+.handler-track i { display: block; height: 100%; }
+.handler-series[data-handler="RustJX"] .handler-track i { background: currentColor; }
+.handler-series[data-handler="Go"] .handler-track i { background: #a4d8c6; }
+.handler-series[data-handler="TypeScript"] .handler-track i { background: #aeb8cc; }
+.benchmarks [data-handler="RustJX"] {
+  background-color: color-mix(in srgb, currentColor 11%, transparent);
+  color: var(--blue);
+  font-weight: 700;
+}
+.handler-series[data-handler="RustJX"], tr[data-handler="RustJX"] > th { box-shadow: inset 3px 0 currentColor; }
+.benchmarks tr[data-handler] > th { padding-left: .6rem; }
+.benchmarks tr[data-handler="RustJX"] > th { font-weight: inherit; }
 .load-selector { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
 .load-selector select { padding: .5rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .4rem; font: inherit; }
 .load-table { table-layout: fixed; min-width: 25rem; }

@@ -1,0 +1,14 @@
+/ijh-next sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da cpuset=0,1 nanoCPUs=2000000000 memory=2147483648 swap=2147483648 network=ijh-net
+/ijh-rust sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e cpuset=0,1 nanoCPUs=2000000000 memory=2147483648 swap=2147483648 network=ijh-net
+/ijh-client sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da cpuset=4,5 nanoCPUs=2000000000 memory=1073741824 swap=1073741824 network=ijh-net
+Docker 28.4.0 Ubuntu 24.04.2 LTS: aarch64, 8 CPUs, 16734711808 bytes
+network=ijh-net internal=true
+["node@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da"]
+["debian@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"]
+["rust@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c"]
+PID                 COMMAND             COMMAND
+1251002             next-server         (v1 next-server (v16.5.1)
+1251209             go-routes-28303     /runtime/next/apps/web/.next/server/go-routes-28303b1f72d799863fb8372fe3ddd20e
+PID                 COMMAND             COMMAND
+1251083             website             /runtime/website
+v22.23.4

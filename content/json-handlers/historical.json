@@ -1,0 +1,18 @@
+{
+  "site": {
+    "source": "../website-docker-p95-rustjx-0.2.3-2026-12-09/site-timing.json",
+    "framework": "RustJX 0.2.3",
+    "connections": 64,
+    "p99ms": 7.025399000005564,
+    "p95ms": 4.879331000003731,
+    "requestsPerSecond": 20401.5658490274
+  },
+  "ssr": {
+    "source": "../website-docker-p95-rustjx-0.2.3-2026-12-09/ssr-timing.json",
+    "framework": "RustJX 0.2.3",
+    "connections": 64,
+    "p99ms": 48.29913100000704,
+    "p95ms": 45.98364500000025,
+    "requestsPerSecond": 1526.2549693750302
+  }
+}
