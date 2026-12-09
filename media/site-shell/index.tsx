@@ -3,7 +3,7 @@ export { MobileSheet };
 import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 
 function Brand({ href }: { href: string }) {
-  return <a className="brand" href={href} aria-label="RustJX home">
+  return <a className="brand" data-rustjx-link={href === "/" ? true : undefined} href={href} aria-label="RustJX home">
     <picture><img src="/assets/rustjx-logo.svg" width="60" height="19" alt="" /></picture>
     <span>RustJX</span>
   </a>;
@@ -63,9 +63,9 @@ function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
     <div className="benchmark-menu-links" onClick={event => {
       if ((event.target as Element).closest("a")) menu.current!.open = false;
     }}>
-      <a href={siteRoot + "/#benchmarks"}>Build and memory benchmarks</a>
-      <a href={siteRoot + "/benchmarks/dynamic-ssr"} data-rustjx-link={siteRoot ? undefined : true}>10-minute SSR benchmark</a>
-      <a href={siteRoot + "/benchmarks"} data-rustjx-link={siteRoot ? undefined : true}>Boa and V8 comparison</a>
+      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>Build and memory benchmarks</a>
+      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/dynamic-ssr"}>10-minute SSR benchmark</a>
+      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks"}>Boa and V8 comparison</a>
     </div>
   </details>;
 }
@@ -118,17 +118,32 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
     </header>
     <main id="content">{children}</main>
     <footer><div className="container footer">
-      <small className="footer-copyright">© 2026 RustJX contributors <span className="footer-credit">Built with RustJX</span></small>
-      <nav className="footer-nav" aria-label="Footer links">
-        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Getting started</a>
-        <a href={siteRoot + "/brandkit"}>Brand Kit</a>
-        <a href={siteRoot + "/changelog"}>Changelog</a>
-        <a href={siteRoot + "/privacy"}>Privacy Policy</a>
-        <a href={siteRoot + "/terms"}>Terms</a>
-        <a href={siteRoot + "/cookies"}>Cookies</a>
+      <div className="footer-brand">
+        <small>© 2026 RustJX contributors<br />Built with RustJX</small>
+        <a className="footer-badge" href="https://inkspect.ai/?utm_source=rustjx&utm_medium=referral&utm_campaign=footer_badge" target="_blank" rel="noopener noreferrer">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcSet="https://inkspect.ai/brand/powered-by-inkspect-dark.svg" />
+            <img src="https://inkspect.ai/brand/powered-by-inkspect-light.svg" alt="Powered by Inkspect" width="150" height="33" />
+          </picture>
+        </a>
+      </div>
+      <nav className="footer-nav" aria-labelledby="footer-resources">
+        <span className="footer-label" id="footer-resources">Resources</span>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Docs</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs/getting-started/first-page"}>Getting started</a>
+        <a data-rustjx-link href="/blog">Blog</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>Benchmarks</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/brandkit"}>Brand Kit</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
+      </nav>
+      <nav className="footer-nav" aria-labelledby="footer-legal">
+        <span className="footer-label" id="footer-legal">Legal</span>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/privacy"}>Privacy Policy</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/terms"}>Terms</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/cookies"}>Cookies</a>
       </nav>
       <nav className="footer-social" aria-labelledby="footer-follow">
-        <span id="footer-follow" className="footer-social-label">Follow us</span>
+        <span id="footer-follow" className="footer-label">Follow us</span>
         <GitHubLink size={20} />
         <a href="https://x.com/rustjxdev" target="_blank" rel="me noopener noreferrer" aria-label="X · @rustjxdev" title="X · @rustjxdev">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

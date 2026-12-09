@@ -1,88 +1,65 @@
 # RustJX
 
-RustJX renders React applications on a native Rust web server. A Rust handler loads the data and sets the HTTP response and page metadata. You write the page once in TSX. The embedded Boa JavaScript engine renders it to HTML, then React hydrates the same component in the browser.
+RustJX is a Rust framework for server-rendered React. Write pages and layouts in TSX, load their data in Rust, and deploy the app as a single executable. The server sends HTML on the first request, and React handles navigation in the browser.
 
-RustJX supports dynamic routes, nested layouts, custom 404 pages, redirects and JSON endpoints. After hydration, internal links can prefetch page data and navigate between pages without a full reload.
+## Getting started
 
-## Run a first page
-
-With stable Rust and Bun installed, install the RustJX CLI:
+Install stable Rust, then run these commands to create and start your first app.
 
 ```sh
 cargo install cargo-rustjx --locked
+cargo rustjx new my-app
+cd my-app
+cargo run
 ```
 
-Create and start an application from any directory:
+The CLI downloads the pinned standalone esbuild and starter React packages, verifies their checksums, and compiles your app. For projects with additional npm dependencies, install them with your preferred package manager before building.
 
-```sh
-cargo rustjx new hello-rustjx
-cd hello-rustjx
-cargo rustjx dev
-```
+Open [localhost:3000](http://localhost:3000). To change the home page, edit `app/page.tsx` and restart `cargo rustjx dev`.
 
-Run `cargo rustjx new` without a name for an interactive prompt. Press Enter to use `my-app`. The starter includes `src/main.rs`, `app/page.tsx` and `app/style.css`.
+## Server-side rendering
 
-Open the URL printed by the server (by default [localhost:3000](http://localhost:3000)). Edit `app/page.tsx` to change the home page. Stop and rerun `cargo rustjx dev` to rebuild after edits. This command installs the frontend dependencies with Bun, builds the React bundles using the application's resolved RustJX crate, and starts the Rust server.
+RustJX uses embedded V8 by default. `rustjx::app!().serve()` starts one worker that compiles the server bundle once and reuses it across HTML requests. Each request gets a fresh JavaScript context. Client navigation loads JSON without running the renderer.
 
-## Listen address
-
-`rustjx::app!().serve()` listens on `127.0.0.1:3000` by default. To change either setting, create a TOML file named `.rustjx.config` next to `Cargo.toml`.
-
-```toml
-[server]
-host = "127.0.0.1"
-port = 8080
-```
-
-Rebuild the application bundles and the Rust binary after changing the file. At startup, `RUSTJX_ADDR` overrides the embedded address. For a wildcard bind such as `0.0.0.0`, also set `RUSTJX_PUBLIC_URL` to the application's public URL. Existing callers that pass an explicit address can use `serve_at(address)`.
-
-## Pages and server data
-
-| File | URL or purpose |
-| --- | --- |
-| `app/page.tsx` | `/` |
-| `app/blog/page.tsx` | `/blog` |
-| `app/blog/[slug]/page.tsx` | Article URLs such as `/blog/first-post` |
-| `app/blog/layout.tsx` | Shared layout for the blog and its articles |
-| `app/not-found.tsx` | Custom 404 page |
-
-By default, the React page receives a `params` object containing the decoded path parameters. For example, `app/blog/[slug]/page.tsx` can read `params.slug`.
-
-To supply your own props or metadata, add a sibling `page.rs` with a `load` handler. Here is `app/blog/[slug]/page.rs` for an application with `axum` 0.8 and `serde_json` as dependencies.
+For bundles with expensive, deterministic module initialization, enable a V8 startup snapshot.
 
 ```rust
-use axum::{extract::Path, response::Response};
-use rustjx::{Metadata, Page};
-use serde_json::json;
-
-pub(super) async fn load(page: Page, Path(slug): Path<String>) -> Response {
-    let title = format!("Article: {slug}");
-    page.render(json!({ "slug": slug }), Metadata::title(title)).await
+fn main() -> std::io::Result<()> {
+    rustjx::app!().with_v8_snapshot_workers(1)?.serve()
 }
 ```
 
-The article component now receives a `slug` prop. The same handler serves the initial HTML request and client navigation. Applications that register handlers explicitly can continue to use `App::new` and `.page(...)`.
+Each worker runs the bundle once at startup. Each HTML request restores its own JavaScript context from that initial state and calls `rustjxRender` with fresh props. The snapshot contains module-level values as they were at startup. Read the current time, generate random values, and construct native resources such as Intl formatters during rendering if they must be fresh or cannot be serialized by V8. Use the ordinary worker mode for bundles that require per-request module initialization.
 
-## Page languages
+Snapshot workers give V8 a 48 MiB young-generation limit per isolate so it collects discarded request contexts sooner. The old generation can grow independently for longer-lived objects.
 
-The server uses English (`en`) by default. To change it or support more languages, create an optional `.rustjx.config` next to the application's `Cargo.toml`.
+For parallel HTML renders, set the worker count at startup. Each worker owns an isolate and its own compiled bundle, so increasing the count uses more memory. The app's page concurrency limit also applies.
 
-```toml
-[i18n]
-default_locale = "en"
-supported_locales = ["tr", "pt-BR"]
+```rust
+fn main() -> std::io::Result<()> {
+    rustjx::app!().with_v8_workers(2)?.serve()
+}
 ```
 
-The build reads this TOML file and embeds the settings in the Rust application. After editing it, rerun the React build and rebuild the binary. The deployed binary can run on its own. Existing apps can still pass a default language to `rustjx::app!("tr")` or replace the configured list with `.supported_locales(...)`.
+The first V8 build downloads a native archive for your target. See the [rusty_v8 build instructions](https://github.com/denoland/rusty_v8#build-v8-from-source) for other targets.
 
-With `app/[locale]/blog/page.tsx`, `/tr/blog` renders with `<html lang="tr">`. The default `en` is always supported. Unprefixed pages use the default. Locale segments match the configured spelling, including regional tags such as `pt-BR`.
+### Boa for low-traffic applications
 
-A page component can use `params.locale` to select its content. A Rust loader can use `page.locale()` and pass translated data as props. An unsupported tag such as `fr` renders the custom 404 in the default language before the loader runs. If a loader calls `page.not_found()` for a supported locale, the 404 keeps that locale. Client navigation updates the document language on each completed visit.
+If idle memory use is a priority and HTML requests are infrequent, choose Boa. It creates a JavaScript context and parses the bundle for each HTML render. Add these settings to your existing `[dependencies.rustjx]` entry in `Cargo.toml` and rebuild:
+
+```toml
+default-features = false
+features = ["boa"]
+```
+
+This configuration builds without V8 and requires no changes to page handlers. Cargo combines features across dependencies, so if another dependency enables `rustjx/v8`, V8 takes precedence. The standalone `rustjx::render` function uses the same build-time selection and creates a fresh engine context for each call.
+
+## Documentation
+
+Learn how to add routes, load data, configure the server, and deploy your app in the [RustJX documentation](https://rustjx.com/docs).
 
 ## Contributing
 
-See the [contribution guide](CONTRIBUTING.md) for engine setup, tests and pull requests. Report security issues through the [security policy](SECURITY.md).
+See the [contribution guide](CONTRIBUTING.md) to set up the engine and run its tests. To report a vulnerability, follow the [security policy](SECURITY.md).
 
-## License
-
-[MIT](LICENSE)
+RustJX is available under the [MIT license](LICENSE).

@@ -50,15 +50,15 @@ async fn doc_topic(page: Page, Path((category, slug)): Path<(String, String)>) -
         return page.not_found().await;
     };
     seo::entry(&format!("/docs/{category}/{slug}"))
-        .render(page, serde_json::json!({ "topicId": topic.id }), false)
+        .render(page.session_independent(), serde_json::json!({ "topicId": topic.id }), false)
         .await
 }
 
 async fn home(page: Page) -> Response {
     seo::entry("/")
         .render(
-            page,
-            serde_json::json!({ "ssrLoad": SSR_SUMMARY.as_ref() }),
+            page.session_independent(),
+            serde_json::json!({ "ssrLoad": SSR_SUMMARY.as_ref(), "articles": blog::summaries().take(3).collect::<Vec<_>>() }),
             false,
         )
         .await
@@ -73,13 +73,7 @@ fn asset(
 
 fn main() -> std::io::Result<()> {
     let assets = rustjx::assets!();
-    // Initialize Boa's shared React symbols before request workers render concurrently.
-    rustjx::render(
-        assets.server,
-        &serde_json::json!({ "view": "/", "props": null }),
-    )
-    .map_err(std::io::Error::other)?;
-    let mut app = brand_assets::mount(App::new("en", assets))
+    let mut app = brand_assets::mount(App::new("en", assets).with_v8_workers(1)?)
         .page("/blog", blog::index)
         .page("/blog/{slug}", blog::article)
         .api("/api/posts/{slug}", get(blog::article_json))
@@ -133,7 +127,7 @@ fn main() -> std::io::Result<()> {
             ),
         )
         .page("/benchmarks/dynamic-ssr", |page: Page| async move {
-            seo::entry("/benchmarks/dynamic-ssr").render(page, (), false).await
+            seo::entry("/benchmarks/dynamic-ssr").render(page.session_independent(), (), false).await
         })
         .page("/", home)
         .page("/docs/{chapter}/{topic}", doc_topic);
@@ -160,7 +154,7 @@ fn main() -> std::io::Result<()> {
     for info in seo::PAGES.iter().filter(|item| {
         item.path != "/" && item.path != "/blog" && item.path.matches('/').count() == 1
     }) {
-        app = app.page(&info.path, move |page: Page| info.render(page, (), false));
+        app = app.page(&info.path, move |page: Page| info.render(page.session_independent(), (), false));
     }
     seo::mount(app).serve_at("127.0.0.1:3002")
 }

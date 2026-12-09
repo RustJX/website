@@ -56,7 +56,7 @@ export default function DynamicSsrBenchmark() {
     <section aria-labelledby="method-heading">
       <h2 id="method-heading">What we measured</h2>
       <p>Both apps rendered the same English and Turkish pages on demand. The RustJX build used
-        the <a href="https://github.com/RustJX/rustjx/pull/7">snapshot worker patch on top of 0.2.1</a>.
+        the <a href="https://github.com/RustJX/rustjx/pull/7" target="_blank" rel="noopener noreferrer">snapshot worker patch on top of 0.2.1</a>.
         It initializes the server bundle once and restores a fresh JavaScript context for each
         HTML request. The worker used a 48 MiB V8 young-generation limit.</p>
       <p>Each app ran in a fresh container on the same two CPU cores with a 2 GiB memory limit.

@@ -150,19 +150,23 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 580; letter-spacing
 .secondary:hover { border-color: var(--ink); }
 .brand img { filter: invert(1); }
 .footer {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 12px 24px; padding-block: 18px; color: var(--muted);
+  display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: start;
+  gap: 24px; padding-block: 32px; color: var(--muted);
+  background: linear-gradient(to right, transparent, var(--rule) 18%, var(--rule) 82%, transparent) top / 100% 1px no-repeat;
 }
-.footer-copyright { display: flex; flex-wrap: wrap; gap: 2px 12px; }
-.footer-credit { white-space: nowrap; }
-.footer-copyright, .footer-social-label { font-size: .8rem; }
-.footer-nav, .footer-social { display: flex; align-items: center; }
-.footer-nav { flex-wrap: wrap; gap: 2px clamp(12px, 1.6vw, 22px); }
-.footer-nav a { padding-block: 6px; font-size: .85rem; }
+.footer-brand, .footer-nav { display: grid; justify-items: start; }
+.footer-brand { gap: 12px; }
+.footer-brand small { font-size: .8rem; }
+.footer-badge { display: inline-block; max-width: 100%; }
+.footer-badge img { display: block; max-width: 100%; height: auto; }
+.footer-label { margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--ink); }
+.footer-nav a { padding-block: 4px; font-size: .85rem; }
 .footer-nav a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
-.footer-social-label { margin-inline-end: 6px; }
+.footer-social { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+.footer-social .footer-label { grid-column: 1 / -1; }
 .footer-social a { display: grid; place-items: center; width: 34px; height: 36px; border-radius: 6px; }
 .footer-social a:is(:hover, :focus-visible) { color: var(--ink); background: var(--wash); }
-@media (max-width: 620px) {
-  .footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+@media (max-width: 700px) {
+  .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand, .footer-social { grid-column: 1 / -1; }
 }

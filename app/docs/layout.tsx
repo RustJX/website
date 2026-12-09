@@ -1,5 +1,5 @@
 import { type ReactElement, useLayoutEffect, useRef } from "react";
-import { MobileSheet } from "@rustjx/site-shell";
+import { MobileSheet } from "../../media/site-shell";
 import chapters from "./catalog.json";
 import { pages } from "./topics";
 

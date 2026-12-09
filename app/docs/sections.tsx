@@ -23,7 +23,7 @@ export const sections: Record<string, DocSection[]> = {
       id: "set-up-the-project", title: "Set up the project",
       body: <>
         <p>Want your coding agent to set things up for you? <a data-rustjx-link href="/docs/getting-started/ai-prompt">Copy the starter prompt</a> and tell your agent what you’d like to build.</p>
-        <p>Install Rust and Bun, then create a RustJX application. The starter includes a Rust server and a React home page.</p>
+        <p>Install stable Rust, then create a RustJX application. The CLI installs the starter’s React packages, builds the bundles and compiles the server. You can run it immediately with <code>cargo run</code>.</p>
         <Code>{`cargo install cargo-rustjx --locked && cargo rustjx new my-app
 cd my-app
 mkdir -p app/blog`}</Code>
@@ -84,7 +84,7 @@ supported_locales = ["tr", "pt-BR"]`}</Code>
     {
       id: "render-the-initial-html", title: "Render the initial HTML",
       body: <>
-        <p>Axum receives the request. Your Rust handler loads the data and passes serializable props and metadata to <code>page.render(props, metadata).await</code>. RustJX runs the compiled React tree in an embedded Boa JavaScript engine. The first HTML response contains the article, its layouts, the document head and the initial props.</p>
+        <p>Axum receives the request. Your Rust handler loads the data and passes serializable props and metadata to <code>page.render(props, metadata).await</code>. RustJX runs the compiled React tree in an embedded V8 JavaScript engine by default. The first HTML response contains the article, its layouts, the document head and the initial props.</p>
       </>,
     },
     {
@@ -326,14 +326,15 @@ cache.revalidate_path("/blog")?;`}</Code>
     {
       id: "build-the-executable", title: "Build the executable",
       body: <>
-        <p>Run <code>cargo rustjx dev</code> after your last TSX change to generate the latest bundles. Stop the development server, then compile the executable for your server’s platform.</p>
-        <Code>{`cargo build --locked --release`}</Code>
+        <p>Build the React bundles and compile the executable for your server’s platform.</p>
+        <Code>{`cargo rustjx build
+cargo build --locked --release`}</Code>
       </>,
     },
     {
       id: "run-the-binary", title: "Run the binary",
       body: <>
-        <p>Bun and esbuild are build tools. The executable embeds the server and browser bundles and the stylesheet. Copy <code>target/release/my-app</code> to your server and run it directly. The embedded Boa engine handles SSR without a Node.js service.</p>
+        <p>The CLI manages esbuild at build time. The executable embeds the server and browser bundles and the stylesheet. Copy <code>target/release/my-app</code> to your server and run it directly. The embedded JavaScript engine handles SSR.</p>
         <Code>{`RUSTJX_ADDR=0.0.0.0:3001 RUSTJX_PUBLIC_URL=https://blog.example.com ./my-app`}</Code>
       </>,
     },

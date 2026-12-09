@@ -4,13 +4,13 @@ You change a button from “Retry” to “Retry deployment,” build a release,
 
 The frontend build produces a server bundle, a browser bundle and the stylesheet. Cargo embeds that snapshot when it compiles the application. After editing TSX, refresh the frontend build before compiling the release. Otherwise Cargo can produce a fresh executable containing yesterday’s button.
 
-With a CLI-generated application, run `cargo rustjx dev` to refresh the bundles and check the page locally. Stop the development server, then compile the release for the target operating system and architecture.
+With a CLI-generated application, run `cargo rustjx build` to refresh the bundles, then compile the release for the target operating system and architecture.
 
 ```sh
 cargo build --locked --release
 ```
 
-For an application whose Cargo binary is named `my-app`, the native release build writes `target/release/my-app`. That file carries the Rust handlers, the embedded renderer and the generated frontend assets. Bun and the JavaScript build tools stay on the build machine.
+For an application whose Cargo binary is named `my-app`, the native release build writes `target/release/my-app`. That file carries the Rust handlers, the embedded renderer and the generated frontend assets. The standalone esbuild binary stays on the build machine.
 
 ## Start a copy in an empty directory
 

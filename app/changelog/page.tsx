@@ -1,5 +1,36 @@
 const releases = [
   {
+    version: "0.2.2",
+    date: "2026-12-09",
+    displayDate: "December 9, 2026",
+    title: "V8 startup snapshots for dynamic SSR",
+    changes: [
+      <>Use <code>App::with_v8_snapshot_workers(1)</code> when your server bundle has deterministic
+        module initialization. The worker runs the bundle once at startup. Each HTML request restores
+        a fresh JavaScript context from that snapshot and receives its own props.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/7" target="_blank" rel="noopener noreferrer">PR #7</a></>,
+      <>Snapshot workers limit V8’s young generation to 48 MiB per isolate so it can reclaim
+        discarded request contexts sooner.</>,
+      <>Fixed an intermittent crash when snapshot and ordinary V8 workers started at the same time.</>,
+      <>The 0.2.2 CLI generates new projects with the 0.2.2 engine dependency.</>,
+    ],
+  },
+  {
+    version: "0.2.1",
+    date: "2026-12-08",
+    displayDate: "December 8, 2026",
+    title: "Native CLI builds and page request queues",
+    changes: [
+      <><code>cargo rustjx new</code> downloads standalone esbuild and the starter React packages,
+        verifies their checksums, and compiles the app. Start it with <code>cargo run</code>.
+        Use <code>cargo rustjx build</code> to rebuild frontend assets.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/6" target="_blank" rel="noopener noreferrer">PR #6</a></>,
+      <>When all page slots are busy, requests can now wait up to 15 seconds by default.
+        The default queue has no limit on the number of waiting requests. Set a limit and
+        timeout with <code>App::page_queue</code>.</>,
+    ],
+  },
+  {
     version: "0.2.0",
     date: "2026-12-08",
     displayDate: "December 8, 2026",

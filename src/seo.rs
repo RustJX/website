@@ -37,7 +37,7 @@ pub static PAGES: LazyLock<Vec<Entry>> = LazyLock::new(|| {
         .expect("valid search catalog")
 });
 
-fn absolute(path: &str) -> String {
+pub(crate) fn absolute(path: &str) -> String {
     format!("{}{path}", *ORIGIN)
 }
 
@@ -132,7 +132,8 @@ impl Entry {
             ),
             ..Default::default()
         };
-        page.meta_property("og:type", kind)
+        page.meta_name("color-scheme", "dark")
+            .meta_property("og:type", kind)
             .meta_property("og:site_name", "RustJX")
             .meta_property("og:image:width", "1200")
             .meta_property("og:image:height", "630")

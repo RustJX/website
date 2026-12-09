@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 
 const prompt = `Help me build my first web page with RustJX. Ask me what I’d like the page to show, then build it for me. Use plain language and reply in the language I use.
 
-Check whether stable Rust, Cargo and Bun are available. Install any missing tools using the official instructions for my system. If a step needs my help, tell me exactly what to do.
+Check whether stable Rust and Cargo are available. Install any missing tools using the official instructions for my system. If a step needs my help, tell me exactly what to do.
 
 Install the RustJX CLI with \`cargo install cargo-rustjx --locked\` if needed. Create the starter with \`cargo rustjx new my-app\`, choosing a fresh folder name if my-app already exists. From the new project folder, edit app/page.tsx to match my idea and run \`cargo rustjx dev\`. Use https://rustjx.com/docs/getting-started/first-page for reference.
 

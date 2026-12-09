@@ -1,24 +1,24 @@
 {
   "name": "rustjx-website",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "bun vendor/rustjx/react/build.ts",
-    "check": "bun --bun tsc --noEmit",
-    "test": "bun test tests"
+    "build": "cargo rustjx build",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/blog.test.ts"
   },
   "dependencies": {
     "@paper-design/shaders-react": "^0.0.84",
-    "@rustjx/site-shell": "file:./media/site-shell",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@mdx-js/mdx": "^3",
-    "@napi-rs/canvas": "^1.2.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "esbuild": "0.27.7",
     "happy-dom": "^20",
     "typescript": "^5.9.3"
+  },
+  "rustjx": {
+    "installFromLockfile": true
   }
 }

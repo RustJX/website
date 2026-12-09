@@ -1,6 +1,14 @@
 import articles from "../../content/blog/catalog.json";
 import type { Post } from "./post";
 
+export function PostMeta({ post }: { post: Post }) {
+  return <div className="post-meta">
+    <time dateTime={post.publishedOn}>{post.displayDate}</time>
+    <span aria-hidden="true">·</span>
+    <span>{post.readMinutes} min read</span>
+  </div>;
+}
+
 export function PostTags({ tags }: { tags: string[] }) {
   return <div className="post-tags" aria-label="Hashtags">
     {tags.map(tag => <a key={tag} data-rustjx-link href={`/blog?tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}
@@ -24,6 +32,7 @@ export function PostCard({ post, featured = false, heading: Heading = "h2" }: {
       <div className="post-caption">
         {featured && <span className="post-kicker">Latest article</span>}
         <Heading>{post.title}</Heading>
+        <PostMeta post={post} />
         <p>{post.summary}</p>
         {featured && <span className="post-read">Read article <span aria-hidden="true">↗</span></span>}
       </div>

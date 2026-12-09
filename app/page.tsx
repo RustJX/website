@@ -4,7 +4,7 @@ import { Benchmarks } from "./benchmarks";
 import { CardWave, useCardWaveEnabled } from "./card-wave";
 import { FrameworkFeatures } from "./framework-features";
 import { PostCard } from "./blog/post-card";
-import articles from "../content/blog/catalog.json";
+import type { Post } from "./blog/post";
 import { BuildMark } from "./build-mark";
 
 const features = [
@@ -122,7 +122,7 @@ function Example() {
     </div>
   </section>;
 }
-export default function Home({ ssrLoad }: { ssrLoad?: SsrLoadSummary | null }) {
+export default function Home({ ssrLoad, articles }: { articles: Post[]; ssrLoad?: SsrLoadSummary | null }) {
   const showWave = useCardWaveEnabled();
   return <>
     <section className="landing-hero" aria-labelledby="landing-title">
@@ -166,7 +166,7 @@ export default function Home({ ssrLoad }: { ssrLoad?: SsrLoadSummary | null }) {
     {ssrLoad && <SsrLoad {...ssrLoad} />}
     <section className="latest-posts container" aria-labelledby="latest-title" id="latest-posts">
       <header><h2 id="latest-title">Latest articles</h2><a className="textlink" data-rustjx-link href="/blog">All posts <span aria-hidden="true">→</span></a></header>
-      <ul className="post-grid">{articles.slice(0, 3).map(post =>
+      <ul className="post-grid">{articles.map(post =>
         <PostCard key={post.slug} post={post} heading="h3" />
       )}</ul>
     </section>

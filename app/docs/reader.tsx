@@ -11,7 +11,7 @@ const introduction = [
     <p>React hydrates the same component tree, so the first response already contains the page content and the browser can take over interactions.</p>
   </> },
   { id: "requirements", title: "What you’ll need", body: <>
-    <p>Install Rust and Bun. Use matching React 19 and React DOM 19 versions in your application. Bun builds the React bundles and Cargo embeds them in the executable.</p>
+    <p>Install stable Rust. The RustJX CLI prepares matching React packages and a standalone esbuild binary, then compiles your application. Run the new starter with cargo run.</p>
   </> },
   { id: "first-route", title: "Build your first route", body: <>
     <p>The <a data-rustjx-link href="/docs/getting-started/first-page">first page guide</a> takes you from an empty project to a rendered blog page. RustJX discovers the route from the TSX file. Add a Rust loader when the page needs server data, as shown in <a data-rustjx-link href="/docs/routing/routes">Pages and routes</a>.</p>

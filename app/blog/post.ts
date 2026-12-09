@@ -5,4 +5,7 @@ export type Post = {
   category: string;
   cover: string[];
   tags: string[];
+  publishedOn: string;
+  displayDate: string;
+  readMinutes: number;
 };

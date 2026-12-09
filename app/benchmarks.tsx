@@ -5,7 +5,6 @@ import report from "./benchmark-results.json";
 const methodCommand = { command: "show-modal", commandfor: "benchmark-method" };
 
 const metrics = [
-  ["cleanSeconds", "Clean production build", "s"],
   ["rebuildSeconds", "Rebuild after one TSX edit", "s"],
   ["rebuildBytes", "Peak memory during rebuild", "MiB"],
   ["runtimeBytes", "Peak server memory", "MiB"],

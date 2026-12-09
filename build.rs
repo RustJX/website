@@ -1,40 +1,34 @@
-use std::{env, fs, io, path::PathBuf, process::Command};
+#[path = "build/posts.rs"]
+mod posts;
+#[path = "build/social.rs"]
+mod social;
 
-fn main() -> io::Result<()> {
+use std::{env, fs, io, path::PathBuf};
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+
+fn main() -> Result<()> {
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     for input in [
+        "build",
         "content/blog",
         "content/pages.json",
         "app/docs/catalog.json",
-        "scripts/search-assets.mjs",
         "fonts/geist-latin-wght-normal.woff2",
         "media/rustjx-logo.svg",
-        "scripts/compile-posts.mjs",
-        "package.json",
-        "bun.lock",
+        "package-lock.json",
     ] {
         println!("cargo:rerun-if-changed={input}");
     }
-    let output = out.join("posts.json");
-    let status = Command::new("bun")
-        .arg("scripts/compile-posts.mjs")
-        .arg(output)
-        .status()
-        .expect("Bun is required to compile the blog's MDX articles");
-    assert!(status.success(), "MDX compilation failed");
-
-    let built = Command::new("bun")
-        .arg("scripts/search-assets.mjs")
-        .arg(&out)
-        .status()?;
-    assert!(built.success(), "Social preview generation failed");
+    let articles = posts::compile(&out)?;
+    social::generate(&articles, &out)?;
 
     let report = "app/ssr-load-results.json";
     println!("cargo:rerun-if-changed={report}");
     let bytes = match fs::read(report) {
         Ok(bytes) => bytes,
         Err(err) if err.kind() == io::ErrorKind::NotFound => Vec::new(),
-        Err(err) => return Err(err),
+        Err(err) => return Err(err.into()),
     };
-    fs::write(out.join("ssr-load-results.json"), bytes)
+    fs::write(out.join("ssr-load-results.json"), bytes)?;
+    Ok(())
 }

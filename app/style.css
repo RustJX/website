@@ -506,6 +506,10 @@ html:has(.doc-shell), .doc-tree { scrollbar-gutter: stable; }
 .doc-next strong { display: block; color: var(--ink); font: 600 1.1rem/1.5 var(--sans); }
 .doc-mobile-outline { display: none; }
 .doc-tree { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; overflow-anchor: none; scrollbar-width: thin; padding: 4px; }
+@media (hover: hover) {
+  .doc-library > .doc-tree { scrollbar-color: transparent transparent; }
+  .doc-library:hover > .doc-tree { scrollbar-color: var(--muted) transparent; }
+}
 .doc-library { min-width: 0; }
 body:has(.doc-shell) {
   --sidebar-width: clamp(190px, 19vw, 245px);
@@ -621,6 +625,10 @@ body:has(.doc-shell) {
 .post-card .post-caption :is(h2,h3) { font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.18; }
 .post-card a:is(:hover, :focus-visible) .post-caption :is(h2,h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .post-caption p, .lead { color: var(--muted); line-height: 1.65; }
+.post-meta, .post-share { display: flex; align-items: baseline; flex-wrap: wrap; font: .82rem/1.5 var(--sans); color: var(--muted); }
+.post-meta { gap: .5rem; margin-top: .65rem; }
+.post-share { gap: 1rem; margin-block: 2rem; }
+.post-share a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .post-caption p { margin-top: 12px; }
 .post-cover {
   --cover-bg: var(--coral); --cover-ink: #321b21; --cover-muted: #663b40;
