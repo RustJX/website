@@ -79,6 +79,21 @@ export default function Changelog() {
     <h1>Changelog</h1>
     <p className="changelog-intro">Framework releases and updates to the RustJX website.</p>
     <ol className="release-timeline">
+      <li>
+        <section className="change-day" aria-labelledby="unreleased">
+          <header><h2 id="unreleased">Unreleased</h2></header>
+          <div className="release-notes">
+            <h3>Build-time HTML and V8 snapshots</h3>
+            <ul>
+              <li><code>cargo rustjx build</code> now embeds HTML for eligible pages by default.
+                The server can serve those pages without starting V8.</li>
+              <li>Dynamic SSR now uses a V8 startup snapshot by default. Each render gets a fresh
+                JavaScript context initialized from the snapshot.{" "}
+                <a href="https://github.com/RustJX/rustjx/pull/8" target="_blank" rel="noopener noreferrer">PR #8</a></li>
+            </ul>
+          </div>
+        </section>
+      </li>
       {releases.map(release => <li key={release.version}>
         <section className="change-day" aria-labelledby={`v${release.version}`}>
           <header>
