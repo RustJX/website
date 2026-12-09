@@ -15,6 +15,7 @@ export default function RendererBenchmarks() {
         and Next.js. With 100 requests arriving together, the single-worker V8 prototype returned
         95% of responses within 233 ms in the median run. Its highest observed working set was
         37.6 MiB, up from 29.2 MiB with Boa.</p>
+      <p><a className="textlink" data-rustjx-link href="/benchmarks/dynamic-ssr">Read the ten-minute RustJX and Next.js benchmark at 64 connections →</a></p>
     </header>
     <section aria-labelledby="results-heading">
       <h2 id="results-heading">Latency, CPU and memory</h2>

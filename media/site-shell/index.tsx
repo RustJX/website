@@ -1,6 +1,6 @@
 import { MobileSheet } from "./mobile-sheet";
 export { MobileSheet };
-import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 
 function Brand({ href }: { href: string }) {
   return <a className="brand" href={href} aria-label="RustJX home">
@@ -17,6 +17,57 @@ function GitHubLink({ starBadge = false, size = 22 }: { starBadge?: boolean; siz
     </svg>
     {starBadge && <span>Star<span className="star-caption"> us on GitHub</span></span>}
   </a>;
+}
+
+function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  const openedByHover = useRef(false);
+  useEffect(() => {
+    const panel = menu.current!;
+    const outside = (event: PointerEvent) => {
+      if (!panel.contains(event.target as Node)) panel.open = false;
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !panel.open) return;
+      event.preventDefault();
+      if (panel.contains(document.activeElement)) panel.querySelector("summary")?.focus();
+      panel.open = false;
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  return <details className="benchmark-menu" ref={menu}
+    onPointerEnter={event => {
+      if (event.pointerType === "mouse" && window.matchMedia("(min-width: 761px) and (hover: hover)").matches) {
+        openedByHover.current = !event.currentTarget.open;
+        event.currentTarget.open = true;
+      }
+    }}
+    onPointerLeave={event => {
+      if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+        event.currentTarget.open = false;
+      }
+    }}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+    }}>
+    <summary className="menu-link" onClick={event => {
+      if (event.detail > 0 && openedByHover.current && menu.current?.open) event.preventDefault();
+      openedByHover.current = false;
+    }}>Benchmarks</summary>
+    <div className="benchmark-menu-links" onClick={event => {
+      if ((event.target as Element).closest("a")) menu.current!.open = false;
+    }}>
+      <a href={siteRoot + "/#benchmarks"}>Build and memory benchmarks</a>
+      <a href={siteRoot + "/benchmarks/dynamic-ssr"} data-rustjx-link={siteRoot ? undefined : true}>10-minute SSR benchmark</a>
+      <a href={siteRoot + "/benchmarks"} data-rustjx-link={siteRoot ? undefined : true}>Boa and V8 comparison</a>
+    </div>
+  </details>;
 }
 
 export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; siteRoot?: string }) {
@@ -49,7 +100,7 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
     <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Docs</a>
     <a className="menu-link" data-rustjx-link aria-current={siteRoot ? "location" : undefined} href="/blog">Blog</a>
     <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
-    <a className="menu-link" href={siteRoot + "/#benchmarks"}>Benchmarks</a>
+    <BenchmarkMenu siteRoot={siteRoot} />
   </>;
 
   return <>
