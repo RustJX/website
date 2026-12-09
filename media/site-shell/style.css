@@ -66,6 +66,22 @@ body:has(.landing-hero) .top { position: fixed; }
 @media (max-width: 360px) {
   .bar { column-gap: 3px; padding-inline: 6px; }
 }
+.benchmark-menu { position: relative; }
+.benchmark-menu > summary {
+  display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; list-style: none;
+}
+.benchmark-menu > summary::-webkit-details-marker { display: none; }
+.benchmark-menu > summary::before {
+  content: ""; order: 1; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.benchmark-menu[open] > summary::before { transform: translateY(2px) rotate(225deg); }
+.benchmark-menu-links {
+  position: absolute; inset: 100% auto auto 0; width: max-content; padding: 6px; border: 1px solid var(--rule);
+  border-radius: 10px; background: var(--paper); box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+}
+.benchmark-menu-links a { display: block; padding: 9px 12px; border-radius: 5px; }
+.benchmark-menu-links a:is(:hover, :focus-visible) { background: var(--wash); color: var(--ink); }
 .menu-link { position: relative; padding-inline: 4px; }
 .menu-link::after {
   content: ""; position: absolute; inset-inline: 4px; top: calc(50% + .65em);
@@ -81,7 +97,7 @@ body:has(.landing-hero) .top { position: fixed; }
 .mobile-sheet-trigger, .mobile-sheet { display: none; }
 @media (max-width: 760px) {
   .top .bar { flex: 1; flex-wrap: nowrap; padding-inline: 14px; }
-  .top .bar > .menu-link, .top > .github-star { display: none; }
+  .top .bar > .menu-link, .top .bar > .benchmark-menu, .top > .github-star { display: none; }
   .top .mobile-sheet-trigger { position: absolute; right: 3px; }
   .mobile-sheet-trigger, .mobile-sheet-heading button {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -106,6 +122,10 @@ body:has(.landing-hero) .top { position: fixed; }
   .mobile-sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .mobile-sheet-heading strong { font-size: 1.125rem; letter-spacing: -.025em; }
   .mobile-site-links { display: grid; }
+  .mobile-site-links .benchmark-menu > summary { min-height: 48px; font-size: 1.125rem; }
+  .mobile-site-links .benchmark-menu-links { position: static; width: auto; padding: 0 0 0 12px; border: 0; border-inline-start: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .mobile-site-links .benchmark-menu-links a { font-size: 1rem; }
+
   .mobile-site-links a { display: flex; align-items: center; min-height: 48px; font-size: 1.125rem; }
   .mobile-site-links + .github-star { align-self: flex-start; margin-top: 20px; min-height: 44px; }
 }
