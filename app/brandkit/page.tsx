@@ -1,3 +1,5 @@
+import { PoweredBy } from "./powered-by";
+
 const mark = "/assets/rustjx-logo.svg";
 const guide = "/assets/brandkit.jpeg";
 
@@ -25,6 +27,7 @@ export default function BrandKit() {
         </div>
       </div>
     </section>
+    <PoweredBy />
     <div className="kit-specs">
       <section><h2>Palette</h2>
         <dl className="swatches">

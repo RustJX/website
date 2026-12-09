@@ -404,6 +404,18 @@ pre { overflow-x: auto; font-size: .83rem; line-height: 1.7; tab-size: 4; }
 .logo-pair figcaption { margin-top: 10px; font-size: .9rem; font-weight: 550; }
 .logo-details p { margin: 0; }
 .downloads { gap: 8px; }
+.kit-badge { margin-top: 46px; }
+.kit-badge > p { margin-top: 10px; color: var(--muted); }
+.badge-builder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 38px); margin-top: 24px; }
+/* Contain the fixed-position snippet inside the sample viewport. */
+.badge-preview { contain: paint; min-height: 160px; padding: 16px; border: 1px solid var(--rule); border-radius: 12px; background: repeating-linear-gradient(135deg, transparent 0 9px, var(--rule) 9px 10px); }
+.badge-controls { display: grid; align-content: start; gap: 12px; }
+.badge-controls label, .badge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.badge-controls select, .badge-controls textarea { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); padding: 8px; }
+.badge-controls select { font: inherit; }
+.badge-controls textarea { width: 100%; resize: vertical; font: .8rem/1.5 var(--mono); }
+.badge-actions button { background: transparent; color: var(--ink); cursor: pointer; }
+.badge-actions span { color: var(--muted); font-size: .85rem; }
 .kit-specs { margin-top: 46px; }
 .kit-specs dl { margin: 20px 0 0; }
 .kit-specs dl > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
@@ -423,7 +435,7 @@ pre { overflow-x: auto; font-size: .83rem; line-height: 1.7; tab-size: 4; }
 }
 @media (max-width: 620px) {
   h1 { font-size: clamp(3.35rem, 12vw, 4.6rem); }
-  .logo-pair, .kit-specs { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .logo-pair, .kit-specs, .badge-builder { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .kit-heading { margin-bottom: 32px; }
 }
 body:has(.doc-shell) .footer { width: min(1540px, calc(100% - clamp(40px, 6vw, 100px))); }
