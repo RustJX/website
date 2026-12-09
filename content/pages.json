@@ -3,6 +3,7 @@
   { "path": "/docs", "title": "Documentation", "description": "Create a RustJX application with Rust routes and React pages. Learn how to add layouts, navigation and caching, then deploy a single binary." },
   { "path": "/blog", "title": "Blog", "description": "Articles on RustJX architecture, server rendering, memory use, deployment and routing." },
   { "path": "/benchmarks", "title": "What does V8 change for RustJX?", "description": "Compare p95 latency, CPU time and memory for RustJX with Boa, an experimental V8 renderer and Next.js on the same dynamic React page." },
+  { "path": "/benchmarks/dynamic-ssr", "title": "Ten minutes of dynamic SSR at 64 connections", "description": "Compare full-response p95 and container memory for one RustJX V8 worker and Next.js rendering six Inkspect routes for ten minutes." },
   { "path": "/changelog", "title": "Changelog", "description": "RustJX framework releases by version and publication date, plus updates to the website." },
   { "path": "/brandkit", "title": "Brand Kit", "description": "Download RustJX logos and brand guidelines." },
   { "path": "/privacy", "title": "Privacy Policy", "description": "How the RustJX website handles requests and visitor information." },

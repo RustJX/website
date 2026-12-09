@@ -58,6 +58,7 @@ export function Benchmarks() {
         <a className="textlink" href="/assets/benchmark-results.json">View all runs and ranges (JSON)</a>
       </div>
     </details>
+    <p><a className="textlink" data-rustjx-link href="/benchmarks/dynamic-ssr">Six dynamic pages at 64 connections: RustJX and Next.js over ten minutes →</a></p>
     <p><a className="button primary" data-rustjx-link href="/benchmarks">
       Compare Boa, V8 and Next.js <span aria-hidden="true">→</span>
     </a></p>

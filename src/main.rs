@@ -92,6 +92,14 @@ fn main() -> std::io::Result<()> {
             ),
         )
         .api(
+            "/assets/dynamic-ssr.json",
+            asset("application/json", include_bytes!("../content/dynamic-ssr.json")),
+        )
+        .api(
+            "/assets/dynamic-ssr.png",
+            asset("image/png", include_bytes!("../media/dynamic-ssr.png")),
+        )
+        .api(
             "/assets/ssr-renderers.json",
             asset(
                 "application/json",
@@ -124,6 +132,9 @@ fn main() -> std::io::Result<()> {
                 include_bytes!("../vendor/rustjx/LICENSE"),
             ),
         )
+        .page("/benchmarks/dynamic-ssr", |page: Page| async move {
+            seo::entry("/benchmarks/dynamic-ssr").render(page, (), false).await
+        })
         .page("/", home)
         .page("/docs/{chapter}/{topic}", doc_topic);
 
