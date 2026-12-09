@@ -1,4 +1,8 @@
+import { useRef } from "react";
 import report from "./benchmark-results.json";
+
+// Native invoker attributes also open the dialog before React hydrates.
+const methodCommand = { command: "show-modal", commandfor: "benchmark-method" };
 
 const metrics = [
   ["cleanSeconds", "Clean production build", "s"],
@@ -22,6 +26,7 @@ function difference(value: number, baseline: number, unit: "s" | "MiB") {
 }
 
 export function Benchmarks() {
+  const method = useRef<HTMLDialogElement>(null);
   const { environment, summary } = report;
   return <section className="benchmarks container" id="benchmarks" aria-labelledby="benchmark-title">
     <h2 id="benchmark-title">Performance benchmarks</h2>
@@ -41,8 +46,20 @@ export function Benchmarks() {
         })}</tbody>
       </table>
     </div>
-    <details className="benchmark-method"><summary>How we measured</summary>
+    <button className="method-trigger" type="button" aria-haspopup="dialog"
+      aria-controls="benchmark-method" {...methodCommand}
+      onClick={() => {
+        if (!("commandForElement" in HTMLButtonElement.prototype)) method.current?.showModal();
+      }}>How we measured</button>
+    <dialog id="benchmark-method" ref={method} className="method-dialog"
+      aria-labelledby="benchmark-method-title" onClick={event => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
       <div className="method-body">
+        <header>
+          <h3 id="benchmark-method-title">How we measured</h3>
+          <form method="dialog"><button className="method-close" aria-label="Close dialog">Close</button></form>
+        </header>
         <ul className="method-specs" aria-label="Test conditions">
           <li>{report.rounds.length} runs each</li>
           <li>{environment.arch === "aarch64" ? "ARM64" : environment.arch} Linux</li>
@@ -57,10 +74,12 @@ export function Benchmarks() {
           A separate client checked every HTML response.</p>
         <a className="textlink" href="/assets/benchmark-results.json">View all runs and ranges (JSON)</a>
       </div>
-    </details>
-    <p><a className="textlink" data-rustjx-link href="/benchmarks/dynamic-ssr">Six dynamic pages at 64 connections: RustJX and Next.js over ten minutes →</a></p>
-    <p><a className="button primary" data-rustjx-link href="/benchmarks">
-      Compare Boa, V8 and Next.js <span aria-hidden="true">→</span>
-    </a></p>
+    </dialog>
+    <div className="benchmark-actions">
+      <a className="button primary" data-rustjx-link href="/benchmarks/dynamic-ssr">
+        Read the 10-minute SSR benchmark <span aria-hidden="true">→</span>
+      </a>
+      <a className="textlink" data-rustjx-link href="/benchmarks">Compare Boa and V8</a>
+    </div>
   </section>;
 }
