@@ -1,6 +1,6 @@
 import { MobileSheet } from "./mobile-sheet";
 export { MobileSheet };
-import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 function Brand({ href }: { href: string }) {
   return <a className="brand" data-rustjx-link={href === "/" ? true : undefined} href={href} aria-label="RustJX home">
@@ -17,6 +17,39 @@ function GitHubLink({ starBadge = false, size = 22 }: { starBadge?: boolean; siz
     </svg>
     {starBadge && <span>Star<span className="star-caption"> us on GitHub</span></span>}
   </a>;
+}
+
+const LATEST_BENCHMARKS = [
+  { href: "/benchmarks/nextjs-16-5-go", date: "2026-12-09", label: "Dec 9, 2026", title: "RustJX, Go and TypeScript JSON handlers" },
+  { href: "/benchmarks/rustjx-0-2-3", date: "2026-12-09", label: "Dec 9, 2026", title: "RustJX 0.2.3 and Next.js under load" },
+  { href: "/benchmarks/dynamic-ssr", date: "2026-12-09", label: "Dec 9, 2026", title: "10-minute SSR benchmark" },
+];
+
+// Inside the mobile header menu, the submenu grows and shrinks instead of appearing at once.
+function animateMobileToggle(details: HTMLDetailsElement) {
+  const panel = details.querySelector<HTMLElement>(".benchmark-menu-links");
+  if (!panel || !details.closest(".bar-links-inner")) return false;
+  if (!window.matchMedia("(max-width: 760px) and (prefers-reduced-motion: no-preference)").matches) return false;
+  panel.getAnimations().forEach(animation => animation.cancel());
+  const opening = !details.open || details.dataset.closing === "true";
+  delete details.dataset.closing;
+  details.open = true;
+  const style = window.getComputedStyle(panel);
+  const full = { height: panel.offsetHeight + "px", paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, marginBottom: style.marginBottom, opacity: 1 };
+  const empty = { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginBottom: "0px", opacity: 0 };
+  panel.style.overflow = "hidden";
+  if (!opening) details.dataset.closing = "true";
+  const animation = panel.animate(opening ? [empty, full] : [full, empty],
+    { duration: opening ? 280 : 220, easing: "cubic-bezier(.2, .8, .2, 1)", fill: opening ? "none" : "forwards" });
+  animation.onfinish = () => {
+    panel.style.overflow = "";
+    if (!opening) {
+      delete details.dataset.closing;
+      details.open = false;
+      animation.cancel();
+    }
+  };
+  return true;
 }
 
 function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
@@ -57,23 +90,67 @@ function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
     }}>
     <summary className="menu-link" onClick={event => {
+      if (animateMobileToggle(menu.current!)) {
+        event.preventDefault();
+        return;
+      }
       if (event.detail > 0 && openedByHover.current && menu.current?.open) event.preventDefault();
       openedByHover.current = false;
     }}>Benchmarks</summary>
     <div className="benchmark-menu-links" onClick={event => {
       if ((event.target as Element).closest("a")) menu.current!.open = false;
     }}>
-      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/nextjs-16-5-go"}>RustJX, Go and TypeScript JSON handlers</a>
-      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/rustjx-0-2-3"}>RustJX 0.2.3 and Next.js under load</a>
-      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>Build and memory benchmarks</a>
-      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/dynamic-ssr"}>10-minute SSR benchmark</a>
-      <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks"}>Boa and V8 comparison</a>
+      <div className="benchmark-menu-head">
+        <span className="benchmark-menu-label">Latest benchmarks</span>
+        <a className="benchmark-menu-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>
+          View all <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div className="benchmark-menu-cards">
+        {LATEST_BENCHMARKS.map(item =>
+          <a key={item.href} className="benchmark-card" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + item.href}>
+            <time dateTime={item.date}>{item.label}</time>
+            <span>{item.title}</span>
+          </a>)}
+        <a className="benchmark-card benchmark-card-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>
+          <span>View all</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
     </div>
   </details>;
 }
 
 export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; siteRoot?: string }) {
   const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const navId = useId();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const bar = header.current!;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const close = () => setMenuOpen(false);
+    const outside = (event: PointerEvent) => { if (!bar.contains(event.target as Node)) close(); };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      close();
+      toggle.current?.focus();
+    };
+    const resize = () => { if (!mobile.matches) close(); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    mobile.addEventListener("change", resize);
+    window.addEventListener("popstate", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+      mobile.removeEventListener("change", resize);
+      window.removeEventListener("popstate", close);
+    };
+  }, [menuOpen]);
   useLayoutEffect(() => {
     const bar = header.current!;
     function syncHeader() {
@@ -107,16 +184,25 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
 
   return <>
     <a className="skip" href="#content">Skip to content</a>
-    <header ref={header} className="top">
-      <nav className="bar" aria-label="Main navigation">
+    <header ref={header} className="top" data-menu-open={menuOpen || undefined}>
+      <nav className="bar" id={navId} aria-label="Main navigation" onClick={event => {
+        if (menuOpen && (event.target as Element).closest("a[href]")) setMenuOpen(false);
+      }}>
         <Brand href={siteRoot + "/"} />
-        {links}
+        <div className="bar-links"><div className="bar-links-inner">
+          {links}
+          <div className="bar-mobile-extra"><GitHubLink starBadge size={16} /></div>
+        </div></div>
       </nav>
       <GitHubLink starBadge size={16} />
-      <MobileSheet title="Main menu">
-        <nav className="mobile-site-links" aria-label="Main navigation">{links}</nav>
-        <GitHubLink starBadge size={16} />
-      </MobileSheet>
+      <button ref={toggle} type="button" className="mobile-sheet-trigger site-menu-toggle"
+        aria-label={menuOpen ? "Close main menu" : "Open main menu"} aria-controls={navId} aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(open => !open)}>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" />
+        </svg>
+      </button>
     </header>
     <main id="content">{children}</main>
     <footer><div className="container footer">
