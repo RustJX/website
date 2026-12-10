@@ -70,7 +70,7 @@ export function DynamicSsrChart() {
     <ul className="ssr-legend">
       {SERIES.map(({ key, label }) => <li key={key} data-series={key}>{label}</li>)}
     </ul>
-    <div role="img" aria-label={`Over ten minutes, RustJX memory rises from ${rust.firstTwoMiB} to ${rust.lastTwoMiB} MiB and settles near 99 MiB, while Next.js stays above 200 MiB (median ${next.medianMiB} MiB). RustJX has a lower p95 in all ${report.comparison.minutesWithLowerRustP95} one-minute windows.`}>
+    <div role="img" aria-label={`Container working set sampled each second, and full-response p95 for each one-minute window. Over ten minutes, RustJX memory rises from ${rust.firstTwoMiB} to ${rust.lastTwoMiB} MiB and settles near 99 MiB, while Next.js stays above 200 MiB (median ${next.medianMiB} MiB). RustJX has a lower p95 in all ${report.comparison.minutesWithLowerRustP95} one-minute windows.`}>
       {panels.map(panel => <ChartPanel key={panel.title} panel={panel} />)}
     </div>
     <figcaption>Same six routes, {report.conditions.connections} concurrent connections, one ten-minute run per application.</figcaption>

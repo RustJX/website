@@ -608,7 +608,8 @@ body:has(.doc-shell) {
 .ssr-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
 .ssr-legend li { display: inline-flex; align-items: center; gap: 10px; }
 .ssr-legend li::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--rust); }
-.ssr-legend li[data-series="next"]::before { background: var(--next); }
+/* Next.js is dashed with square markers so the series differ without relying on colour. */
+.ssr-legend li[data-series="next"]::before { background: repeating-linear-gradient(90deg, var(--next) 0 6px, transparent 6px 10px); }
 .ssr-panel { margin-top: 28px; }
 .ssr-panel-title { margin: 0 0 14px; font-size: .95rem; font-weight: 550; }
 .ssr-panel-title span { color: var(--muted); font-weight: 400; }
@@ -623,6 +624,8 @@ body:has(.doc-shell) {
 .ssr-dot { fill: none; stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 [data-series="rust"] > .ssr-line, [data-series="rust"] > .ssr-dot { stroke: var(--rust); }
 [data-series="next"] > .ssr-line, [data-series="next"] > .ssr-dot { stroke: var(--next); }
+[data-series="next"] > .ssr-line { stroke-dasharray: 6 4; }
+[data-series="next"] > .ssr-dot { stroke-width: 6.5; stroke-linecap: square; }
 .ssr-xaxis { position: relative; height: 1.4rem; margin: 8px 0 0 40px; color: var(--muted); font: .72rem/1 var(--mono); }
 .ssr-xaxis span { position: absolute; top: 0; transform: translateX(-50%); }
 .ssr-xaxis .ssr-xunit { left: auto; right: 0; top: 1rem; transform: none; }

@@ -20,7 +20,7 @@ function GitHubLink({ starBadge = false, size = 22 }: { starBadge?: boolean; siz
   </a>;
 }
 
-const LATEST_BENCHMARKS = benchmarks.filter(item => item.href.startsWith("/benchmarks/")).slice(0, 3);
+const LATEST_BENCHMARKS = benchmarks.slice(0, 3);
 
 // Inside the mobile header menu, the submenu grows and shrinks instead of appearing at once.
 function animateMobileToggle(details: HTMLDetailsElement) {
