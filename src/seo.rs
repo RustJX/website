@@ -132,7 +132,8 @@ impl Entry {
             ),
             ..Default::default()
         };
-        page.meta_name("color-scheme", "dark")
+        page.favicon("/favicon.png", "image/png", 192)
+            .meta_name("color-scheme", "dark")
             .meta_property("og:type", kind)
             .meta_property("og:site_name", "RustJX")
             .meta_property("og:image:width", "1200")

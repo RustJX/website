@@ -13,6 +13,11 @@ pub fn mount(mut app: rustjx::App) -> rustjx::App {
             include_bytes!("../rustjx-logo.svg").as_slice(),
         ),
         (
+            "/favicon.png",
+            "image/png",
+            include_bytes!("../rustjx-favicon.png").as_slice(),
+        ),
+        (
             "/favicon.ico",
             "image/x-icon",
             include_bytes!("../rustjx-favicon.ico").as_slice(),

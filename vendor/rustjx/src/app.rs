@@ -559,6 +559,16 @@ impl Page {
         &self.locale
     }
 
+    /// Declare a square favicon in the document and client navigation head.
+    pub fn favicon(mut self, href: &str, media_type: &str, size: u32) -> Self {
+        self.extra_head.push_str(&format!(
+            r#"<link data-rustjx-head rel="icon" type="{}" sizes="{size}x{size}" href="{}">"#,
+            escape(media_type),
+            escape(href)
+        ));
+        self
+    }
+
     /// Add a named meta tag to this page's HTML and client navigation head.
     pub fn meta_name(mut self, name: &str, content: &str) -> Self {
         self.extra_head.push_str(&format!(
