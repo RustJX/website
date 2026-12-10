@@ -21,6 +21,7 @@ function GitHubLink({ starBadge = false, size = 22 }: { starBadge?: boolean; siz
 }
 
 const LATEST_BENCHMARKS = benchmarks.slice(0, 3);
+const desktopHover = "(min-width: 761px) and (hover: hover)";
 
 // Inside the mobile header menu, the submenu grows and shrinks instead of appearing at once.
 function animateMobileToggle(details: HTMLDetailsElement) {
@@ -73,18 +74,19 @@ function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
 
   return <details className="benchmark-menu" ref={menu}
     onPointerEnter={event => {
-      if (event.pointerType === "mouse" && window.matchMedia("(min-width: 761px) and (hover: hover)").matches) {
+      if (event.pointerType === "mouse" && window.matchMedia(desktopHover).matches) {
         openedByHover.current = !event.currentTarget.open;
         event.currentTarget.open = true;
       }
     }}
     onPointerLeave={event => {
-      if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) {
+      if (event.pointerType === "mouse" && window.matchMedia(desktopHover).matches && !event.currentTarget.contains(document.activeElement)) {
         event.currentTarget.open = false;
       }
     }}
     onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+      // A touch can blur the summary before the tapped link receives its click.
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
     }}>
     <summary className="menu-link" onClick={event => {
       if (animateMobileToggle(menu.current!)) {
@@ -94,9 +96,7 @@ function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
       if (event.detail > 0 && openedByHover.current && menu.current?.open) event.preventDefault();
       openedByHover.current = false;
     }}>Benchmarks</summary>
-    <div className="benchmark-menu-links" onClick={event => {
-      if ((event.target as Element).closest("a")) menu.current!.open = false;
-    }}>
+    <div className="benchmark-menu-links">
       <div className="benchmark-menu-head">
         <span className="benchmark-menu-label">Latest benchmarks</span>
         <a className="benchmark-menu-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/all"}>
@@ -183,7 +183,16 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
     <a className="skip" href="#content">Skip to content</a>
     <header ref={header} className="top" data-menu-open={menuOpen || undefined}>
       <nav className="bar" id={navId} aria-label="Main navigation" onClick={event => {
-        if (menuOpen && (event.target as Element).closest("a[href]")) setMenuOpen(false);
+        const link = (event.target as Element).closest("a[href]");
+        if (!link) return;
+        const submenu = link.closest<HTMLDetailsElement>(".benchmark-menu");
+        if (menuOpen || submenu) {
+          // Allow native and RustJX link activation before hiding the target.
+          window.requestAnimationFrame(() => {
+            if (submenu) submenu.open = false;
+            if (menuOpen) setMenuOpen(false);
+          });
+        }
       }}>
         <Brand href={siteRoot + "/"} />
         <div className="bar-links"><div className="bar-links-inner">

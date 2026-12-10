@@ -139,21 +139,52 @@ test("the header and footer link to framework releases by version and publicatio
   }
 });
 
-test("article search matches titles and summaries and can clear an empty result", async () => {
-  const start = urlFor("/blog");
-  const window = new Window({ url: start.href });
+async function hydrate(window: Window) {
+  const markup = await (await fetch(window.location.href)).text();
+  const source = new window.DOMParser().parseFromString(markup, "text/html");
+  for (const id of ["root", "props"]) {
+    window.document.body.append(window.document.importNode(source.getElementById(id)!, true));
+  }
+  const script = source.querySelector("script[src]")!.getAttribute("src")!;
+  runInNewContext(await (await fetch(urlFor(script))).text(), {
+    window, document: window.document, navigator: window.navigator, console, performance, URL, AbortController,
+    setTimeout: window.setTimeout.bind(window), clearTimeout: window.clearTimeout.bind(window),
+  });
+  await window.happyDOM.waitUntilComplete();
+}
+
+test("mobile benchmark cards navigate when a tap blurs the summary before click", async () => {
+  const window = new Window({ url: urlFor("/changelog").href, width: 390 });
   try {
-    const markup = await (await fetch(start)).text();
-    const source = new window.DOMParser().parseFromString(markup, "text/html");
-    for (const id of ["root", "props"]) {
-      window.document.body.append(window.document.importNode(source.getElementById(id)!, true));
+    await hydrate(window);
+    const doc = window.document;
+    const paths = [...doc.querySelectorAll(".benchmark-card")].map(card => card.getAttribute("href")!);
+    assert.ok(paths.length > 1 && paths.includes("/benchmarks/all"));
+    for (const path of paths) {
+      doc.querySelector<HTMLButtonElement>(".site-menu-toggle")!.click();
+      await window.happyDOM.waitUntilComplete();
+      const menu = doc.querySelector<HTMLDetailsElement>(".benchmark-menu")!;
+      const summary = menu.querySelector("summary")!;
+      summary.focus();
+      summary.click();
+      const label = menu.querySelector(`a.benchmark-card[href="${path}"] span`)!;
+      label.dispatchEvent(new window.PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" }));
+      summary.blur();
+      assert.ok(menu.open, "the tapped card stays visible until click");
+      label.click();
+      await window.happyDOM.waitUntilComplete();
+      assert.equal(window.location.pathname, path);
+      assert.equal(doc.querySelector(".site-menu-toggle")?.getAttribute("aria-expanded"), "false");
     }
-    const script = source.querySelector("script[src]")!.getAttribute("src")!;
-    runInNewContext(await (await fetch(urlFor(script))).text(), {
-      window, document: window.document, navigator: window.navigator, console, performance, URL,
-      setTimeout: window.setTimeout.bind(window), clearTimeout: window.clearTimeout.bind(window),
-    });
-    await window.happyDOM.waitUntilComplete();
+  } finally {
+    await window.happyDOM.close();
+  }
+});
+
+test("article search matches titles and summaries and can clear an empty result", async () => {
+  const window = new Window({ url: urlFor("/blog").href });
+  try {
+    await hydrate(window);
     const doc = window.document;
     const input = doc.querySelector<HTMLInputElement>('input[type="search"]')!;
     const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
