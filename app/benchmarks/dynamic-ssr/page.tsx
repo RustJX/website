@@ -1,3 +1,5 @@
+import { DynamicSsrChart } from "./chart";
+
 const routes = [
   ["/", "334.36", "549.36"],
   ["/pricing", "332.54", "549.31"],
@@ -37,11 +39,7 @@ export default function DynamicSsrBenchmark() {
         Its median working set rose from 94.17 MiB in the first two minutes to 98.96 MiB
         in the last two. From minute six onward, its one-minute medians stayed between
         98.5 and 99.1 MiB. Next.js went from about 214 MiB to 212 MiB across the same windows.</p>
-      <figure style={{ marginInline: 0 }}>
-        <img src="/assets/dynamic-ssr.png" width={1140} height={735} style={{ width: "100%", height: "auto" }}
-          alt="RustJX memory rises by about 5 MiB and settles near 99 MiB. Next.js stays above 200 MiB on a minute-median basis. RustJX has lower p95 in every minute." />
-        <figcaption>Container working set sampled each second, and full-response p95 for each minute.</figcaption>
-      </figure>
+      <DynamicSsrChart />
     </section>
     <section aria-labelledby="routes-heading">
       <h2 id="routes-heading">Full-response p95 by route</h2>
@@ -69,7 +67,7 @@ export default function DynamicSsrBenchmark() {
         and verified that render counters advanced before and after each run.</p>
       <p>We recorded the container working set from Docker Stats once per second. Each minute’s p95
         used the requests that started in that minute. The overall p95 used all successful requests.</p>
-      <a className="textlink" href="/assets/dynamic-ssr.json">Download per-second memory samples and latency results (JSON)</a>
+      <a className="textlink" href="/assets/dynamic-ssr.json" target="_blank" rel="noopener noreferrer">Download per-second memory samples and latency results (JSON)</a>
     </section>
   </article>;
 }

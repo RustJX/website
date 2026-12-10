@@ -71,7 +71,7 @@ export function Benchmarks() {
         <p><strong>Server memory.</strong> We measured peak memory from startup through warm-up and 60 requests at five per second.
           Each run used a fresh Linux cgroup that counted all processes and charged file cache.
           A separate client checked every HTML response.</p>
-        <a className="textlink" href="/assets/benchmark-results.json">View all runs and ranges (JSON)</a>
+        <a className="textlink" href="/assets/benchmark-results.json" target="_blank" rel="noopener noreferrer">View all runs and ranges (JSON)</a>
       </div>
     </dialog>
     <div className="benchmark-actions">

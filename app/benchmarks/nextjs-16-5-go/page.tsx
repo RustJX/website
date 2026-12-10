@@ -87,7 +87,7 @@ export default function JsonHandlerBenchmark() {
         Percentiles use nearest rank across successful requests pooled from three rounds. Throughput divides
         successes by total elapsed time, including time to finish outstanding requests.</p>
       <nav className="benchmark-actions" aria-label="Benchmark data and source">
-        {sources.map(([file, label]) => <a className="textlink" href={sourcePath + file} key={file}>{label}</a>)}
+        {sources.map(([file, label]) => <a className="textlink" href={sourcePath + file} key={file} target="_blank" rel="noopener noreferrer">{label}</a>)}
         <a className="textlink" href="https://nextjs.org/blog/next-16-5#go-route-handlers" target="_blank" rel="noopener noreferrer">Next.js 16.5 release notes</a>
       </nav>
     </section>
@@ -105,8 +105,8 @@ export default function JsonHandlerBenchmark() {
       </div>
       <div className="benchmark-actions">
         <a className="textlink" data-rustjx-link href="/benchmarks/rustjx-0-2-3">Read the earlier Docker benchmark</a>
-        <a className="textlink" href={sourcePath + "historical.json"}>Historical HTML data</a>
-        <a className="textlink" href="/assets/nextjs-16-5-go/results.json">Earlier Next.js 16.5.1 timing results</a>
+        <a className="textlink" href={sourcePath + "historical.json"} target="_blank" rel="noopener noreferrer">Historical HTML data</a>
+        <a className="textlink" href="/assets/nextjs-16-5-go/results.json" target="_blank" rel="noopener noreferrer">Earlier Next.js 16.5.1 timing results</a>
       </div>
     </section>
   </article>;

@@ -73,7 +73,7 @@ export default function RendererBenchmarks() {
         20 serial warm-up requests. Peak RAM is the highest Docker working set sampled every 10 ms
         during a burst, with inactive file cache subtracted. These short runs measure warmed servers
         on one route. Long-running memory use and cold starts need separate tests.</p>
-      <a className="textlink" href="/assets/ssr-renderers.json">View measurements for all five rounds (JSON) ↗</a>
+      <a className="textlink" href="/assets/ssr-renderers.json" target="_blank" rel="noopener noreferrer">View measurements for all five rounds (JSON) ↗</a>
     </section>
   </article>;
 }
