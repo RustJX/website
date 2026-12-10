@@ -80,7 +80,7 @@ export default function DockerBenchmark() {
         level, discarding the first two seconds of Docker working-set samples. Peak RAM is the
         highest observed sample. Across all timing and memory passes, the client recorded
         <strong> 2,864,388 requests and zero errors</strong>.</p>
-      <a className="textlink" href="/assets/rustjx-0-2-3-measurements.zip">Download timing, memory samples and HTML checks (ZIP of JSON files)</a>
+      <a className="textlink" href="/assets/rustjx-0-2-3-measurements.zip" target="_blank" rel="noopener noreferrer">Download timing, memory samples and HTML checks (ZIP of JSON files)</a>
     </section>
   </article>;
 }

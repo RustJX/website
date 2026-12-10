@@ -1,5 +1,6 @@
 import { MobileSheet } from "./mobile-sheet";
 export { MobileSheet };
+import { benchmarks, formatDate } from "../../app/benchmarks/catalog";
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 function Brand({ href }: { href: string }) {
@@ -19,11 +20,7 @@ function GitHubLink({ starBadge = false, size = 22 }: { starBadge?: boolean; siz
   </a>;
 }
 
-const LATEST_BENCHMARKS = [
-  { href: "/benchmarks/nextjs-16-5-go", date: "2026-12-09", label: "Dec 9, 2026", title: "RustJX, Go and TypeScript JSON handlers" },
-  { href: "/benchmarks/rustjx-0-2-3", date: "2026-12-09", label: "Dec 9, 2026", title: "RustJX 0.2.3 and Next.js under load" },
-  { href: "/benchmarks/dynamic-ssr", date: "2026-12-09", label: "Dec 9, 2026", title: "10-minute SSR benchmark" },
-];
+const LATEST_BENCHMARKS = benchmarks.filter(item => item.href.startsWith("/benchmarks/")).slice(0, 3);
 
 // Inside the mobile header menu, the submenu grows and shrinks instead of appearing at once.
 function animateMobileToggle(details: HTMLDetailsElement) {
@@ -102,17 +99,17 @@ function BenchmarkMenu({ siteRoot }: { siteRoot: string }) {
     }}>
       <div className="benchmark-menu-head">
         <span className="benchmark-menu-label">Latest benchmarks</span>
-        <a className="benchmark-menu-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>
+        <a className="benchmark-menu-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/all"}>
           View all <span aria-hidden="true">→</span>
         </a>
       </div>
       <div className="benchmark-menu-cards">
         {LATEST_BENCHMARKS.map(item =>
           <a key={item.href} className="benchmark-card" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + item.href}>
-            <time dateTime={item.date}>{item.label}</time>
+            <time dateTime={item.published}>{formatDate(item.published, true)}</time>
             <span>{item.title}</span>
           </a>)}
-        <a className="benchmark-card benchmark-card-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>
+        <a className="benchmark-card benchmark-card-all" aria-label="View all benchmarks" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/all"}>
           <span>View all</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -220,7 +217,7 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Docs</a>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs/getting-started/first-page"}>Getting started</a>
         <a data-rustjx-link href="/blog">Blog</a>
-        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/#benchmarks"}>Benchmarks</a>
+        <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/all"}>Benchmarks</a>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/brandkit"}>Brand Kit</a>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
       </nav>

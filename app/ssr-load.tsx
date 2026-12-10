@@ -57,7 +57,7 @@ export function SsrLoad({ date, roundCount, seconds, summary }: SsrLoadSummary) 
       <p>One CPU core represents one fully occupied vCPU on average during traffic. Peak memory is the
         server cgroup’s high-water mark from startup to the end of the traffic window, including charged
         filesystem cache.</p>
-      <a className="textlink" href="/assets/ssr-load-results.json">View individual runs and error counts ↗</a>
+      <a className="textlink" href="/assets/ssr-load-results.json" target="_blank" rel="noopener noreferrer">View individual runs and error counts ↗</a>
     </details>
   </section>;
 }

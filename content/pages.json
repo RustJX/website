@@ -3,6 +3,7 @@
   { "path": "/docs", "title": "Documentation", "description": "Create a RustJX application with Rust routes and React pages. Learn how to add layouts, navigation and caching, then deploy a single binary." },
   { "path": "/blog", "title": "Blog", "description": "Articles on RustJX architecture, server rendering, memory use, deployment and routing." },
   { "path": "/benchmarks", "title": "What does V8 change for RustJX?", "description": "Compare p95 latency, CPU time and memory for RustJX with Boa, an experimental V8 renderer and Next.js on the same dynamic React page." },
+  { "path": "/benchmarks/all", "title": "Benchmarks", "description": "Every RustJX benchmark by publication date: JSON handlers, dynamic SSR under load, Boa and V8 rendering, build times and memory." },
   { "path": "/benchmarks/nextjs-16-5-go", "title": "JSON handlers in RustJX and Next.js", "description": "Compare p99 latency, throughput and container memory for RustJX 0.2.3 and the Go and TypeScript handlers in Next.js 16.5.1 across 5.1 million validated responses." },
   { "path": "/benchmarks/rustjx-0-2-3", "title": "RustJX 0.2.3 and Next.js 16.4.6 under load", "description": "Compare full-response p95, throughput and memory for six prerendered Inkspect pages and a per-request React table at 1, 16 and 64 connections." },
   { "path": "/benchmarks/dynamic-ssr", "title": "Ten minutes of dynamic SSR at 64 connections", "description": "Compare full-response p95 and container memory for one RustJX V8 worker and Next.js rendering six Inkspect routes for ten minutes." },
