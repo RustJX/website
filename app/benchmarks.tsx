@@ -45,11 +45,6 @@ export function Benchmarks() {
         })}</tbody>
       </table>
     </div>
-    <button className="method-trigger" type="button" aria-haspopup="dialog"
-      aria-controls="benchmark-method" {...methodCommand}
-      onClick={() => {
-        if (!("commandForElement" in HTMLButtonElement.prototype)) method.current?.showModal();
-      }}>How we measured</button>
     <dialog id="benchmark-method" ref={method} className="method-dialog"
       aria-labelledby="benchmark-method-title" onClick={event => {
         if (event.target === event.currentTarget) event.currentTarget.close();
@@ -75,12 +70,18 @@ export function Benchmarks() {
       </div>
     </dialog>
     <div className="benchmark-actions">
-      <a className="textlink" data-rustjx-link href="/benchmarks/nextjs-16-5-go">RustJX, Go and TypeScript JSON handlers</a>
-      <a className="button primary" data-rustjx-link href="/benchmarks/rustjx-0-2-3">
-        RustJX 0.2.3 and Next.js under load <span aria-hidden="true">→</span>
+      <button className="method-trigger" type="button" aria-haspopup="dialog"
+        aria-controls="benchmark-method" {...methodCommand}
+        onClick={() => {
+          if (!("commandForElement" in HTMLButtonElement.prototype)) method.current?.showModal();
+        }}>How we measured</button>
+      <a className="button primary" data-rustjx-link href="/benchmarks/all" aria-label="View all benchmarks">
+        View all
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </svg>
       </a>
-      <a className="textlink" data-rustjx-link href="/benchmarks/dynamic-ssr">10-minute SSR benchmark</a>
-      <a className="textlink" data-rustjx-link href="/benchmarks">Compare Boa and V8</a>
     </div>
   </section>;
 }

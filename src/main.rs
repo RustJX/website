@@ -165,6 +165,16 @@ fn main() -> std::io::Result<()> {
     handler_artifact!("fixture/route.ts", "text/plain; charset=utf-8");
     handler_artifact!("fixture/route.rs", "text/plain; charset=utf-8");
 
+    app = app
+        .api(
+            "/assets/auth-db/results.json",
+            asset("application/json", include_bytes!("../content/auth-db/results.json")),
+        )
+        .api(
+            "/assets/auth-db/measurements.zip",
+            asset("application/zip", include_bytes!("../content/auth-db/measurements.zip")),
+        );
+
     if !SSR_REPORT.is_empty() {
         app = app.api(
             "/assets/ssr-load-results.json",

@@ -595,6 +595,7 @@ body:has(.doc-shell) {
 .method-body h3 { font-size: 1.35rem; }
 .method-close { border: 1px solid var(--rule); border-radius: 6px; padding: 0 14px; background: var(--wash); }
 .benchmark-actions { flex-wrap: wrap; margin-top: 20px; }
+#benchmarks > .benchmark-actions { justify-content: flex-end; }
 .method-specs { display: flex; flex-wrap: wrap; gap: 6px 0; padding: 0; list-style: none; font: .83rem/1.5 var(--mono); }
 .method-specs li + li::before { content: "·" / ""; margin-inline: .8em; color: var(--muted); }
 .method-body strong { color: var(--ink); }
