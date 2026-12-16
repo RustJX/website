@@ -18,10 +18,26 @@
 .website-updates { margin-top: clamp(42px, 6vw, 80px); padding-bottom: 0; }
 .change-day h2 { font-size: 1.4rem; }
 .change-day time { display: block; margin-top: 6px; color: var(--muted); font: .85rem/1.6 var(--mono); }
+.release-notes { min-width: 0; }
 .release-notes h3 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
-.release-notes ul { max-width: 62ch; margin-block: 14px; padding-left: 1.1em; color: var(--muted); }
-.release-notes li + li { margin-top: .55em; }
+.release-notes h4 { margin: 1.75rem 0 0; font-size: 1.1rem; font-weight: 550; }
+.release-notes ul { max-width: 62ch; margin-block: 14px; padding-left: 1.1em; color: var(--muted); line-height: 1.7; }
+.release-notes li + li { margin-top: .9em; }
+.release-notes li::marker { color: var(--header-link); }
+.release-notes li > code {
+  display: inline-block; max-width: 100%; overflow-wrap: anywhere;
+  padding: 1px 5px; border-radius: 4px; background: var(--wash); color: #ededed;
+  font-size: .85em; line-height: 1.5;
+}
+.release-notes pre {
+  margin-top: .75rem; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 8px;
+  background: #191919; color: #ededed; white-space: pre-wrap; overflow-wrap: anywhere;
+}
 .release-notes a { text-decoration: underline; text-underline-offset: .24em; }
+.release-timeline .release-notes li a {
+  white-space: nowrap; font-size: .875em; text-decoration-thickness: 1px;
+}
+.release-notes a:is(:hover, :focus-visible) { color: var(--ink); }
 @media (max-width: 640px) {
   .change-day { grid-template-columns: 1fr; gap: 18px; }
 }

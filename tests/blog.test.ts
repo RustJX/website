@@ -123,11 +123,21 @@ test("the header and footer link to framework releases by version and publicatio
     const dates = [...doc.querySelectorAll(".release-timeline time")].map(time => time.getAttribute("datetime")!);
     assert.ok(dates?.includes("2026-12-07"));
     assert.deepEqual(dates, [...dates].sort().reverse());
+    const handlers = doc.getElementById("v0.3.0")?.closest("section");
+    assert.ok(handlers?.querySelector("h4")?.textContent?.includes("Server handlers"));
+    assert.equal(handlers.querySelector("li > code")?.textContent, "handlers");
+    const examples = [...handlers.querySelectorAll("pre > code")].map(code => code.textContent);
+    assert.ok(examples.some(code => code?.startsWith("cargo rustjx server-bundle ")));
+    assert.ok(examples.some(code => code?.includes('\nassert_eq!(err.path(), "/blog?draft");')));
+    assert.equal(handlers.querySelectorAll('a[href^="https://github.com/RustJX/rustjx/pull/"]').length, 24);
     const release = doc.getElementById("v0.1.0")?.closest("section");
     assert.equal(release?.querySelector("h2")?.textContent, "v0.1.0");
     assert.equal(release?.querySelector("time")?.getAttribute("datetime"), "2026-12-07");
     assert.ok(release?.querySelector("ul")?.textContent?.includes("Boa"));
-    assert.equal(release?.querySelector("a")?.getAttribute("href"), "https://crates.io/crates/rustjx/0.1.0");
+    assert.ok(release?.querySelector('a[href="https://crates.io/crates/rustjx/0.1.0"]'));
+    const pullRequests = [...doc.querySelectorAll('.release-timeline a[href^="https://github.com/RustJX/rustjx/pull/"]')]
+      .map(link => link.getAttribute("href"));
+    assert.equal(new Set(pullRequests).size, pullRequests.length);
     const updates = doc.querySelector('section[aria-labelledby="website-updates"]');
     for (const id of ["example", "benchmarks"]) {
       assert.ok(updates?.querySelector(`a[href="/#${id}"]`));

@@ -1,5 +1,112 @@
 const releases = [
   {
+    version: "0.3.0",
+    date: "2026-12-16",
+    displayDate: "December 16, 2026",
+    title: "TypeScript endpoints in your Rust server",
+    groups: [
+      {
+        title: "Server handlers",
+        changes: [
+          <>Enable the experimental <code>handlers</code> feature to run trusted TypeScript
+            endpoints in V8 without Node.js. Bundle an endpoint with the CLI, then mount it
+            with <code>App::api</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/51" target="_blank" rel="noopener noreferrer">PR #51</a>
+            <pre><code>cargo rustjx server-bundle handlers/auth.ts target/private/auth.js</code></pre></>,
+          <>Enable <code>node-handlers</code> to choose V8 or Node.js per endpoint. A Node.js endpoint
+            starts a private worker on its first request and retires it after 30 seconds of inactivity.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/52" target="_blank" rel="noopener noreferrer">PR #52</a></>,
+          <>Enable <code>postgres</code> to run parameterized queries and transactions against a local
+            PostgreSQL database. Each request can use up to four local database connections.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/50" target="_blank" rel="noopener noreferrer">PR #50</a></>,
+          <>Trusted V8 handlers can generate random values and UUIDs, hash data with SHA-2,
+            sign and verify with HMAC, and encrypt and decrypt with AES-GCM.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/49" target="_blank" rel="noopener noreferrer">PR #49</a></>,
+          <>Async handlers run in a fresh V8 isolate per request with a 15-second deadline.
+            Grant access to individual HTTPS origins to enable outbound fetch requests.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/48" target="_blank" rel="noopener noreferrer">PR #48</a></>,
+          <>Enable <code>handlers</code> to use buffered Request, Response, Headers and URL APIs
+            in trusted V8 contexts.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/47" target="_blank" rel="noopener noreferrer">PR #47</a></>,
+        ],
+      },
+      {
+        title: "Upgrading from 0.2",
+        changes: [
+          <>The 0.3.0 CLI creates apps with the 0.3.0 engine. Upgrade both packages together.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/63" target="_blank" rel="noopener noreferrer">PR #63</a></>,
+          <><code>InvalidRevalidationPath::path()</code> now returns the rejected input.
+            Replace <code>Err(InvalidRevalidationPath)</code> with <code>Err(err)</code>.
+            Use the error returned by <code>revalidate_path</code> instead of constructing it directly.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/22" target="_blank" rel="noopener noreferrer">PR #22</a>
+            <pre><code>{`let err = cache.revalidate_path("/blog?draft").unwrap_err();
+assert_eq!(err.path(), "/blog?draft");`}</code></pre></>,
+        ],
+      },
+      {
+        title: "CLI and builds",
+        changes: [
+          <>Run <code>cargo rustjx check</code> to type-check an application with its own TypeScript
+            compiler and <code>tsconfig.json</code> without emitting JavaScript.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/53" target="_blank" rel="noopener noreferrer">PR #53</a></>,
+          <>The Bun build now accepts <code>static_html</code> and <code>static_paths</code> in{" "}
+            <code>.rustjx.config</code>. The Rust CLI validates and applies both settings.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/20" target="_blank" rel="noopener noreferrer">PR #20</a></>,
+          <><code>cargo rustjx new</code> now includes a README with instructions for running the application.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/28" target="_blank" rel="noopener noreferrer">PR #28</a></>,
+          <><code>cargo rustjx --help</code> now describes what each command does.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/40" target="_blank" rel="noopener noreferrer">PR #40</a></>,
+          <>The CLI now reports <code>unrecognized arguments</code> before printing usage
+            instructions when a command is invalid.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/24" target="_blank" rel="noopener noreferrer">PR #24</a></>,
+        ],
+      },
+      {
+        title: "Server rendering",
+        changes: [
+          <>The server now tells V8 when a render context is ready for garbage collection,
+            even if the render failed.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/59" target="_blank" rel="noopener noreferrer">PR #59</a></>,
+          <>After each server render, RustJX runs pending V8 tasks so garbage collection
+            can progress between requests.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/62" target="_blank" rel="noopener noreferrer">PR #62</a></>,
+          <>Rendered HTML now includes a generator meta tag identifying RustJX.</>,
+        ],
+      },
+      {
+        title: "Examples and documentation",
+        changes: [
+          <>The examples index links to the Better Auth and PostgreSQL handler, mixed V8 and
+            Node.js endpoints, and a Docker app with static and server-rendered pages.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/60" target="_blank" rel="noopener noreferrer">PR #60</a></>,
+          <>The Docker example in <code>examples/pages-docker</code> builds without Bun and
+            serves prerendered pages alongside a request-time SSR route at <code>/live</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/26" target="_blank" rel="noopener noreferrer">PR #26</a></>,
+          <>The engine and CLI packages now link to the project homepage and documentation.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/41" target="_blank" rel="noopener noreferrer">PR #41</a></>,
+          <>The contributing guide shows where to edit CLI configuration and route discovery
+            and how to run the corresponding tests.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></>,
+          <>The contributing guide now points to GitHub Discussions for questions and ideas.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/42" target="_blank" rel="noopener noreferrer">PR #42</a></>,
+        ],
+      },
+      {
+        title: "Tests and community",
+        changes: [
+          <>Cache-Control tests now cover quoted commas and escaped quotes in directive values.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/27" target="_blank" rel="noopener noreferrer">PR #27</a></>,
+          <>Page cache tests now cover least recently used entry eviction and key invalidation.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></>,
+          <>Contributors can find the project’s code of conduct in the contributing guide.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/43" target="_blank" rel="noopener noreferrer">PR #43</a></>,
+          <>The GitHub repository now links to RustJX on GitHub Sponsors.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/9" target="_blank" rel="noopener noreferrer">PR #9</a></>,
+        ],
+      },
+    ],
+  },
+  {
     version: "0.2.3",
     date: "2026-12-09",
     displayDate: "December 9, 2026",
@@ -79,8 +186,10 @@ const releases = [
     displayDate: "December 7, 2026",
     title: "First public release",
     changes: [
-      "Render React pages to HTML in Rust with the embedded Boa engine, then hydrate the same components in the browser.",
-      "Define routes and nested layouts with files. Add a Rust loader beside a page to supply its data and metadata.",
+      <>Render React pages to HTML in Rust with the embedded Boa engine, then hydrate the same components in the browser.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/1" target="_blank" rel="noopener noreferrer">PR #1</a></>,
+      <>Define routes and nested layouts with files. Add a Rust loader beside a page to supply its data and metadata.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/2" target="_blank" rel="noopener noreferrer">PR #2</a></>,
       "Prefetch internal links and navigate between pages without a full reload.",
       "Embed the React bundles in the Rust executable for deployment.",
     ],
@@ -100,7 +209,12 @@ export default function Changelog() {
           </header>
           <div className="release-notes">
             <h3>{release.title}</h3>
-            <ul>{release.changes.map((change, i) => <li key={i}>{change}</li>)}</ul>
+            {(release.groups ?? [{ title: "", changes: release.changes }]).map(group =>
+              <div key={group.title}>
+                {group.title && <h4>{group.title}</h4>}
+                <ul>{group.changes.map((change, i) => <li key={i}>{change}</li>)}</ul>
+              </div>
+            )}
             <a href={`https://crates.io/crates/rustjx/${release.version}`} target="_blank" rel="noopener noreferrer">View on crates.io ↗</a>
           </div>
         </section>
