@@ -177,6 +177,7 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
     <a className="menu-link" data-rustjx-link aria-current={siteRoot ? "location" : undefined} href="/blog">Blog</a>
     <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
     <BenchmarkMenu siteRoot={siteRoot} />
+    <a className="menu-link" href="https://cloud.rustjx.com" target="_blank" rel="noopener noreferrer">Cloud</a>
   </>;
 
   return <>
@@ -225,6 +226,7 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
         <span className="footer-label" id="footer-resources">Resources</span>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs"}>Docs</a>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/docs/getting-started/first-page"}>Getting started</a>
+        <a href="https://cloud.rustjx.com" target="_blank" rel="noopener noreferrer">RJX Cloud</a>
         <a data-rustjx-link href="/blog">Blog</a>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/benchmarks/all"}>Benchmarks</a>
         <a data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/brandkit"}>Brand Kit</a>
