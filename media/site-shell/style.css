@@ -254,7 +254,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 580; letter-spacing
 .footer-label { margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--ink); }
 .footer-nav a { padding-block: 4px; font-size: .85rem; }
 .footer-nav a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
-.footer-social { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; }
+.footer-social { display: grid; grid-template-columns: repeat(6, auto); justify-content: start; }
 .footer-social .footer-label { grid-column: 1 / -1; }
 .footer-social a, .community-link { display: grid; place-items: center; width: 34px; height: 36px; border-radius: 6px; }
 .footer-social a:is(:hover, :focus-visible), .community-link:is(:hover, :focus-visible) { color: var(--ink); background: var(--wash); }
