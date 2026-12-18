@@ -1,8 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
-const setup = `Reply in my language. Use https://rustjx.com/docs/getting-started/first-page and the project's instructions. Check for stable Rust, Cargo and the RustJX CLI. If needed, install the CLI with cargo install cargo-rustjx --locked. Never overwrite existing work or push to Git.`;
+const prompt = `Help me build and deploy a RustJX app to RJX Cloud. Reply in my language. Before changing any files, check this workspace for an existing React web app to migrate.
 
-const deploy = `Build and test the app locally. Run cargo rustjx build and cargo test --locked, start the app and check the main routes and interactions. Keep Cargo.lock current and include package-lock.json for extra npm dependencies. Fix failures before deploying. Give me the local preview URL.
+Check package.json scripts and dependencies alongside actual page, route or browser entry files. Look in app/, pages/, src/ and workspace packages. A package.json or a collection of components alone is not enough. If you find several apps or the intended target is unclear, ask me which app to use.
+
+Follow the project's instructions and https://rustjx.com/docs/getting-started/first-page. Check for stable Rust, Cargo and the RustJX CLI. If needed, install the CLI with cargo install cargo-rustjx --locked. Preserve my work and do not push to Git.
+
+If the app already uses RustJX, work in place.
+
+If you find a React web app built with another framework or toolchain, migrate it into a fresh sibling directory using cargo rustjx new with an unused name. Keep the original intact. Reuse its React components and styles. Map file-based routes, dynamic segments and nested layouts to RustJX. Move server-side data loading, form actions and API endpoints into Rust handlers. Preserve URLs, metadata, assets, authentication and client interactions. Keep secrets server-side. Compare key flows with the original and resolve any unsupported integrations with me before publishing.
+
+If there is no web app, create a new RustJX app. Treat notes, text files and design assets as possible context for my idea. Leave them intact. Ask what to build only if the goal is unclear. Run cargo rustjx new my-app with an unused folder name and work inside it. Build a responsive first version in app/page.tsx and app/style.css, using Rust handlers for server data.
+
+Build and test the app locally. Run cargo rustjx build and cargo test --locked, start the app and check the main routes and interactions. Keep Cargo.lock current and include package-lock.json for extra npm dependencies. Fix failures before deploying. Give me the local preview URL.
 
 Deploy to RJX Cloud from the RustJX app root:
 
@@ -18,23 +28,6 @@ Deploy to RJX Cloud from the RustJX app root:
 
 6. Verify that https://<slug>.rjx.app serves the expected page over HTTPS. Return the live URL and release ID, or explain what blocked deployment and how to resume.`;
 
-const prompts = {
-  new: `Build a new RustJX app and deploy it to RJX Cloud. If I haven't described my idea yet, ask me what to build in one short question.
-
-${setup}
-
-Run cargo rustjx new my-app with a fresh folder name, then work inside it. Replace the starter in app/page.tsx, style it in app/style.css and add Rust handlers for server data. Build a working, responsive first version of my idea.
-
-${deploy}`,
-  convert: `Convert the project in this folder to RustJX and deploy the converted app to RJX Cloud. Inspect the routes, UI, assets, APIs, authentication, data sources and tests first. Summarize what needs to change.
-
-${setup}
-
-If this is already a RustJX app, work in place. Otherwise run cargo rustjx new my-app in a fresh sibling directory and keep the original intact. Port pages and layouts to TSX and server logic to Rust handlers. Preserve URLs, metadata, styling, accessibility and behavior. Keep secrets server-side. Compare key flows with the original and resolve any unsupported integrations with me before publishing. Deploy only the converted app.
-
-${deploy}`,
-};
-
 export function StartActions({ onStart }: { onStart: () => void }) {
   return <div className="start-actions">
     <button className="button ai-start" type="button" aria-haspopup="dialog" onClick={onStart}>
@@ -47,7 +40,7 @@ export function StartActions({ onStart }: { onStart: () => void }) {
   </div>;
 }
 
-function PromptPreview({ prompt }: { prompt: string }) {
+function PromptPreview() {
   const field = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState("");
 
@@ -82,7 +75,6 @@ function PromptPreview({ prompt }: { prompt: string }) {
 
 export function AiStartDialog({ onClose }: { onClose: () => void }) {
   const panel = useRef<HTMLDialogElement>(null);
-  const [mode, setMode] = useState<keyof typeof prompts>("new");
   useEffect(() => {
     panel.current!.showModal();
   }, []);
@@ -99,12 +91,8 @@ export function AiStartDialog({ onClose }: { onClose: () => void }) {
             strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <p id="ai-hint">Paste this prompt into your coding agent to build with RustJX and deploy to RJX Cloud.</p>
-      <select aria-label="Project type" value={mode} onChange={event => setMode(event.target.value as keyof typeof prompts)}>
-        <option value="new">New project</option>
-        <option value="convert">Convert existing project</option>
-      </select>
-      <PromptPreview key={mode} prompt={prompts[mode]} />
+      <p id="ai-hint">Paste this prompt into your coding agent to migrate an existing React app or start a new RustJX project, then deploy to RJX Cloud.</p>
+      <PromptPreview />
     </div>
   </dialog>;
 }

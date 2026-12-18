@@ -164,7 +164,7 @@ async function hydrate(window: Window) {
   await window.happyDOM.waitUntilComplete();
 }
 
-test("both homepage actions open the AI prompt picker and copy the selected Cloud workflow", async () => {
+test("both homepage actions copy one prompt for React migration, new apps and Cloud deployment", async () => {
   const window = new Window({ url: urlFor("/").href, width: 390 });
   try {
     let copied = "";
@@ -181,23 +181,22 @@ test("both homepage actions open the AI prompt picker and copy the selected Clou
       await window.happyDOM.waitUntilComplete();
       const dialog = doc.querySelector<HTMLDialogElement>(".ai-dialog")!;
       assert.ok(dialog.open);
-      const picker = dialog.querySelector("select")!;
-      assert.equal(picker.value, "new");
-      for (const mode of ["new", "convert"]) {
-        picker.value = mode;
-        picker.dispatchEvent(new window.Event("change", { bubbles: true }));
-        await window.happyDOM.waitUntilComplete();
-        const preview = dialog.querySelector("textarea")!.value;
-        assert.match(preview, mode === "new" ? /^Build a new RustJX app/ : /^Convert the project/);
-        assert.match(preview, /rjx login/);
-        assert.match(preview, /rjx deploy --previous/);
-        assert.match(preview, /https:\/\/<slug>\.rjx\.app/);
-        assert.doesNotMatch(dialog.querySelector('[role="status"]')!.textContent, /Copied/);
-        dialog.querySelector<HTMLButtonElement>(".ai-copy button")!.click();
-        await window.happyDOM.waitUntilComplete();
-        assert.equal(copied, preview);
-        assert.equal(dialog.querySelector('[role="status"]')!.textContent, "Copied");
-      }
+      assert.equal(dialog.querySelector("select"), null);
+      assert.equal(dialog.querySelectorAll("textarea").length, 1);
+      const preview = dialog.querySelector("textarea")!.value;
+      assert.match(preview, /existing React web app/);
+      assert.match(preview, /package\.json scripts and dependencies alongside actual page, route or browser entry files/);
+      assert.match(preview, /If there is no web app, create a new RustJX app/);
+      assert.doesNotMatch(preview, /folder is (?:not )?empty|next\.?js/i);
+      assert.match(preview, /rjx login/);
+      assert.match(preview, /rjx deploy --previous/);
+      assert.ok(preview.includes("https://<slug>.rjx.app"));
+      assert.doesNotMatch(dialog.querySelector('[role="status"]')!.textContent, /Copied/);
+      copied = "";
+      dialog.querySelector<HTMLButtonElement>(".ai-copy button")!.click();
+      await window.happyDOM.waitUntilComplete();
+      assert.equal(copied, preview);
+      assert.equal(dialog.querySelector('[role="status"]')!.textContent, "Copied");
       dialog.querySelector<HTMLButtonElement>('[aria-label="Close dialog"]')!.click();
       await window.happyDOM.waitUntilComplete();
       assert.equal(doc.querySelector(".ai-dialog"), null);

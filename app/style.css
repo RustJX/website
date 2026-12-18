@@ -175,12 +175,9 @@ html:has(.ai-dialog[open]) { overflow: hidden; }
 }
 .ai-heading button:hover { background: var(--rule); }
 .ai-body p { font-size: .95rem; color: #c9cacc; margin-top: -6px; }
-.ai-body select, .ai-body textarea {
-  display: block; width: 100%; padding: 12px 14px; border: 1px solid #414348; border-radius: 8px;
-  color: var(--ink); background: var(--paper); font: inherit;
-}
-.ai-body select { flex: none; cursor: pointer; font-weight: 550; background: #26282b; }
 .ai-body textarea {
+  display: block; width: 100%; padding: 12px 14px; border: 1px solid #414348; border-radius: 8px;
+  background: var(--paper);
   height: min(36dvh, 20rem); min-height: 6rem; resize: none; overscroll-behavior: contain;
   font: .84rem/1.65 var(--mono); color: #dedfe1;
 }
