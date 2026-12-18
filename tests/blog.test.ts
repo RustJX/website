@@ -325,3 +325,61 @@ test("every sitemap URL has server-rendered metadata, a shareable image and safe
     await window.happyDOM.close();
   }
 });
+
+test("server-only benchmark tables match the published measurements", async () => {
+  const window = new Window();
+  try {
+    const parser = new window.DOMParser();
+    const page = async (path: string) => {
+      const response = await fetch(urlFor(path), { redirect: "error" });
+      assert.equal(response.status, 200);
+      return parser.parseFromString(await response.text(), "text/html");
+    };
+    const catalog = await page("/benchmarks/all");
+    const path = "/benchmarks/server-only";
+    const doc = await page(path);
+    const entry = catalog.querySelector(`.benchmark-index-list a[href="${path}"] span`);
+    assert.equal(entry?.textContent, doc.querySelector("main h1")?.textContent);
+    const link = doc.querySelector('main a[href="/assets/server-only/runs.json"]');
+    assert.ok(link);
+    const data = await (await fetch(urlFor(link.getAttribute("href")!))).json();
+    const tables = doc.querySelectorAll("main table");
+    assert.equal(tables.length, 2);
+    const median = (values: number[]) => values.sort((a, b) => a - b)[1];
+    // Match the Python benchmark summary when an RSS reading falls exactly between tenths.
+    const rss = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 1, maximumFractionDigits: 1, roundingMode: "halfEven",
+    });
+    let total = 0;
+    const digests = new Set<string>();
+    for (const [i, key] of ["sequential", "concurrent"].entries()) {
+      const rows = tables[i].querySelectorAll("tbody tr");
+      assert.equal(data[key].length, 9);
+      for (const [j, label] of ["rc1", "rc2", "html"].entries()) {
+        const runs = data[key].filter(run => run.label === label);
+        assert.equal(runs.length, 3);
+        let count = 0;
+        for (const run of runs) {
+          const load = run.autocannon;
+          digests.add(run.mainSHA256);
+          assert.equal(load.errors + load.timeouts + load.non2xx, 0);
+          assert.equal(load.statusCodeStats["200"].count, load.requests.total);
+          assert.equal(run.htmlBytes, label === "html" ? 9919 : 18532);
+          count += load.requests.total;
+        }
+        total += count;
+        const cells = [...rows[j].querySelectorAll("td")].map(td => td.textContent.replaceAll(",", ""));
+        assert.deepEqual(cells, [
+          String(count),
+          median(runs.map(r => r.autocannon.requests.total / r.autocannon.duration)).toFixed(1),
+          median(runs.map(r => r.autocannon.latency.p95)).toFixed(2),
+          rss.format(median(runs.map(r => Math.max(...r.rssMiB.slice(0, r.endIndex + 1).map(pair => pair[1]))))),
+        ]);
+      }
+    }
+    assert.equal(digests.size, 1);
+    assert.equal(total, 125206);
+  } finally {
+    await window.happyDOM.close();
+  }
+});

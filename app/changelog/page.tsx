@@ -1,5 +1,46 @@
 const releases = [
   {
+    version: "0.3.1",
+    date: "2026-12-18",
+    displayDate: "December 18, 2026",
+    title: "Choose the language and hydration for each page",
+    changes: [
+      <>Use <code>page.lang("fr")</code> in a loader to set the document language on the first
+        request and during client navigation. For a read-only page, chain <code>.server_only()</code>
+        to omit the hydration script and embedded props.</>,
+      <>On a table of 100 orders, the server-only response used 46.5% fewer HTML bytes.
+        See the{" "}<a href="/benchmarks/server-only" data-rustjx-link>RC.1 and RC.2 benchmark</a>
+        {" "}for the workload, latency and all 18 runs.</>,
+      <>The CLI now suggests corrections for typos, supports help for each command and includes
+        the file path in server-bundle errors. To upgrade from a release candidate, set
+        {" "}<code>rustjx = "0.3.1"</code> in <code>Cargo.toml</code> and install the stable CLI.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/93" target="_blank" rel="noopener noreferrer">PR #93</a>
+        <pre><code>cargo install cargo-rustjx --version 0.3.1 --locked</code></pre></>,
+    ],
+  },
+  {
+    version: "0.3.1-rc.2",
+    date: "2026-12-18",
+    displayDate: "December 18, 2026",
+    prerelease: true,
+    title: "Server-only pages",
+    groups: [
+      {
+        title: "",
+        changes: [
+          <>Call <code>page.server_only()</code> before rendering a read-only page. The response keeps
+            the HTML, metadata and stylesheet and skips the embedded props and hydration script.
+            Client navigation loads the full document.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/91" target="_blank" rel="noopener noreferrer">PR #91</a></>,
+          <>Install the matching CLI in a separate directory to try RC.2. For an existing app, set
+            {" "}<code>rustjx = "=0.3.1-rc.2"</code> in <code>Cargo.toml</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/92" target="_blank" rel="noopener noreferrer">PR #92</a>
+            <pre><code>{`cargo install cargo-rustjx --version 0.3.1-rc.2 --locked --root .rustjx-rc`}</code></pre></>,
+        ],
+      },
+    ],
+  },
+  {
     version: "0.3.1-rc.1",
     date: "2026-12-18",
     displayDate: "December 18, 2026",
@@ -9,7 +50,7 @@ const releases = [
       {
         title: "Try the release candidate",
         changes: [
-          <>The latest stable release is <a href="#v0.3.0">v0.3.0</a>. Install the CLI separately to try the
+          <>Install the CLI separately to try the
             release candidate. New apps created with this CLI use the matching engine.{" "}
             <a href="https://github.com/RustJX/rustjx/pull/90" target="_blank" rel="noopener noreferrer">PR #90</a>
             <pre><code>{`cargo install cargo-rustjx --version 0.3.1-rc.1 --locked --root .rustjx-rc
