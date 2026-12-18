@@ -1,5 +1,64 @@
 const releases = [
   {
+    version: "0.3.1-rc.1",
+    date: "2026-12-18",
+    displayDate: "December 18, 2026",
+    prerelease: true,
+    title: "Page language and CLI improvements",
+    groups: [
+      {
+        title: "Try the release candidate",
+        changes: [
+          <>The latest stable release is <a href="#v0.3.0">v0.3.0</a>. Install the CLI separately to try the
+            release candidate. New apps created with this CLI use the matching engine.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/90" target="_blank" rel="noopener noreferrer">PR #90</a>
+            <pre><code>{`cargo install cargo-rustjx --version 0.3.1-rc.1 --locked --root .rustjx-rc
+./.rustjx-rc/bin/cargo-rustjx new my-app`}</code></pre></>,
+        ],
+      },
+      {
+        title: "Pages",
+        changes: [
+          <>Set the document language in a loader with <code>page.lang("fr")</code>. The language applies to
+            the initial HTML and to client navigation, even when the URL has no locale prefix.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/88" target="_blank" rel="noopener noreferrer">PR #88</a></>,
+        ],
+      },
+      {
+        title: "CLI",
+        changes: [
+          <>Run <code>cargo rustjx server-bundle --help</code> to see the available runtimes. You can also
+            use <code>-h</code> or <code>--help</code> with <code>new</code>, <code>build</code>, <code>check</code> and <code>dev</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/84" target="_blank" rel="noopener noreferrer">PR #84</a></>,
+          <>Mistype a command like <code>cargo rustjx buid</code> and the CLI suggests <code>build</code> when
+            there is one clear match.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/77" target="_blank" rel="noopener noreferrer">PR #77</a></>,
+          <><code>server-bundle</code> includes the input path in file errors and tells you when the path points
+            to a directory. Regression tests cover nested paths and check that failures leave no output file.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/76" target="_blank" rel="noopener noreferrer">PR #76</a>{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/78" target="_blank" rel="noopener noreferrer">PR #78</a></>,
+        ],
+      },
+      {
+        title: "Guides and tests",
+        changes: [
+          <>Look up settings and defaults in the <a href="https://github.com/RustJX/rustjx/blob/main/docs/configuration.md" target="_blank" rel="noopener noreferrer">configuration reference</a>
+            {" "}or follow the <a href="https://github.com/RustJX/rustjx/tree/main/examples/hybrid" target="_blank" rel="noopener noreferrer">hybrid example</a> to run TypeScript handlers in V8 and Node.js behind one router.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/79" target="_blank" rel="noopener noreferrer">PR #79</a>{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/64" target="_blank" rel="noopener noreferrer">PR #64</a></>,
+          <>Navigation tests cover modified clicks, middle clicks, downloads, external links and links that open in a new tab.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/75" target="_blank" rel="noopener noreferrer">PR #75</a>{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/89" target="_blank" rel="noopener noreferrer">PR #89</a></>,
+          <>New tests cover hostname limits, IPv6 formatting and dynamic route parameter names.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/82" target="_blank" rel="noopener noreferrer">PR #82</a>{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/80" target="_blank" rel="noopener noreferrer">PR #80</a></>,
+          <>Pull requests now run Rust formatting checks and the CLI test suite.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/61" target="_blank" rel="noopener noreferrer">PR #61</a></>,
+        ],
+      },
+    ],
+  },
+  {
     version: "0.3.0",
     date: "2026-12-16",
     displayDate: "December 16, 2026",
@@ -205,6 +264,7 @@ export default function Changelog() {
         <section className="change-day" aria-labelledby={`v${release.version}`}>
           <header>
             <h2 id={`v${release.version}`}>v{release.version}</h2>
+            {release.prerelease && <span>Pre-release</span>}
             <time dateTime={release.date}>{release.displayDate}</time>
           </header>
           <div className="release-notes">
