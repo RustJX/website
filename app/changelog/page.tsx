@@ -1,5 +1,27 @@
 const releases = [
   {
+    version: "0.3.1-rc.2",
+    date: "2026-12-18",
+    displayDate: "December 18, 2026",
+    prerelease: true,
+    title: "Server-only pages",
+    groups: [
+      {
+        title: "",
+        changes: [
+          <>Call <code>page.server_only()</code> before rendering a read-only page. The response keeps
+            the HTML, metadata and stylesheet and skips the embedded props and hydration script.
+            Client navigation loads the full document.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/91" target="_blank" rel="noopener noreferrer">PR #91</a></>,
+          <>Install the matching CLI in a separate directory to try RC.2. For an existing app, set
+            {" "}<code>rustjx = "=0.3.1-rc.2"</code> in <code>Cargo.toml</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/92" target="_blank" rel="noopener noreferrer">PR #92</a>
+            <pre><code>{`cargo install cargo-rustjx --version 0.3.1-rc.2 --locked --root .rustjx-rc`}</code></pre></>,
+        ],
+      },
+    ],
+  },
+  {
     version: "0.3.1-rc.1",
     date: "2026-12-18",
     displayDate: "December 18, 2026",
