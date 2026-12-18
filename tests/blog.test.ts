@@ -158,10 +158,54 @@ async function hydrate(window: Window) {
   const script = source.querySelector("script[src]")!.getAttribute("src")!;
   runInNewContext(await (await fetch(urlFor(script))).text(), {
     window, document: window.document, navigator: window.navigator, console, performance, URL, AbortController,
+    IntersectionObserver: window.IntersectionObserver,
     setTimeout: window.setTimeout.bind(window), clearTimeout: window.clearTimeout.bind(window),
   });
   await window.happyDOM.waitUntilComplete();
 }
+
+test("both homepage actions open the AI prompt picker and copy the selected Cloud workflow", async () => {
+  const window = new Window({ url: urlFor("/").href, width: 390 });
+  try {
+    let copied = "";
+    Object.defineProperty(window.navigator, "clipboard", {
+      value: { writeText: async (text: string) => { copied = text; } },
+    });
+    await hydrate(window);
+    const doc = window.document;
+    const triggers = doc.querySelectorAll<HTMLButtonElement>(".ai-start");
+    assert.equal(triggers.length, 2);
+    for (const trigger of triggers) {
+      assert.equal(trigger.nextElementSibling?.getAttribute("href"), "/docs/getting-started/first-page");
+      trigger.click();
+      await window.happyDOM.waitUntilComplete();
+      const dialog = doc.querySelector<HTMLDialogElement>(".ai-dialog")!;
+      assert.ok(dialog.open);
+      const picker = dialog.querySelector("select")!;
+      assert.equal(picker.value, "new");
+      for (const mode of ["new", "convert"]) {
+        picker.value = mode;
+        picker.dispatchEvent(new window.Event("change", { bubbles: true }));
+        await window.happyDOM.waitUntilComplete();
+        const preview = dialog.querySelector("textarea")!.value;
+        assert.match(preview, mode === "new" ? /^Build a new RustJX app/ : /^Convert the project/);
+        assert.match(preview, /rjx login/);
+        assert.match(preview, /rjx deploy --previous/);
+        assert.match(preview, /https:\/\/<slug>\.rjx\.app/);
+        assert.doesNotMatch(dialog.querySelector('[role="status"]')!.textContent, /Copied/);
+        dialog.querySelector<HTMLButtonElement>(".ai-copy button")!.click();
+        await window.happyDOM.waitUntilComplete();
+        assert.equal(copied, preview);
+        assert.equal(dialog.querySelector('[role="status"]')!.textContent, "Copied");
+      }
+      dialog.querySelector<HTMLButtonElement>('[aria-label="Close dialog"]')!.click();
+      await window.happyDOM.waitUntilComplete();
+      assert.equal(doc.querySelector(".ai-dialog"), null);
+    }
+  } finally {
+    await window.happyDOM.close();
+  }
+});
 
 test("mobile benchmark cards navigate when a tap blurs the summary before click", async () => {
   const window = new Window({ url: urlFor("/changelog").href, width: 390 });
@@ -247,6 +291,8 @@ test("every sitemap URL has server-rendered metadata, a shareable image and safe
         }
       }
       const content = (selector: string) => doc.head.querySelector(selector)?.getAttribute("content");
+      assert.equal(content('meta[name="generator"]'), "RustJX");
+      assert.equal(doc.head.querySelector('link[rel="icon"]')?.getAttribute("href"), "/favicon.png");
       assert.equal(doc.head.querySelector('link[rel="canonical"]')?.getAttribute("href"), url.href);
       assert.equal(content('meta[property="og:url"]'), url.href);
       assert.ok(content('meta[name="description"]'));
@@ -269,6 +315,7 @@ test("every sitemap URL has server-rendered metadata, a shareable image and safe
       headers: { Accept: "application/vnd.rustjx.page+json" },
     })).json();
     assert.ok(navigation.head?.includes("BlogPosting"));
+    assert.equal(parser.parseFromString(navigation.head, "text/html").querySelector('link[rel="icon"]')?.getAttribute("href"), "/favicon.png");
     for (const path of ["/blog?tag=rust", "/blog/no-such-post"]) {
       const response = await fetch(urlFor(path));
       assert.equal(response.status, path.includes("?") ? 200 : 404);

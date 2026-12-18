@@ -20,6 +20,24 @@ function GitHubLink({ starBadge = false, size = 22 }: { starBadge?: boolean; siz
   </a>;
 }
 
+function CommunityLinks() {
+  return <>
+    <a className="community-link" href="https://discord.gg/W5d7fF2rq" target="_blank" rel="noopener noreferrer"
+      aria-label="Join RustJX on Discord" title="Join RustJX on Discord">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path fillRule="evenodd" d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85l-.61 1.24a18.4 18.4 0 0 0-5.58 0L8.6 2.85a19.8 19.8 0 0 0-4.92 1.52C.57 9.02-.27 13.55.15 18.01a19.8 19.8 0 0 0 6.04 3.06l1.23-2a13 13 0 0 1-1.91-.92l.47-.37a14.1 14.1 0 0 0 12.04 0l.47.37c-.61.36-1.25.67-1.91.92l1.23 2a19.8 19.8 0 0 0 6.04-3.06c.5-5.17-.86-9.66-3.53-13.64ZM8.1 14.94a2.14 2.38 0 1 1 0-4.76 2.14 2.38 0 0 1 0 4.76Zm7.8 0a2.14 2.38 0 1 1 0-4.76 2.14 2.38 0 0 1 0 4.76Z" />
+      </svg>
+    </a>
+    <a className="community-link" href="https://join.slack.com/t/rustjx/shared_invite/zt-4l04k4hyf-om3K_VIc92QD05LxUzKw5Q" target="_blank" rel="noopener noreferrer"
+      aria-label="Join RustJX on Slack" title="Join RustJX on Slack">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        {[0, 90, 180, 270].map(angle =>
+          <path key={angle} transform={`rotate(${angle} 12 12)`} d="M11.4 5.4H8.7a2.7 2.7 0 1 1 2.7-2.7ZM2.7 6h6a2.7 2.7 0 1 1 0 5.4h-6a2.7 2.7 0 1 1 0-5.4Z" />)}
+      </svg>
+    </a>
+  </>;
+}
+
 const LATEST_BENCHMARKS = benchmarks.slice(0, 3);
 const desktopHover = "(min-width: 761px) and (hover: hover)";
 
@@ -177,8 +195,13 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
     <a className="menu-link" data-rustjx-link aria-current={siteRoot ? "location" : undefined} href="/blog">Blog</a>
     <a className="menu-link" data-rustjx-link={siteRoot ? undefined : true} href={siteRoot + "/changelog"}>Changelog</a>
     <BenchmarkMenu siteRoot={siteRoot} />
-    <a className="menu-link" href="https://cloud.rustjx.com" target="_blank" rel="noopener noreferrer">Cloud</a>
+    <a className="menu-link" href="https://cloud.rustjx.com" target="_blank" rel="noopener noreferrer">Cloud Hosting</a>
   </>;
+
+  const community = <div className="bar-community">
+    <CommunityLinks />
+    <GitHubLink starBadge size={16} />
+  </div>;
 
   return <>
     <a className="skip" href="#content">Skip to content</a>
@@ -198,10 +221,10 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
         <Brand href={siteRoot + "/"} />
         <div className="bar-links"><div className="bar-links-inner">
           {links}
-          <div className="bar-mobile-extra"><GitHubLink starBadge size={16} /></div>
+          {community}
         </div></div>
       </nav>
-      <GitHubLink starBadge size={16} />
+      {community}
       <button ref={toggle} type="button" className="mobile-sheet-trigger site-menu-toggle"
         aria-label={menuOpen ? "Close main menu" : "Open main menu"} aria-controls={navId} aria-expanded={menuOpen}
         onClick={() => setMenuOpen(open => !open)}>
@@ -251,6 +274,7 @@ export function SiteShell({ children, siteRoot = "" }: { children: ReactNode; si
             <path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" />
           </svg>
         </a>
+        <CommunityLinks />
       </nav>
     </div></footer>
   </>;

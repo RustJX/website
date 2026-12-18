@@ -6,6 +6,7 @@ import { FrameworkFeatures } from "./framework-features";
 import { PostCard } from "./blog/post-card";
 import type { Post } from "./blog/post";
 import { BuildMark } from "./build-mark";
+import { AiStartDialog, StartActions } from "./ai-start";
 
 const features = [
   {
@@ -124,6 +125,8 @@ function Example() {
 }
 export default function Home({ ssrLoad, articles }: { articles: Post[]; ssrLoad?: SsrLoadSummary | null }) {
   const showWave = useCardWaveEnabled();
+  const [aiOpen, setAiOpen] = useState(false);
+  const openAi = () => setAiOpen(true);
   return <>
     <section className="landing-hero" aria-labelledby="landing-title">
       <div className="hero-backdrop" aria-hidden="true" />
@@ -133,7 +136,7 @@ export default function Home({ ssrLoad, articles }: { articles: Post[]; ssrLoad?
         <p>Write your UI in TSX, handle requests in Rust, and deploy the whole app as a single native binary.</p>
         <StartCommand />
         <div className="landing-actions">
-          <a data-rustjx-link className="button primary" href="/docs/getting-started/first-page">Build your first page <span aria-hidden="true">→</span></a>
+          <StartActions onStart={openAi} />
           <a className="landing-example" href="#example">See a RustJX request</a>
         </div>
       </div>
@@ -174,11 +177,10 @@ export default function Home({ ssrLoad, articles }: { articles: Post[]; ssrLoad?
       <div>
         <h2 id="build-title">Start building with RJX</h2>
         <p>Create a project and serve your first React page from Rust.</p>
-        <a data-rustjx-link className="button primary" href="/docs/getting-started/first-page">
-          Build your first page <span aria-hidden="true">→</span>
-        </a>
+        <StartActions onStart={openAi} />
       </div>
       <BuildMark />
     </section>
+    {aiOpen && <AiStartDialog onClose={() => setAiOpen(false)} />}
   </>;
 }

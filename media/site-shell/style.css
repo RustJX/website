@@ -123,13 +123,22 @@ body:has(.landing-hero) .top { position: fixed; }
   background: var(--paper); color: #ddd; font-size: .82rem; font-weight: 550; white-space: nowrap;
 }
 .github-star:is(:hover, :focus-visible) { color: #fff; border-color: #676767; }
-.mobile-sheet-trigger, .mobile-sheet, .bar-mobile-extra { display: none; }
+.bar-community { display: flex; flex: none; align-items: center; pointer-events: auto; color: #ddd; }
+.bar-community .github-star { margin-left: 8px; }
+.mobile-sheet-trigger, .mobile-sheet, .bar .bar-community { display: none; }
 .bar-links, .bar-links-inner { display: contents; }
+@media (min-width: 761px) and (max-width: 920px) {
+  .github-star .star-caption { display: none; }
+}
+@media (min-width: 761px) and (max-width: 840px) {
+  .bar { column-gap: 4px; font-size: .85rem; }
+  .brand, .brand span { gap: 10px; }
+}
 @media (max-width: 760px) {
   .top { height: 62px; align-items: flex-start; }
   .top .bar { position: absolute; inset: 0 0 auto; flex-wrap: wrap; padding: 8px 24px; border-radius: 31px; }
   .top .bar::before { inset: 0; }
-  .top > .github-star { display: none; }
+  .top > .bar-community { display: none; }
   .top .mobile-sheet-trigger { position: absolute; right: 3px; }
   .mobile-sheet-trigger, .mobile-sheet-heading button {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -195,8 +204,9 @@ body:has(.landing-hero) .top { position: fixed; }
   .top .bar-links-inner .benchmark-menu-label { display: none; }
   .top .bar-links-inner .benchmark-card-all { align-items: center; }
   .top .bar-links-inner .benchmark-menu[open] .benchmark-menu-links { animation: none; }
-  .top .bar-mobile-extra { display: block; padding: 20px 4px 16px; }
-  .top .bar-mobile-extra .github-star { display: inline-flex; min-height: 44px; }
+  .bar .bar-community { display: flex; flex-wrap: wrap; padding: 20px 4px 16px; color: var(--ink); }
+  .top .bar-community .community-link { width: 44px; height: 44px; }
+  .top .bar-community .github-star { display: inline-flex; min-height: 44px; margin-left: auto; }
   .top .site-menu-toggle, .top .site-menu-toggle:is(:hover, :focus-visible) { background: transparent; }
 
   /* Hamburger to X */
@@ -244,10 +254,10 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 580; letter-spacing
 .footer-label { margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--ink); }
 .footer-nav a { padding-block: 4px; font-size: .85rem; }
 .footer-nav a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
-.footer-social { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+.footer-social { display: grid; grid-template-columns: repeat(5, auto); justify-content: start; }
 .footer-social .footer-label { grid-column: 1 / -1; }
-.footer-social a { display: grid; place-items: center; width: 34px; height: 36px; border-radius: 6px; }
-.footer-social a:is(:hover, :focus-visible) { color: var(--ink); background: var(--wash); }
+.footer-social a, .community-link { display: grid; place-items: center; width: 34px; height: 36px; border-radius: 6px; }
+.footer-social a:is(:hover, :focus-visible), .community-link:is(:hover, :focus-visible) { color: var(--ink); background: var(--wash); }
 @media (max-width: 700px) {
   .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-brand, .footer-social { grid-column: 1 / -1; }

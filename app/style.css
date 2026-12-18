@@ -1,4 +1,4 @@
-@import url("/assets/site-shell.css?v=5");
+@import url("/assets/site-shell.css?v=8");
 .changelog {
   max-width: 1000px;
   padding-block: clamp(56px, 8vw, 116px);
@@ -148,6 +148,70 @@
 .landing-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: clamp(20px, 3.6svh, 40px); }
 .landing-example { padding-block: 10px; font-size: .94rem; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #777; }
 .landing-example:hover { text-decoration-color: currentColor; }
+.start-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.landing-actions .start-actions { justify-content: center; }
+.start-actions .first-page { color: #b6b8bd; border-color: #ffffff30; font-weight: 500; }
+.start-actions .first-page:is(:hover, :focus-visible) { color: var(--ink); border-color: #ffffff68; }
+.start-actions .ai-start {
+  position: relative; isolation: isolate; overflow: hidden; gap: 9px; cursor: pointer;
+  color: var(--paper); font-weight: 650; border-color: #f7f8fa;
+  background: linear-gradient(115deg, #cad0d5, #f8f8f5 32%, #d2d6dc 68%, #edeff2);
+  box-shadow: inset 0 1px 2px #fff, 0 2px 12px #ced9ed24;
+}
+.ai-start:is(:hover, :focus-visible) { filter: brightness(1.08); outline-color: var(--ink); }
+html:has(.ai-dialog[open]) { overflow: hidden; }
+.ai-dialog {
+  width: min(36rem, calc(100% - 32px)); max-width: none; max-height: 92dvh; padding: 0;
+  color: var(--ink); background: #1a1b1d; border: 1px solid #393b3e; border-radius: 16px;
+  margin: auto; overscroll-behavior: contain; box-shadow: 0 24px 80px #0008;
+}
+.ai-dialog::backdrop { background: rgb(0 0 0 / 65%); backdrop-filter: blur(5px); }
+.ai-body { display: flex; flex-direction: column; padding: 24px; gap: 16px; max-height: 90dvh; }
+.ai-heading, .ai-copy { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ai-heading h2 { font-size: 1.65rem; }
+.ai-heading button {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: -8px;
+  color: var(--ink); border: none; border-radius: 8px; background: transparent; cursor: pointer;
+}
+.ai-heading button:hover { background: var(--rule); }
+.ai-body p { font-size: .95rem; color: #c9cacc; margin-top: -6px; }
+.ai-body select, .ai-body textarea {
+  display: block; width: 100%; padding: 12px 14px; border: 1px solid #414348; border-radius: 8px;
+  color: var(--ink); background: var(--paper); font: inherit;
+}
+.ai-body select { flex: none; cursor: pointer; font-weight: 550; background: #26282b; }
+.ai-body textarea {
+  height: min(36dvh, 20rem); min-height: 6rem; resize: none; overscroll-behavior: contain;
+  font: .84rem/1.65 var(--mono); color: #dedfe1;
+}
+.ai-copy { flex-wrap: wrap; color: #bbb; font-size: .85rem; }
+.ai-copy a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.ai-copy button { gap: 8px; cursor: pointer; }
+@media (max-width: 760px) {
+  .ai-dialog { inset: auto 0 0; width: 100%; margin: 0; border-radius: 20px 20px 0 0; border-bottom: 0; }
+  .ai-body { padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); gap: 14px; }
+  .ai-body textarea { height: 42dvh; }
+  .ai-copy { justify-content: center; }
+  .ai-copy button { width: 100%; justify-content: center; }
+}
+@media (max-width: 445px) {
+  .start-actions { width: 100%; }
+  .start-actions .button { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-start::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(112deg, transparent 26%, #ffffff30 39%, #fff 49%, #ffffff50 54%, transparent 68%);
+    animation: ai-glint 5s 1.8s infinite both;
+  }
+  @keyframes ai-glint { 0% { transform: translateX(-100%); } 24%, 100% { transform: translateX(100%); } }
+  .ai-dialog[open] { animation: ai-enter 200ms ease-out; }
+  @keyframes ai-enter { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ai-dialog[open] { animation: ai-slide 280ms cubic-bezier(.2, .8, .2, 1); }
+  @keyframes ai-slide { from { transform: translateY(100%); } }
+}
 @media (max-height: 640px) {
   .landing-hero { padding-block-end: 20px; }
   .landing-mark { width: min(60vw, 42svh, 380px); }
