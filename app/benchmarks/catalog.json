@@ -1,4 +1,5 @@
 [
+  {"href": "/benchmarks/server-only", "title": "Hydrated and server-only pages in RustJX 0.3.1 RC.2", "published": "2026-12-18T23:46:36Z"},
   {"href": "/benchmarks/auth-db", "title": "Auth, PostgreSQL pools and server memory", "published": "2026-12-11T13:48:30.862301Z"},
   { "href": "/benchmarks/nextjs-16-5-go", "title": "JSON handlers in RustJX and Next.js", "published": "2026-12-09T22:54:22Z" },
   { "href": "/benchmarks/rustjx-0-2-3", "title": "RustJX 0.2.3 and Next.js 16.4.6 under load", "published": "2026-12-09T22:54:22Z" },

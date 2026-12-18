@@ -167,6 +167,10 @@ fn main() -> std::io::Result<()> {
 
     app = app
         .api(
+            "/assets/server-only/runs.json",
+            asset("application/json", include_bytes!("../content/server-only/runs.json")),
+        )
+        .api(
             "/assets/auth-db/results.json",
             asset("application/json", include_bytes!("../content/auth-db/results.json")),
         )
