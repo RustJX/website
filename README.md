@@ -4,7 +4,7 @@ The RustJX homepage, documentation, blog and framework changelog run in one Rust
 
 ## Run locally
 
-Install stable Rust and the native-builder CLI. From the RustJX workspace, install this checkout with `cargo install --locked --path engine/cli --force`. Then run from the website directory:
+Install stable Rust and the matching CLI with `cargo install cargo-rustjx --locked --version 0.3.0`. Then run from the website directory:
 
 ```sh
 cargo rustjx dev
@@ -23,4 +23,4 @@ cargo test --locked
 
 For the additional TypeScript and browser hydration checks, use Node.js 22.18+ and run `npm ci`, `npm run check`, `cargo build --locked` and `npm test`.
 
-The site includes the RustJX runtime and browser navigation source in `vendor/rustjx` so a clean checkout can build with the metadata APIs used by the site. The crate's MIT license is included there.
+The site uses the RustJX 0.3.0 runtime and browser navigation source in `vendor/rustjx`. Keep the site's `Page::favicon` extension in `src/app.rs` when refreshing the vendored crate. The crate's MIT license is included there. The site renders pages on request with V8, so `.rustjx.config` disables static HTML generation.

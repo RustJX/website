@@ -53,8 +53,9 @@ export async function readConfig(root: string) {
   } catch (error) {
     throw new Error(`.rustjx.config: invalid TOML (${error})`);
   }
+  const knownSettings = ["i18n", "server", "static_html", "static_paths"];
   for (const key of Object.keys(config)) {
-    if (key !== "i18n" && key !== "server") throw new Error(`.rustjx.config: unknown setting ${key}`);
+    if (!knownSettings.includes(key)) throw new Error(`.rustjx.config: unknown setting ${key}`);
   }
   const i18n = table(config, "i18n", ["default_locale", "supported_locales"]);
   const server = table(config, "server", ["host", "port"]);
