@@ -192,6 +192,22 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
         <p>Page fields include <code>title</code>, <code>description</code>, <code>canonical</code>, <code>robots</code>, <code>og_title</code>, <code>og_description</code> and <code>og_image</code>. Open Graph title and description fall back to their page equivalents. The canonical URL also supplies <code>og:url</code>. Relative canonical and image paths resolve against <code>RUSTJX_PUBLIC_URL</code>.</p>
       </>,
     },
+    {
+      id: "add-custom-meta-tags-and-json-ld", title: "Add custom meta tags and JSON-LD",
+      body: <>
+        <p>Use <code>Page::meta_name(name, content)</code> to add named meta tags, <code>Page::meta_property(property, content)</code> to add property-based meta tags (including Open Graph properties) and <code>Page::json_ld(&amp;serde_json::Value)</code> to embed JSON-LD structured data on a response.</p>
+        <Code>{`page.meta_name("twitter:card", "summary_large_image")
+    .meta_property("og:type", "article")
+    .json_ld(&serde_json::json!({
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Field Notes"
+    }))
+    .render(props, metadata)
+    .await`}</Code>
+        <p>Both <code>meta_name</code> and <code>meta_property</code> escape HTML attribute values (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code> and <code>&quot;</code>). <code>json_ld</code> serializes the JSON value and escapes <code>&lt;</code> characters as <code>\u003c</code> to protect HTML script parsing.</p>
+      </>,
+    },
   ],
   "not-found": [
     {
