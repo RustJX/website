@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 const releases = [
   {
     version: "0.3.1",
@@ -296,12 +298,24 @@ assert_eq!(err.path(), "/blog?draft");`}</code></pre></>,
   },
 ];
 
-export default function Changelog() {
-  return <article className="container changelog">
-    <h1>Changelog</h1>
-    <p className="changelog-intro">Framework releases and updates to the RustJX website.</p>
+const stable = releases.filter(release => !release.prerelease);
+const candidates = releases.filter(release => release.prerelease);
+
+function subscribeToHash(update: () => void) {
+  window.addEventListener("hashchange", update);
+  return () => window.removeEventListener("hashchange", update);
+}
+
+function selectedTab() {
+  const hash = window.location.hash;
+  return hash === "#release-candidates" || candidates.some(release => hash === "#v" + release.version)
+    ? "release-candidates" : "stable";
+}
+
+function Timeline({ entries }: { entries: typeof releases }) {
+  return (
     <ol className="release-timeline">
-      {releases.map(release => <li key={release.version}>
+      {entries.map(release => <li key={release.version}>
         <section className="change-day" aria-labelledby={`v${release.version}`}>
           <header>
             <h2 id={`v${release.version}`}>v{release.version}</h2>
@@ -321,6 +335,11 @@ export default function Changelog() {
         </section>
       </li>)}
     </ol>
+  );
+}
+
+function WebsiteUpdates() {
+  return (
     <section className="change-day website-updates" aria-labelledby="website-updates">
       <header>
         <h2 id="website-updates">Website updates</h2>
@@ -337,5 +356,47 @@ export default function Changelog() {
         </ul>
       </div>
     </section>
+  );
+}
+
+const tabs = [
+  { id: "stable", label: "Stable", entries: stable },
+  { id: "release-candidates", label: "Release candidates", entries: candidates },
+];
+
+export default function Changelog() {
+  const active = useSyncExternalStore(subscribeToHash, selectedTab, () => "stable");
+
+  return <article className="container changelog">
+    <h1>Changelog</h1>
+    <p className="changelog-intro">Framework releases and updates to the RustJX website.</p>
+    <div className="release-tabs" role="tablist" aria-label="Release channel">
+      {tabs.map(({ id, label }, index) =>
+        <a key={id} id={id + "-tab"} href={"#" + id} role="tab" aria-controls={id}
+          aria-selected={active === id} tabIndex={active === id ? 0 : -1}
+          onKeyDown={event => {
+            let next;
+            switch (event.key) {
+              case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+              case "ArrowRight": next = (index + 1) % tabs.length; break;
+              case "Home": next = 0; break;
+              case "End": next = tabs.length - 1; break;
+              case " ": next = index; break;
+              default: return;
+            }
+            event.preventDefault();
+            const tab = document.getElementById(tabs[next].id + "-tab")!;
+            tab.click();
+            tab.focus({ preventScroll: true });
+          }}>{label}</a>
+      )}
+    </div>
+    {tabs.map(({ id, entries }) =>
+      <div key={id} className="release-panel" id={id} role="tabpanel"
+        aria-labelledby={id + "-tab"} hidden={active !== id} tabIndex={0}>
+        <Timeline entries={entries} />
+        {id === "stable" && <WebsiteUpdates />}
+      </div>
+    )}
   </article>;
 }

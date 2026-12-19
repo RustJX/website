@@ -120,9 +120,22 @@ test("the header and footer link to framework releases by version and publicatio
     assert.equal(response.status, 200);
     const doc = parser.parseFromString(await response.text(), "text/html");
     assert.equal(doc.querySelector("main h1")?.textContent, "Changelog");
-    const dates = [...doc.querySelectorAll(".release-timeline time")].map(time => time.getAttribute("datetime")!);
-    assert.ok(dates?.includes("2026-12-07"));
-    assert.deepEqual(dates, [...dates].sort().reverse());
+    const panels = doc.querySelectorAll('[role="tabpanel"]');
+    assert.equal(panels.length, 2);
+    for (const panel of panels) {
+      const dates = [...panel.querySelectorAll(".release-timeline time")].map(time => time.getAttribute("datetime")!);
+      assert.deepEqual(dates, [...dates].sort().reverse());
+    }
+    const stable = doc.getElementById("stable")!;
+    const candidates = doc.getElementById("release-candidates")!;
+    assert.equal(stable.hidden, false);
+    assert.equal(candidates.hidden, true);
+    assert.ok(stable.querySelector('time[datetime="2026-12-07"]'));
+    assert.ok(stable.querySelector('[id="v0.3.1"]'));
+    assert.equal(stable.querySelector('[id*="-rc."]'), null);
+    assert.ok(candidates.querySelector('[id="v0.3.1-rc.2"]'));
+    assert.ok(candidates.querySelector('[id="v0.3.1-rc.1"]'));
+    assert.equal(candidates.querySelector('h2:not([id*="-rc."])'), null);
     const handlers = doc.getElementById("v0.3.0")?.closest("section");
     assert.ok(handlers?.querySelector("h4")?.textContent?.includes("Server handlers"));
     assert.equal(handlers.querySelector("li > code")?.textContent, "handlers");
@@ -144,6 +157,36 @@ test("the header and footer link to framework releases by version and publicatio
       assert.ok(home.getElementById(id));
     }
     assert.equal(home.getElementById("example")?.nextElementSibling?.id, "benchmarks");
+  } finally {
+    await window.happyDOM.close();
+  }
+});
+
+test("changelog selects the channel for version links, clicks and keyboard navigation", async () => {
+  const window = new Window({ url: urlFor("/changelog#v0.3.1-rc.1").href });
+  try {
+    await hydrate(window);
+    const doc = window.document;
+    const stable = doc.getElementById("stable-tab")!;
+    const candidates = doc.getElementById("release-candidates-tab")!;
+    async function checkSelection(id: string) {
+      await window.happyDOM.waitUntilComplete();
+      assert.equal(doc.querySelector('[role="tab"][aria-selected="true"]')?.getAttribute("aria-controls"), id);
+      assert.equal(doc.querySelector('[role="tab"][tabindex="0"]')?.id, id + "-tab");
+      assert.deepEqual([...doc.querySelectorAll('[role="tabpanel"]:not([hidden])')].map(p => p.id), [id]);
+    }
+    await checkSelection("release-candidates");
+    stable.click();
+    await checkSelection("stable");
+    candidates.click();
+    await checkSelection("release-candidates");
+    candidates.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await checkSelection("stable");
+    assert.equal(doc.activeElement, stable);
+    window.location.hash = "#v0.3.1-rc.2";
+    await checkSelection("release-candidates");
+    window.location.hash = "#v0.3.1";
+    await checkSelection("stable");
   } finally {
     await window.happyDOM.close();
   }
