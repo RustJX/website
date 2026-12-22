@@ -2,6 +2,61 @@ import { useSyncExternalStore } from "react";
 
 const releases = [
   {
+    version: "0.3.2",
+    date: "2026-12-22",
+    displayDate: "December 22, 2026",
+    title: "Offline diagnostics, CLI help and clearer build errors",
+    groups: [
+      {
+        title: "",
+        changes: [
+          <>Run <code>cargo rustjx doctor</code> from your project root to check your Rust tools,
+            dependencies and configuration offline. It leaves project files unchanged.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/94" target="_blank" rel="noopener noreferrer">PR #94</a></>,
+          <>Run <code>cargo rustjx help build</code> to see the same usage as <code>cargo rustjx build --help</code>.
+            Use <code>cargo rustjx help</code> for general usage.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/111" target="_blank" rel="noopener noreferrer">PR #111</a></>,
+          <><code>server-bundle</code> now names the rejected output path or runtime value, including
+            runtimes declared in an entry file.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/112" target="_blank" rel="noopener noreferrer">PR #112</a></>,
+          <>The React build now reports invalid types for <code>static_html</code> and <code>static_paths</code>
+            {" "}in <code>.rustjx.config</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/115" target="_blank" rel="noopener noreferrer">PR #115</a></>,
+          <>Install the stable CLI with Cargo.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a>
+            <pre><code>cargo install cargo-rustjx --version 0.3.2 --locked</code></pre></>,
+        ],
+      },
+      {
+        title: "Guides and tests",
+        changes: [
+          <>The starter README shows how to install TypeScript and run <code>cargo rustjx check</code>.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/109" target="_blank" rel="noopener noreferrer">PR #109</a></>,
+          <>The new <a href="https://github.com/RustJX/rustjx/blob/main/docs/redirects.md" target="_blank" rel="noopener noreferrer">redirect guide</a> shows
+            how to move a route and keep its query string. Tests cover 307 and 308 responses.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/110" target="_blank" rel="noopener noreferrer">PR #110</a>{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/114" target="_blank" rel="noopener noreferrer">PR #114</a></>,
+          <>Run <code>sh examples/pages-docker/smoke-test.sh</code> to check static pages and request-time
+            rendering in the Docker example.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/85" target="_blank" rel="noopener noreferrer">PR #85</a></>,
+          <>New tests cover custom 404 pages with and without a root layout and verify
+            that <code>cargo rustjx new</code> creates no files when stdin is closed and no name is given.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/108" target="_blank" rel="noopener noreferrer">PR #108</a>{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/113" target="_blank" rel="noopener noreferrer">PR #113</a></>,
+          <>CLI tests check that help and version flags produce the same output through Cargo
+            and when you run the binary directly.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/81" target="_blank" rel="noopener noreferrer">PR #81</a></>,
+          <>New tests verify that cancelling one visit leaves a shared page request available to
+            another visit, and that both visits receive the original error if the request fails.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/107" target="_blank" rel="noopener noreferrer">PR #107</a></>,
+          <>The V8 garbage collection test now prints the end of the trace without splitting a
+            UTF-8 character, keeping the original failure message readable.{" "}
+            <a href="https://github.com/RustJX/rustjx/pull/117" target="_blank" rel="noopener noreferrer">PR #117</a></>,
+        ],
+      },
+    ],
+  },
+  {
     version: "0.3.1",
     date: "2026-12-18",
     displayDate: "December 18, 2026",
