@@ -2,6 +2,30 @@ import { useSyncExternalStore } from "react";
 
 const releases = [
   {
+    version: "0.3.3",
+    date: "2026-12-31",
+    displayDate: "December 31, 2026",
+    title: "Automatic reloads and Markdown for prerendered pages",
+    changes: [
+      <>Run <code>cargo rustjx dev</code> and edit a React page or a Rust loader. Open pages
+        reload after a successful build. If compilation fails, the last working server stays
+        up while you fix the error.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/125" target="_blank" rel="noopener noreferrer">PR #125</a></>,
+      <>The file watcher now skips Cargo’s configured target directory, so custom build
+        folders no longer trigger a rebuild loop.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/127" target="_blank" rel="noopener noreferrer">PR #127</a></>,
+      <>Static builds now write a Markdown file beside each prerendered HTML page. Look up its
+        digest in the static manifest’s <code>markdown</code> field. Use <code>data-md-ignore</code>
+        {" "}to omit an element and its contents.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/116" target="_blank" rel="noopener noreferrer">PR #116</a></>,
+      <>The engine and CLI lockfiles now pin <code>serde_json</code> 1.0.157.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/124" target="_blank" rel="noopener noreferrer">PR #124</a></>,
+      <>Set <code>rustjx = "0.3.3"</code> in <code>Cargo.toml</code> and install the matching CLI.{" "}
+        <a href="https://github.com/RustJX/rustjx/pull/130" target="_blank" rel="noopener noreferrer">PR #130</a>
+        <pre><code>cargo install cargo-rustjx --version 0.3.3 --locked</code></pre></>,
+    ],
+  },
+  {
     version: "0.3.2",
     date: "2026-12-22",
     displayDate: "December 22, 2026",

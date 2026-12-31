@@ -50,9 +50,10 @@ mkdir -p app/blog`}</Code>
     {
       id: "run-the-application", title: "Run the application",
       body: <>
-        <p>From the application root, build the React bundles and start the server. Restart this command after editing a page.</p>
+        <p>Start the development server from the application root.</p>
         <Code>{`cargo rustjx dev`}</Code>
-        <p>Open <code>http://127.0.0.1:3000/blog</code>. The first HTML response contains the “Field notes” heading. To change the listening address or document language, see <a data-rustjx-link href="/docs/getting-started/configuration">Project configuration</a>.</p>
+        <p>Open <code>http://127.0.0.1:3000/blog</code>. Change “Field notes” in <code>app/blog/page.tsx</code> and save. RustJX rebuilds the app and reloads the page automatically. If a build fails, the last working server keeps running. Fix the error shown in the terminal and save again.</p>
+        <p>To change the listening address or document language, see <a data-rustjx-link href="/docs/getting-started/configuration">Project configuration</a>.</p>
       </>,
     },
   ],
@@ -75,7 +76,7 @@ supported_locales = ["tr", "pt-BR"]`}</Code>
     {
       id: "apply-settings", title: "Apply settings at build time or startup",
       body: <>
-        <p>The React build reads the config and Cargo embeds the settings in the executable. After editing the file, rerun both build steps. The deployed binary can run on its own.</p>
+        <p>The React build reads the config and Cargo embeds the settings in the executable. During development, <code>cargo rustjx dev</code> watches <code>.rustjx.config</code> and rebuilds the app when you save it. For production, rerun both build steps after editing the file. The deployed binary can run on its own.</p>
         <p>To choose an explicit address in Rust, change existing <code>.serve(address)</code> calls to <code>.serve_at(address)</code>. Use <code>.serve()</code> to read the embedded address. At startup <code>RUSTJX_ADDR</code> overrides either choice. A wildcard bind also requires a public URL, as shown in the <a data-rustjx-link href="/docs/deployment/single-binary">deployment guide</a>.</p>
       </>,
     },
